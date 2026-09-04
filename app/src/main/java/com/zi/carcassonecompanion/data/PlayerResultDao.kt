@@ -8,12 +8,20 @@ import androidx.room.Query
 @Dao
 interface PlayerResultDao {
 
-    @Query("SELECT * FROM player_results WHERE gameId = :gameId")
-    fun getPlayerResultsByGameId(gameId: Long): List<PlayerResultEntity>
+    @Query("""
+    SELECT results.*,
+           players.id AS player_id,
+           players.name AS player_name,
+           players.isDeleted AS player_isDeleted
+    FROM player_results AS results
+    INNER JOIN players ON players.id = results.playerId
+    WHERE results.gameId = :gameId
+""")
+    suspend fun getPlayerResultsByGameId(gameId: Long): List<PlayerResultsWithPlayer>
 
     @Insert
-    fun insertPlayerResult(playerResult: PlayerResultEntity): Long
+    suspend fun insertPlayerResult(playerResult: PlayerResultEntity): Long
 
     @Delete
-    fun deletePlayerResult(playerResult: PlayerResultEntity)
+    suspend fun deletePlayerResult(playerResult: PlayerResultEntity)
 }

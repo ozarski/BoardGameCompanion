@@ -11,6 +11,9 @@ interface GameDao {
     @Query("SELECT * FROM games")
     fun getAllGames(): Flow<List<GameEntity>>
 
+    @Query("SELECT * FROM games WHERE id = :gameId")
+    suspend fun getGameById(gameId: Long): GameEntity
+
     @Insert
     suspend fun insertGame(game: GameEntity): Long
 
