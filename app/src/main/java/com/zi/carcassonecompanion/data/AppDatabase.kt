@@ -12,4 +12,8 @@ abstract class AppDatabase: RoomDatabase() {
     abstract fun playerDao(): PlayerDao
     abstract fun gameDao(): GameDao
     abstract fun playerResultDao(): PlayerResultDao
+
+    companion object DatabseConstants {
+        const val DATABASE_NAME = "games.db"
+    }
 }
