@@ -19,6 +19,6 @@ object PlayerContract {
     }
 
     sealed class Effect {
-        data class showError(val message: String) : Effect()
+        data class ShowError(val message: String) : Effect()
     }
 }

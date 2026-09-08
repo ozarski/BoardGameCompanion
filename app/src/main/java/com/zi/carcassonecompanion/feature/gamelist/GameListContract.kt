@@ -14,5 +14,7 @@ object GameListContract {
         data class DeleteGame(val game: GameModel) : Intent()
     }
 
-    sealed class Effect {}
+    sealed class Effect {
+        data class ShowError(val message: String): Effect()
+    }
 }
