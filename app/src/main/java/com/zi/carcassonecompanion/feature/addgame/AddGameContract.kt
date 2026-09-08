@@ -1,7 +1,8 @@
 package com.zi.carcassonecompanion.feature.addgame
 
-import com.zi.carcassonecompanion.domain.models.AddGameModel
 import com.zi.carcassonecompanion.domain.models.PlayerModel
+import com.zi.carcassonecompanion.domain.models.PlayerScoreEntry
+import com.zi.carcassonecompanion.domain.models.PointTypeModel
 
 
 object AddGameContract {
@@ -14,13 +15,16 @@ object AddGameContract {
 
     data class State(
         val phase: Phase = Phase.ADDING_PLAYERS,
-        val game: AddGameModel = AddGameModel(),
+        val players: List<Pair<PlayerModel, Boolean>> = emptyList(),
+        val playersWithPoints: List<PlayerScoreEntry> = emptyList(),
+        val selectedPointType: PointTypeModel? = null,
         val isLoading: Boolean = false
     )
 
     sealed class Intent {
         data class AddPlayer(val player: PlayerModel) : Intent()
-        data class AddPoints(val player: PlayerModel, val points: Int) : Intent()
+        data class AddPoints(val points: PlayerScoreEntry) : Intent()
+        data class SelectPointType(val pointType: PointTypeModel): Intent()
         object NextPhase: Intent()
         object PreviousPhase: Intent()
         object FinishGame : Intent()

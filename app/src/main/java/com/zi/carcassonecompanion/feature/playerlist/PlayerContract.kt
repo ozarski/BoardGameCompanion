@@ -10,7 +10,6 @@ object PlayerContract {
         val showAddDialog: Boolean = false,
         val showDeleteDialog: Boolean = false,
         val showEditDialog: Boolean = false,
-        val shouldRefresh: Boolean = false
     )
 
     sealed class Intent {

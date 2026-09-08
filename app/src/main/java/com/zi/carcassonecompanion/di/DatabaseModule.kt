@@ -30,4 +30,7 @@ object DatabaseModule {
 
     @Provides
     fun providePlayerResultDao(db: AppDatabase) = db.playerResultDao()
+
+    @Provides
+    fun providePointTypeDao(db: AppDatabase) = db.pointTypeDao()
 }

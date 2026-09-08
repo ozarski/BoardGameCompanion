@@ -1,6 +1,15 @@
 package com.zi.carcassonecompanion.domain.models
 
-class PlayerModel (
+import com.zi.carcassonecompanion.data.PlayerEntity
+
+data class PlayerModel (
     val id: Long = 0,
-    val name: String = ""
-)
+    val name: String
+) {
+    fun toEntity(): PlayerEntity {
+        return PlayerEntity(
+            id = id,
+            name = name
+        )
+    }
+}

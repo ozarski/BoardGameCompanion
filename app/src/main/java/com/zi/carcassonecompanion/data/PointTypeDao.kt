@@ -1,0 +1,23 @@
+package com.zi.carcassonecompanion.data
+
+import androidx.room.Dao
+import androidx.room.Insert
+import androidx.room.Query
+import androidx.room.Update
+import kotlinx.coroutines.flow.Flow
+
+@Dao
+interface PointTypeDao {
+
+    @Query("SELECT * FROM PointType WHERE isDeleted = 0")
+    fun getAllPointTypes(): Flow<List<PointTypeEntity>>
+
+    @Insert
+    suspend fun insertPointType(pointType: PointTypeEntity): Long
+
+    @Query("UPDATE PointType SET isDeleted = 1 WHERE id = :pointTypeId")
+    suspend fun deletePointType(pointTypeId: Long)
+
+    @Update
+    suspend fun updatePointType(pointType: PointTypeEntity)
+}

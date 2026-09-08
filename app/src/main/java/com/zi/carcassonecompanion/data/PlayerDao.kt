@@ -1,7 +1,6 @@
 package com.zi.carcassonecompanion.data
 
 import androidx.room.Dao
-import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
@@ -19,6 +18,6 @@ interface PlayerDao {
     @Update
     suspend fun updatePlayer(player: PlayerEntity)
 
-    @Delete
-    suspend fun deletePlayer(player: PlayerEntity)
+    @Query("UPDATE players SET isDeleted = 1 WHERE id = :playerID")
+    suspend fun deletePlayer(playerID: Long)
 }

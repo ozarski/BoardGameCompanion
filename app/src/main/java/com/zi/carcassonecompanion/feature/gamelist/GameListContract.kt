@@ -1,18 +1,17 @@
 package com.zi.carcassonecompanion.feature.gamelist
 
-import com.zi.carcassonecompanion.domain.models.GameListModel
+import com.zi.carcassonecompanion.domain.models.GameModel
 
 object GameListContract {
 
     data class State(
-        val games: List<GameListModel> = emptyList(),
+        val games: List<GameModel> = emptyList(),
         val isLoading: Boolean = false,
         val showEditDialog: Boolean = false,
-        val shouldRefresh: Boolean = false
     )
 
     sealed class Intent {
-        data class DeleteGame(val gameId: Long) : Intent()
+        data class DeleteGame(val game: GameModel) : Intent()
     }
 
     sealed class Effect {}
