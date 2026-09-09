@@ -18,6 +18,6 @@ interface PlayerDao {
     @Update
     suspend fun updatePlayer(player: PlayerEntity)
 
-    @Query("UPDATE players SET isDeleted = 1 WHERE id = :playerID")
-    suspend fun deletePlayer(playerID: Long)
+    @Query("UPDATE players SET isDeleted = 1 WHERE id = :playerId")
+    suspend fun deletePlayer(playerId: Long)
 }
