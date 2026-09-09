@@ -15,7 +15,7 @@ object PointTypeContract {
     sealed class Intent {
         data class AddPointType(val name: String): Intent()
         data class DeletePointType(val pointType: PointTypeModel): Intent()
-        data class UpdatePointType(val pointType: PointTypeModel): Intent()
+        data class EditPointType(val pointType: PointTypeModel): Intent()
     }
 
     sealed class Effect {
