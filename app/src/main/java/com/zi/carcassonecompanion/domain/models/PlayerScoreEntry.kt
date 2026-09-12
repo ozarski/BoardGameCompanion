@@ -1,6 +1,6 @@
 package com.zi.carcassonecompanion.domain.models
 
-import com.zi.carcassonecompanion.data.PlayerPointResultEntity
+import com.zi.carcassonecompanion.data.entity.PlayerPointResultEntity
 
 data class PlayerScoreEntry(
     val playerId: Long,

@@ -1,8 +1,8 @@
 package com.zi.carcassonecompanion.data.repository
 
-import com.zi.carcassonecompanion.data.GameDao
-import com.zi.carcassonecompanion.data.GameEntity
-import com.zi.carcassonecompanion.data.PlayerResultDao
+import com.zi.carcassonecompanion.data.dao.GameDao
+import com.zi.carcassonecompanion.data.dao.PlayerResultDao
+import com.zi.carcassonecompanion.data.entity.GameEntity
 import com.zi.carcassonecompanion.domain.models.GameModel
 import com.zi.carcassonecompanion.domain.models.PlayerScoreEntry
 import com.zi.carcassonecompanion.domain.repository.GameRepository
@@ -21,6 +21,7 @@ class GameRepositoryImpl @Inject constructor(
             rows.groupBy { it.game.id }.values.map { group ->
                 GameModel(
                     id = group.first().game.id,
+                    gameTypeId = group.first().game.gameTypeId,
                     date = group.first().game.date,
                     playersWithPoints = group.associate {
                         it.player.toDomainModel() to it.score
@@ -32,9 +33,10 @@ class GameRepositoryImpl @Inject constructor(
 
     override suspend fun addGame(
         date: Long,
+        gameTypeId: Long,
         points: List<PlayerScoreEntry>
     ): Long {
-        val gameId = gameDao.insertGame(GameEntity(date = date))
+        val gameId = gameDao.insertGame(GameEntity(date = date, gameTypeId = gameTypeId))
         points.forEach { pointEntry ->
             playerResultDao.insertPlayerPointResult(pointEntry.toEntity(gameId))
         }

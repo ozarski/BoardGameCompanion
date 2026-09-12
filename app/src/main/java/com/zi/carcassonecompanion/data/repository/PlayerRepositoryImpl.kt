@@ -1,6 +1,6 @@
 package com.zi.carcassonecompanion.data.repository
 
-import com.zi.carcassonecompanion.data.PlayerDao
+import com.zi.carcassonecompanion.data.dao.PlayerDao
 import com.zi.carcassonecompanion.domain.models.PlayerModel
 import com.zi.carcassonecompanion.domain.repository.PlayerRepository
 import kotlinx.coroutines.flow.Flow

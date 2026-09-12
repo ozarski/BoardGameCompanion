@@ -1,9 +1,10 @@
-package com.zi.carcassonecompanion.data
+package com.zi.carcassonecompanion.data.dao
 
 import androidx.room.Dao
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Update
+import com.zi.carcassonecompanion.data.entity.PlayerEntity
 import kotlinx.coroutines.flow.Flow
 
 @Dao

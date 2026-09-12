@@ -1,4 +1,4 @@
-package com.zi.carcassonecompanion.data
+package com.zi.carcassonecompanion.data.entity
 
 import androidx.room.Entity
 import androidx.room.ForeignKey

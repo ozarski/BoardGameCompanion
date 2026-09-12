@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.Flow
 interface GameRepository {
 
     fun observeGames(): Flow<List<GameModel>>
-    suspend fun addGame(date: Long, points: List<PlayerScoreEntry>): Long
+    suspend fun addGame(date: Long, gameTypeId: Long, points: List<PlayerScoreEntry>): Long
     suspend fun deleteGame(game: GameModel)
 
 }

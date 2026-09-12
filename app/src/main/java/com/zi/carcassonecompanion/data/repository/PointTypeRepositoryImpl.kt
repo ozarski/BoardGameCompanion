@@ -1,6 +1,6 @@
 package com.zi.carcassonecompanion.data.repository
 
-import com.zi.carcassonecompanion.data.PointTypeDao
+import com.zi.carcassonecompanion.data.dao.PointTypeDao
 import com.zi.carcassonecompanion.domain.models.PointTypeModel
 import com.zi.carcassonecompanion.domain.repository.PointTypeRepository
 import kotlinx.coroutines.flow.Flow
@@ -12,8 +12,8 @@ import javax.inject.Singleton
 class PointTypeRepositoryImpl @Inject constructor(
     private val pointTypeDao: PointTypeDao
 ) : PointTypeRepository {
-    override fun observePointTypes(): Flow<List<PointTypeModel>> {
-        return pointTypeDao.getAllPointTypes().map { points ->
+    override fun observePointTypes(gameTypeId: Long): Flow<List<PointTypeModel>> {
+        return pointTypeDao.observePointTypesForGameType(gameTypeId).map { points ->
             points.map {
                 it.toDomainModel()
             }

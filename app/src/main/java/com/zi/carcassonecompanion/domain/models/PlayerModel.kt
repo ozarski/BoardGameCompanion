@@ -1,6 +1,6 @@
 package com.zi.carcassonecompanion.domain.models
 
-import com.zi.carcassonecompanion.data.PlayerEntity
+import com.zi.carcassonecompanion.data.entity.PlayerEntity
 
 data class PlayerModel (
     val id: Long = 0,
