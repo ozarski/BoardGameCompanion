@@ -22,6 +22,7 @@ class GameRepositoryImpl @Inject constructor(
                 GameModel(
                     id = group.first().game.id,
                     gameTypeId = group.first().game.gameTypeId,
+                    gameTypeName = group.first().gameTypeName,
                     date = group.first().game.date,
                     playersWithPoints = group.associate {
                         it.player.toDomainModel() to it.score

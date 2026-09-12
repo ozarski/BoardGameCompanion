@@ -9,10 +9,4 @@ class GameEntity (
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val gameTypeId: Long,
     val date: Long
-) {
-    fun toDomainModel() = GameModel(
-        id = this.id,
-        gameTypeId = this.gameTypeId,
-        date = this.date,
-    )
-}
+)

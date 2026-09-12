@@ -14,8 +14,8 @@ interface GameDao {
     @Query("""
 SELECT games.id AS game_id, games.date AS game_date,
 players.id AS player_id, players.name AS player_name, 
-players.isDeleted AS player_isDeleted, games.gameTypeId AS game_type_id,
-game_types.name AS game_type_name,
+players.isDeleted AS player_isDeleted, games.gameTypeId AS game_gameTypeId,
+game_types.name AS gameTypeName,
 SUM(results.score) AS score
 FROM games
 INNER JOIN player_results results ON results.gameId = games.id

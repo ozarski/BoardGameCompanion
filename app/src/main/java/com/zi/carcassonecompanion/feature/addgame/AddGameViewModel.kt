@@ -174,6 +174,12 @@ class AddGameViewModel @Inject constructor(
                                 )
                             }
                         )
+                        emitEffect(
+                            AddGameContract.Effect.ShowSuccess(
+                                message = "Game finished"
+                            )
+                        )
+                        //navigate back to game list screen
                     } catch (e: Exception) {
                         emitEffect(
                             AddGameContract.Effect.ShowError(
