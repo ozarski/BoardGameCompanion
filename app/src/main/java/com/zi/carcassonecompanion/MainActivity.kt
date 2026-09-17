@@ -4,13 +4,20 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.rememberNavController
+import com.zi.carcassonecompanion.feature.addgame.AddGameScreen
+import com.zi.carcassonecompanion.ui.navigation.Screens
+import com.zi.carcassonecompanion.ui.shell.MainTabs
 import com.zi.carcassonecompanion.ui.theme.CarcassoneCompanionTheme
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -22,10 +29,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             CarcassoneCompanionTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                    AppNavigation(innerPadding)
                 }
             }
         }
@@ -33,17 +37,20 @@ class MainActivity : ComponentActivity() {
 }
 
 @Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    CarcassoneCompanionTheme {
-        Greeting("Android")
+fun AppNavigation(innerPadding: PaddingValues) {
+    val navController = rememberNavController()
+    NavHost(
+        navController = navController,
+        startDestination = Screens.MainTabs.route,
+        enterTransition = { EnterTransition.None },
+        exitTransition = { ExitTransition.None },
+        modifier = Modifier.padding(innerPadding)
+    ) {
+        composable(Screens.MainTabs.route) {
+            MainTabs()
+        }
+        composable(Screens.AddGame.route) {
+            AddGameScreen()
+        }
     }
 }
