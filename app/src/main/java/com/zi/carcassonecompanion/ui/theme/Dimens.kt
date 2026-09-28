@@ -13,4 +13,24 @@ object Dimens {
     val spacerSizeMedium = 16.dp
     val spacerSizeLarge = 24.dp
     val spacerSizeExtraLarge = 32.dp
+
+    const val ANIMATION_DURATION_LONG = 350
+    const val ANIMATION_DURATION_MEDIUM = 250
+    const val ANIMATION_DURATION_SHORT = 150
+
+    val tabItemMinWidth = 90.dp
+
+    val cornerRadiusSmall = 8.dp
+    val cornerRadiusMedium = 12.dp
+    val cornerRadiusLarge = 16.dp
+    val cornerRadiusExtraLarge = 24.dp
+    val cornerRadiusMax = 9999.dp
+
+    val elevationExtraSmall = 2.dp
+    val elevationSmall = 4.dp
+    val elevationMedium = 8.dp
+    val elevationLarge = 12.dp
+    val elevationExtraLarge = 16.dp
+
+    val tabsFabPaddingBottom = 64.dp
 }
