@@ -12,37 +12,23 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.tooling.preview.Preview
-import com.zi.carcassonecompanion.ui.theme.BaseColors
+import com.zi.carcassonecompanion.ui.theme.Brushes
 import com.zi.carcassonecompanion.ui.theme.Typography
 
-enum class BackgroundOrientation {
-    Vertical,
-    Horizontal
+enum class BackgroundOrientation(val brush: Brush) {
+    Vertical(Brushes.BackgroundVertical),
+    Horizontal(Brushes.BackgroundHorizontal)
 }
 
 @Composable
 fun BaseBackground(
     modifier: Modifier = Modifier,
-    flip: Boolean = false,
     orientation: BackgroundOrientation = BackgroundOrientation.Vertical,
     content: @Composable () -> Unit
 ) {
-
-    val colors = listOf(
-        BaseColors.onSecondary,
-        BaseColors.secondaryDark,
-    )
-
-    val brush =
-        if (orientation == BackgroundOrientation.Horizontal) {
-            Brush.horizontalGradient(if (!flip) colors else colors.reversed())
-        } else {
-            Brush.verticalGradient(if (!flip) colors else colors.reversed())
-        }
-
     Box(
         modifier = modifier
-            .background(brush)
+            .background(orientation.brush)
             .systemBarsPadding(),
     ) {
         content()
