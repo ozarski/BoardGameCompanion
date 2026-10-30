@@ -40,7 +40,7 @@ fun GameCard(game: GameModel) {
             Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
                 Row(
                     horizontalArrangement = Arrangement.Start,
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.Bottom
                 ) {
                     Icon(
                         painterResource(R.drawable.dice1),
@@ -56,7 +56,7 @@ fun GameCard(game: GameModel) {
                 }
                 Row(
                     horizontalArrangement = Arrangement.End,
-                    verticalAlignment = Alignment.CenterVertically
+                    verticalAlignment = Alignment.Bottom
                 ) {
                     Icon(
                         painterResource(R.drawable.calendar1),
@@ -93,6 +93,7 @@ fun GameCard(game: GameModel) {
                             color = BaseColors.textPrimary
                         )
                     }
+                    Spacer(modifier = Modifier.size(Dimens.spacerSizeExtraSmall))
                 }
             }
         }
