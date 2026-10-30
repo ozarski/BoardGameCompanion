@@ -1,0 +1,104 @@
+package com.zi.carcassonecompanion.mock
+
+import android.util.Log
+import androidx.room.withTransaction
+import com.zi.carcassonecompanion.core.startup.StartupTask
+import com.zi.carcassonecompanion.data.AppDatabase
+import com.zi.carcassonecompanion.data.dao.GameDao
+import com.zi.carcassonecompanion.data.dao.GameTypeDao
+import com.zi.carcassonecompanion.data.dao.PlayerDao
+import com.zi.carcassonecompanion.data.dao.PlayerResultDao
+import com.zi.carcassonecompanion.data.dao.PointTypeDao
+import com.zi.carcassonecompanion.data.entity.GameEntity
+import com.zi.carcassonecompanion.data.entity.GameTypeEntity
+import com.zi.carcassonecompanion.data.entity.PlayerEntity
+import com.zi.carcassonecompanion.data.entity.PlayerPointResultEntity
+import com.zi.carcassonecompanion.data.entity.PointTypeEntity
+import javax.inject.Inject
+import javax.inject.Singleton
+
+/**
+ * Debug-only startup task that fills an empty database with sample data.
+ *
+ * It is intentionally idempotent: if any player or game already exists the seed is
+ * skipped, so manual test data is never overwritten.
+ */
+@Singleton
+class DebugDatabaseSeeder @Inject constructor(
+    private val database: AppDatabase,
+    private val playerDao: PlayerDao,
+    private val gameDao: GameDao,
+    private val gameTypeDao: GameTypeDao,
+    private val pointTypeDao: PointTypeDao,
+    private val playerResultDao: PlayerResultDao
+) : StartupTask {
+
+    override suspend fun run() {
+        database.withTransaction {
+            if (playerDao.countPlayers() > 0 || gameDao.countGames() > 0) {
+                Log.d(TAG, "Database already has data, skipping mock seed")
+                return@withTransaction
+            }
+
+            val dataSet = LargeMockDataGenerator.generate()
+
+            // Insert order matters because of the foreign keys.
+            val gameTypeIds = gameTypeDao.insertGameTypes(
+                dataSet.gameTypes.map { GameTypeEntity(name = it.name) }
+            )
+
+            val pointTypeIdsByGameType = dataSet.gameTypes.mapIndexed { index, gameType ->
+                pointTypeDao.insertPointTypes(
+                    gameType.pointTypes.map { pointType ->
+                        PointTypeEntity(
+                            gameTypeId = gameTypeIds[index],
+                            name = pointType.name
+                        )
+                    }
+                )
+            }
+
+            val playerIds = playerDao.insertPlayers(
+                dataSet.players.map { PlayerEntity(name = it.name) }
+            )
+
+            val gameIds = gameDao.insertGames(
+                dataSet.games.map { game ->
+                    GameEntity(
+                        gameTypeId = gameTypeIds[game.gameTypeIndex],
+                        date = game.date
+                    )
+                }
+            )
+
+            val results = buildList {
+                dataSet.games.forEachIndexed { gameIndex, game ->
+                    val pointTypeIds = pointTypeIdsByGameType[game.gameTypeIndex]
+                    game.scores.forEach { playerScore ->
+                        playerScore.pointScores.forEachIndexed { pointIndex, score ->
+                            add(
+                                PlayerPointResultEntity(
+                                    gameId = gameIds[gameIndex],
+                                    playerId = playerIds[playerScore.playerIndex],
+                                    pointTypeId = pointTypeIds[pointIndex],
+                                    score = score
+                                )
+                            )
+                        }
+                    }
+                }
+            }
+            playerResultDao.insertPlayerPointResults(results)
+
+            Log.d(
+                TAG,
+                "Seeded ${dataSet.players.size} players, ${dataSet.gameTypes.size} game types, " +
+                    "${dataSet.games.size} games and ${results.size} results"
+            )
+        }
+    }
+
+    private companion object {
+        const val TAG = "DebugDatabaseSeeder"
+    }
+}

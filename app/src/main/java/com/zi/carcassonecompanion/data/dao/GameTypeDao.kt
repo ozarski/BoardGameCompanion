@@ -20,6 +20,9 @@ interface GameTypeDao {
     @Insert
     suspend fun insertGameType(gameType: GameTypeEntity): Long
 
+    @Insert
+    suspend fun insertGameTypes(gameTypes: List<GameTypeEntity>): List<Long>
+
     @Transaction
     suspend fun deleteGameTypeWithPointTypes(gameTypeId: Long) {
         deleteGameType(gameTypeId)

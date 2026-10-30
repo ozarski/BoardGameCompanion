@@ -30,6 +30,12 @@ GROUP BY games.id, players.id""")
     @Insert
     suspend fun insertGame(game: GameEntity): Long
 
+    @Insert
+    suspend fun insertGames(games: List<GameEntity>): List<Long>
+
+    @Query("SELECT COUNT(*) FROM games")
+    suspend fun countGames(): Int
+
     @Delete
     suspend fun deleteGame(game: GameEntity)
 }
