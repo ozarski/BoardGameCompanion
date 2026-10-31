@@ -1,0 +1,47 @@
+package com.zi.carcassonecompanion.feature.playerlist
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zi.carcassonecompanion.ui.playerstab.PlayerCard
+import com.zi.carcassonecompanion.ui.theme.Dimens
+
+@Composable
+fun PlayerListScreen(viewModel: PlayerListViewModel = hiltViewModel()) {
+
+    val state by viewModel.state.collectAsStateWithLifecycle()
+
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(horizontal = Dimens.paddingMedium),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(2),
+        ) {
+            items(state.players.size) { index ->
+                val player = state.players[index]
+                Box(modifier = Modifier.padding(Dimens.paddingSmall)) {
+                    PlayerCard(player)
+                }
+            }
+            item {
+                Spacer(modifier = Modifier.size(Dimens.tabbedListBottomSpacer))
+            }
+        }
+    }
+}

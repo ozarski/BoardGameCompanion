@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -15,6 +14,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import com.zi.carcassonecompanion.R
 import com.zi.carcassonecompanion.core.Utils
@@ -37,10 +37,15 @@ fun GameCard(game: GameModel) {
 
     BaseCard {
         Column {
-            Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(Dimens.spacerSizeSmall),
+                verticalAlignment = Alignment.Bottom
+            ) {
                 Row(
+                    modifier = Modifier.weight(1f),
                     horizontalArrangement = Arrangement.Start,
-                    verticalAlignment = Alignment.Bottom
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
                         painterResource(R.drawable.dice1),
@@ -49,14 +54,18 @@ fun GameCard(game: GameModel) {
                     )
                     Spacer(modifier = Modifier.size(Dimens.spacerSizeExtraSmall))
                     Text(
-                        game.gameTypeName,
-                        style = Typography.labelLarge,
-                        color = BaseColors.textSecondary
+                        text = game.gameTypeName,
+                        style = Typography.labelMedium,
+                        color = BaseColors.textSecondary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        modifier = Modifier.weight(1f)
                     )
                 }
+
                 Row(
                     horizontalArrangement = Arrangement.End,
-                    verticalAlignment = Alignment.Bottom
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
                     Icon(
                         painterResource(R.drawable.calendar1),
@@ -65,16 +74,20 @@ fun GameCard(game: GameModel) {
                     )
                     Spacer(modifier = Modifier.size(Dimens.spacerSizeExtraSmall))
                     Text(
-                        Utils.formatDate(game.date),
-                        style = Typography.labelLarge,
-                        color = BaseColors.textSecondary
+                        text = Utils.formatDate(game.date),
+                        style = Typography.labelMedium,
+                        color = BaseColors.textSecondary,
+                        maxLines = 1
                     )
                 }
             }
             Spacer(modifier = Modifier.size(Dimens.spacerSizeSmall))
-            LazyColumn {
-                items(game.playersWithPoints.size) { index ->
-                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Column {
+                playerResults.forEachIndexed { index, (player, points) ->
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
                         Row(horizontalArrangement = Arrangement.Start) {
                             Text(
                                 "${index + 1}. ",
@@ -82,13 +95,13 @@ fun GameCard(game: GameModel) {
                                 color = BaseColors.textSecondary
                             )
                             Text(
-                                playerResults[index].first.name,
+                                player.name,
                                 style = Typography.bodyLarge,
                                 color = BaseColors.textPrimary
                             )
                         }
                         Text(
-                            "${playerResults[index].second} pts",
+                            "$points pts",
                             style = Typography.bodyLarge,
                             color = BaseColors.textPrimary
                         )
@@ -120,7 +133,7 @@ fun GameCardPreview() {
     BaseBackground {
         Column(
             modifier = Modifier.padding(Dimens.paddingMedium)
-        ){
+        ) {
             GameCard(game)
         }
     }

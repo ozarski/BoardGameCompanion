@@ -20,7 +20,7 @@ class PlayerListViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 repository.observePlayers().collectLatest { players ->
-                    updateState { copy(players = players, isLoading = false) }
+                    updateState { copy(players = players.sortedBy { it.name }, isLoading = false) }
                 }
             } catch (e: Exception) {
                 updateState { copy(players = emptyList(), isLoading = false) }
