@@ -28,3 +28,28 @@ object Transparency {
     const val TRANSPARENCY_70 = 0.7f
     const val TRANSPARENCY_90 = 0.9f
 }
+
+object PlayerColorPalette {
+    val colors: List<Color> = listOf(
+        Color(0xFFC0392B), // Crimson
+        Color(0xFFE76F51), // Coral
+        Color(0xFFD97706), // Amber
+        Color(0xFFF4A261), // Apricot
+        Color(0xFFE9C46A), // Sand
+        Color(0xFF8A9A5B), // Moss
+        Color(0xFF6A994E), // Olive
+        Color(0xFF2D6A4F), // Forest
+        Color(0xFF2A9D8F), // Teal
+        Color(0xFF3A86A8), // Ocean
+        Color(0xFF457B9D), // Steel blue
+        Color(0xFF1D3557), // Navy
+        Color(0xFF5E548E), // Violet
+        Color(0xFF9F86C0), // Lilac
+        Color(0xFFB56576), // Rose
+        Color(0xFF6D597A), // Plum
+        Color(0xFF8D6E63), // Cocoa
+        Color(0xFF4A4E69), // Slate
+        Color(0xFF7F8C8D), // Stone
+        Color(0xFFBC6C25) // Copper
+    )
+}

@@ -1,9 +1,16 @@
 package com.zi.carcassonecompanion.mock
 
+import com.zi.carcassonecompanion.core.toHexString
+import com.zi.carcassonecompanion.ui.playerstab.PlayerIcons
+import com.zi.carcassonecompanion.ui.theme.PlayerColorPalette
 import kotlin.math.roundToInt
 import kotlin.random.Random
 
-data class MockPlayer(val name: String)
+data class MockPlayer(
+    val name: String,
+    val iconKey: String,
+    val color: String
+)
 
 data class MockPointType(val name: String, val maxScore: Int)
 
@@ -134,8 +141,18 @@ object LargeMockDataGenerator {
             )
         }
 
+        // Shuffle the palette so the 20 demo players get 20 distinct colors,
+        // which makes it easier to tell them apart in the UI.
+        val playerColors = PlayerColorPalette.colors.shuffled(random)
+
         return MockDataSet(
-            players = playerNames.map(::MockPlayer),
+            players = playerNames.mapIndexed { index, name ->
+                MockPlayer(
+                    name = name,
+                    iconKey = PlayerIcons.allKeys.random(random),
+                    color = playerColors[index % playerColors.size].toHexString()
+                )
+            },
             gameTypes = gameTypes,
             games = games
         )

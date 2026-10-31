@@ -59,7 +59,13 @@ class DebugDatabaseSeeder @Inject constructor(
             }
 
             val playerIds = playerDao.insertPlayers(
-                dataSet.players.map { PlayerEntity(name = it.name) }
+                dataSet.players.map {
+                    PlayerEntity(
+                        name = it.name,
+                        iconKey = it.iconKey,
+                        color = it.color
+                    )
+                }
             )
 
             val gameIds = gameDao.insertGames(
