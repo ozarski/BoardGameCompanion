@@ -1,4 +1,4 @@
-package com.zi.carcassonecompanion.feature.playerlist
+package com.zi.carcassonecompanion.ui.playerstab
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,7 +15,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.zi.carcassonecompanion.ui.playerstab.PlayerCard
+import com.zi.carcassonecompanion.feature.playerlist.PlayerListViewModel
 import com.zi.carcassonecompanion.ui.theme.Dimens
 
 @Composable
@@ -35,7 +35,7 @@ fun PlayerListScreen(viewModel: PlayerListViewModel = hiltViewModel()) {
         ) {
             items(state.players.size) { index ->
                 val player = state.players[index]
-                Box(modifier = Modifier.padding(Dimens.paddingSmall)) {
+                Box(modifier = Modifier.padding(Dimens.paddingMedium)) {
                     PlayerCard(player)
                 }
             }

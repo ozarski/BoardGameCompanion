@@ -1,4 +1,4 @@
-package com.zi.carcassonecompanion.feature.gamelist
+package com.zi.carcassonecompanion.ui.gamestab
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -13,7 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.zi.carcassonecompanion.ui.gamestab.GameCard
+import com.zi.carcassonecompanion.feature.gamelist.GameListViewModel
 import com.zi.carcassonecompanion.ui.theme.Dimens
 
 @Composable

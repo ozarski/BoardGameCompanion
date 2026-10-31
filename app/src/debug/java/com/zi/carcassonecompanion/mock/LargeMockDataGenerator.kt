@@ -121,7 +121,7 @@ object LargeMockDataGenerator {
         val games = dates.map { date ->
             val gameTypeIndex = random.nextInt(gameTypes.size)
             val gameType = gameTypes[gameTypeIndex]
-            val playerCount = random.nextInt(2, 6)
+            val playerCount = random.nextInt(2, 8)
             val playerIndices = playerNames.indices.shuffled(random).take(playerCount)
 
             val scores = playerIndices.map { playerIndex ->

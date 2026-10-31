@@ -12,11 +12,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.navigation.NavController
-import com.zi.carcassonecompanion.feature.gamelist.GameListScreen
-import com.zi.carcassonecompanion.feature.playerlist.PlayerListScreen
 import com.zi.carcassonecompanion.feature.typeslist.TypesListScreen
 import com.zi.carcassonecompanion.ui.base.BackgroundOrientation
 import com.zi.carcassonecompanion.ui.base.BaseBackground
+import com.zi.carcassonecompanion.ui.gamestab.GameListScreen
+import com.zi.carcassonecompanion.ui.playerstab.PlayerListScreen
 import com.zi.carcassonecompanion.ui.theme.Dimens
 
 @Composable
