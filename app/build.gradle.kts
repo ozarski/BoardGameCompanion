@@ -1,9 +1,39 @@
+import com.zi.carcassonecompanion.gradle.GeneratePlayerIconsTask
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.hilt)
     alias(libs.plugins.ksp)
 
+}
+
+val generatedIconsDir = layout.buildDirectory.dir("generated/playerIcons")
+
+val generatePlayerIcons = tasks.register<GeneratePlayerIconsTask>("generatePlayerIcons") {
+    description = "Generates the PlayerIcons catalog from the Material filled icons"
+    generatedPackage.set("com.zi.carcassonecompanion.ui.playerstab")
+    classpath.from(
+        configurations.named("debugCompileClasspath").map { configuration ->
+            configuration.incoming.artifactView {
+                componentFilter { component ->
+                    component is ModuleComponentIdentifier &&
+                            component.group == "androidx.compose.material" &&
+                            component.module.startsWith("material-icons")
+                }
+            }.files
+        }
+    )
+    outputDir.set(generatedIconsDir)
+}
+
+androidComponents {
+    onVariants { variant ->
+        variant.sources.kotlin?.addGeneratedSourceDirectory(
+            generatePlayerIcons,
+            GeneratePlayerIconsTask::outputDir
+        )
+    }
 }
 
 android {
