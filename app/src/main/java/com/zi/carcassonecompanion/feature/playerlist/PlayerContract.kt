@@ -1,5 +1,6 @@
 package com.zi.carcassonecompanion.feature.playerlist
 
+import androidx.compose.ui.graphics.Color
 import com.zi.carcassonecompanion.domain.models.PlayerModel
 
 object PlayerContract {
@@ -13,7 +14,7 @@ object PlayerContract {
     )
 
     sealed class Intent {
-        data class AddPlayer(val name: String) : Intent()
+        data class AddPlayer(val name: String, val iconKey: String, val color: Color) : Intent()
         data class EditPlayer(val player: PlayerModel) : Intent()
         data class DeletePlayer(val player: PlayerModel) : Intent()
     }
