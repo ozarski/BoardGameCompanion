@@ -1,7 +1,7 @@
 package com.zi.carcassonecompanion.mock
 
 import com.zi.carcassonecompanion.core.toHexString
-import com.zi.carcassonecompanion.ui.playerstab.PlayerIcons
+import com.zi.carcassonecompanion.ui.playerstab.ExtendedIcons
 import com.zi.carcassonecompanion.ui.theme.PlayerColorPalette
 import kotlin.math.roundToInt
 import kotlin.random.Random
@@ -12,7 +12,12 @@ data class MockPlayer(
     val color: String
 )
 
-data class MockPointType(val name: String, val maxScore: Int)
+data class MockPointType(
+    val name: String,
+    val maxScore: Int,
+    val iconKey: String,
+    val color: String
+)
 
 data class MockGameType(val name: String, val pointTypes: List<MockPointType>)
 
@@ -52,55 +57,59 @@ object LargeMockDataGenerator {
         "Kasia", "Łukasz", "Ewa", "Damian", "Iwona"
     )
 
-    private val gameTypes = listOf(
-        MockGameType(
+    private data class PointTypeTemplate(val name: String, val maxScore: Int)
+
+    private data class GameTypeTemplate(val name: String, val pointTypes: List<PointTypeTemplate>)
+
+    private val gameTypeTemplates = listOf(
+        GameTypeTemplate(
             name = "Carcassonne",
             pointTypes = listOf(
-                MockPointType("Road", 30),
-                MockPointType("City", 50),
-                MockPointType("Monastery", 20),
-                MockPointType("Farm", 45),
-                MockPointType("Shield", 15)
+                PointTypeTemplate("Road", 30),
+                PointTypeTemplate("City", 50),
+                PointTypeTemplate("Monastery", 20),
+                PointTypeTemplate("Farm", 45),
+                PointTypeTemplate("Shield", 15)
             )
         ),
-        MockGameType(
+        GameTypeTemplate(
             name = "Carcassonne: Hunters & Gatherers",
             pointTypes = listOf(
-                MockPointType("Road", 30),
-                MockPointType("City", 45),
-                MockPointType("Monastery", 20),
-                MockPointType("Meadow", 40),
-                MockPointType("Hunting", 25),
-                MockPointType("River", 15)
+                PointTypeTemplate("Road", 30),
+                PointTypeTemplate("City", 45),
+                PointTypeTemplate("Monastery", 20),
+                PointTypeTemplate("Meadow", 40),
+                PointTypeTemplate("Hunting", 25),
+                PointTypeTemplate("River", 15)
             )
         ),
-        MockGameType(
+        GameTypeTemplate(
             name = "Carcassonne: South Seas",
             pointTypes = listOf(
-                MockPointType("Island", 40),
-                MockPointType("Pirate", 20),
-                MockPointType("Fish", 35),
-                MockPointType("Market", 30),
-                MockPointType("Boat", 15)
+                PointTypeTemplate("Island", 40),
+                PointTypeTemplate("Pirate", 20),
+                PointTypeTemplate("Fish", 35),
+                PointTypeTemplate("Market", 30),
+                PointTypeTemplate("Boat", 15)
             )
         ),
-        MockGameType(
+        GameTypeTemplate(
             name = "Carcassonne: Amazonas",
             pointTypes = listOf(
-                MockPointType("Village", 35),
-                MockPointType("River", 30),
-                MockPointType("Jungle", 45),
-                MockPointType("Temple", 25)
+                PointTypeTemplate("Village", 35),
+                PointTypeTemplate("River", 30),
+                PointTypeTemplate("Jungle", 45),
+                PointTypeTemplate("Temple", 25)
             )
         ),
-        MockGameType(
+        GameTypeTemplate(
             name = "Carcassonne: Gold Rush",
             pointTypes = listOf(
-                MockPointType("City", 45),
-                MockPointType("Mountain", 30),
-                MockPointType("Railway", 35),
-                MockPointType("Mine", 40),
-                MockPointType("River", 20)
+                PointTypeTemplate("City", 45),
+                PointTypeTemplate("Mountain", 30),
+                PointTypeTemplate("Railway", 35),
+                PointTypeTemplate("Mine", 40),
+                PointTypeTemplate("River", 20)
             )
         )
     )
@@ -118,9 +127,28 @@ object LargeMockDataGenerator {
         // similarly across games, making the generated data look less uniform.
         val skills = playerNames.indices.map { random.nextDouble(0.65, 1.35) }
 
+        // Give point types an icon and color too, using the same approach as players.
+        val pointTypeColors = PlayerColorPalette.colors.shuffled(random)
+        var pointTypeColorIndex = 0
+        val mockGameTypes = gameTypeTemplates.map { template ->
+            MockGameType(
+                name = template.name,
+                pointTypes = template.pointTypes.map { pointType ->
+                    val color = pointTypeColors[pointTypeColorIndex % pointTypeColors.size]
+                    pointTypeColorIndex++
+                    MockPointType(
+                        name = pointType.name,
+                        maxScore = pointType.maxScore,
+                        iconKey = ExtendedIcons.allKeys.random(random),
+                        color = color.toHexString()
+                    )
+                }
+            )
+        }
+
         val games = dates.map { date ->
-            val gameTypeIndex = random.nextInt(gameTypes.size)
-            val gameType = gameTypes[gameTypeIndex]
+            val gameTypeIndex = random.nextInt(mockGameTypes.size)
+            val gameType = mockGameTypes[gameTypeIndex]
             val playerCount = random.nextInt(2, 8)
             val playerIndices = playerNames.indices.shuffled(random).take(playerCount)
 
@@ -149,11 +177,11 @@ object LargeMockDataGenerator {
             players = playerNames.mapIndexed { index, name ->
                 MockPlayer(
                     name = name,
-                    iconKey = PlayerIcons.allKeys.random(random),
+                    iconKey = ExtendedIcons.allKeys.random(random),
                     color = playerColors[index % playerColors.size].toHexString()
                 )
             },
-            gameTypes = gameTypes,
+            gameTypes = mockGameTypes,
             games = games
         )
     }

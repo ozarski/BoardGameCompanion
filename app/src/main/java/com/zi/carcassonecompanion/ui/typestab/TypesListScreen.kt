@@ -55,6 +55,7 @@ import com.zi.carcassonecompanion.domain.models.PointTypeModel
 import com.zi.carcassonecompanion.ui.base.BackgroundOrientation
 import com.zi.carcassonecompanion.ui.base.BaseBackground
 import com.zi.carcassonecompanion.ui.base.BaseCheckbox
+import com.zi.carcassonecompanion.ui.playerstab.ExtendedIcons
 import com.zi.carcassonecompanion.ui.theme.BaseColors
 import com.zi.carcassonecompanion.ui.theme.Brushes
 import com.zi.carcassonecompanion.ui.theme.Dimens
@@ -265,7 +266,11 @@ fun TypeGrid(types: List<PointTypeModel>) {
         items(types.size) { index ->
             Box(modifier = Modifier.padding(Dimens.paddingMedium)) {
                 val type = types[index]
-                IconCard(type.name)
+                IconCard(
+                    type.name,
+                    icon = ExtendedIcons.imageVector(type.iconKey),
+                    iconColor = type.color
+                )
             }
         }
     }

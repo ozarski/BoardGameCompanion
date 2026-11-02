@@ -52,7 +52,9 @@ class DebugDatabaseSeeder @Inject constructor(
                     gameType.pointTypes.map { pointType ->
                         PointTypeEntity(
                             gameTypeId = gameTypeIds[index],
-                            name = pointType.name
+                            name = pointType.name,
+                            iconKey = pointType.iconKey,
+                            color = pointType.color
                         )
                     }
                 )

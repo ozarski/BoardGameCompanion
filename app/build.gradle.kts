@@ -1,4 +1,4 @@
-import com.zi.carcassonecompanion.gradle.GeneratePlayerIconsTask
+import com.zi.carcassonecompanion.gradle.GenerateExtendedIconsTask
 
 plugins {
     alias(libs.plugins.android.application)
@@ -8,10 +8,10 @@ plugins {
 
 }
 
-val generatedIconsDir = layout.buildDirectory.dir("generated/playerIcons")
+val generatedIconsDir = layout.buildDirectory.dir("generated/extendedIcons")
 
-val generatePlayerIcons = tasks.register<GeneratePlayerIconsTask>("generatePlayerIcons") {
-    description = "Generates the PlayerIcons catalog from the Material filled icons"
+val generateExtendedIcons = tasks.register<GenerateExtendedIconsTask>("generateExtendedIcons") {
+    description = "Generates the ExtendedIcons catalog from the Material filled icons"
     generatedPackage.set("com.zi.carcassonecompanion.ui.playerstab")
     classpath.from(
         configurations.named("debugCompileClasspath").map { configuration ->
@@ -30,8 +30,8 @@ val generatePlayerIcons = tasks.register<GeneratePlayerIconsTask>("generatePlaye
 androidComponents {
     onVariants { variant ->
         variant.sources.kotlin?.addGeneratedSourceDirectory(
-            generatePlayerIcons,
-            GeneratePlayerIconsTask::outputDir
+            generateExtendedIcons,
+            GenerateExtendedIconsTask::outputDir
         )
     }
 }

@@ -40,7 +40,7 @@ fun PlayerListScreen(viewModel: PlayerListViewModel = hiltViewModel()) {
                     IconCard(
                         player.name,
                         iconColor = player.color,
-                        icon = PlayerIcons.imageVector(player.iconKey)
+                        icon = ExtendedIcons.imageVector(player.iconKey)
                     )
                 }
             }
