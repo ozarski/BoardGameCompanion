@@ -24,11 +24,11 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.zi.carcassonecompanion.ui.theme.BaseColors
+import com.zi.carcassonecompanion.ui.theme.Brushes
 import com.zi.carcassonecompanion.ui.theme.Dimens
 import com.zi.carcassonecompanion.ui.theme.Transparency
 
@@ -45,12 +45,6 @@ fun BaseCard(
     CompositionLocalProvider(
         LocalRippleConfiguration provides RippleConfiguration(color = BaseColors.secondaryDark)
     ) {
-        val borderBrush = Brush.horizontalGradient(
-            listOf(
-                BaseColors.secondaryDark.copy(alpha = Transparency.TRANSPARENCY_10),
-                BaseColors.secondary.copy(alpha = Transparency.TRANSPARENCY_10),
-            )
-        )
         Card(
             modifier = modifier
                 .combinedClickable(
@@ -70,7 +64,7 @@ fun BaseCard(
             colors = CardDefaults.cardColors(containerColor = BaseColors.primary.copy(alpha = Transparency.TRANSPARENCY_30)),
             border = BorderStroke(
                 Dimens.strokeWidthMedium,
-                borderBrush
+                Brushes.BorderBrush
             ),
         ) {
             Box(modifier = Modifier.padding(Dimens.paddingLarge)) {

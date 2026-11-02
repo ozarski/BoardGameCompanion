@@ -17,6 +17,7 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zi.carcassonecompanion.feature.playerlist.PlayerListViewModel
 import com.zi.carcassonecompanion.ui.theme.Dimens
+import com.zi.carcassonecompanion.ui.typestab.IconCard
 
 @Composable
 fun PlayerListScreen(viewModel: PlayerListViewModel = hiltViewModel()) {
@@ -36,7 +37,11 @@ fun PlayerListScreen(viewModel: PlayerListViewModel = hiltViewModel()) {
             items(state.players.size) { index ->
                 val player = state.players[index]
                 Box(modifier = Modifier.padding(Dimens.paddingMedium)) {
-                    PlayerCard(player)
+                    IconCard(
+                        player.name,
+                        iconColor = player.color,
+                        icon = PlayerIcons.imageVector(player.iconKey)
+                    )
                 }
             }
             item {

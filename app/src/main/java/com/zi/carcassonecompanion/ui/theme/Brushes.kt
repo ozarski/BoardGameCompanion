@@ -40,4 +40,11 @@ object Brushes {
             BaseColors.secondary.copy(alpha = Transparency.TRANSPARENCY_10),
         )
     )
+
+    val BorderBrush = Brush.horizontalGradient(
+        listOf(
+            BaseColors.secondaryDark.copy(alpha = Transparency.TRANSPARENCY_10),
+            BaseColors.secondary.copy(alpha = Transparency.TRANSPARENCY_10),
+        )
+    )
 }

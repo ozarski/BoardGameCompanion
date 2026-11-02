@@ -1,7 +1,12 @@
 package com.zi.carcassonecompanion.ui.shell.tabs
 
-import androidx.compose.animation.Crossfade
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -32,14 +37,19 @@ fun TabsScreen(navController: NavController) {
             verticalArrangement = Arrangement.Center
         ) {
             BaseBackground(
-                modifier = Modifier.fillMaxSize(),
-                orientation = BackgroundOrientation.Horizontal
+                modifier = Modifier.fillMaxSize(), orientation = BackgroundOrientation.Horizontal
             ) {
-                Crossfade(
-                    targetState = state.selectedTab,
-                    animationSpec = tween(Dimens.ANIMATION_DURATION_SHORT)
-                ) { tab ->
-                    when (tab) {
+                AnimatedContent(
+                    targetState = state.selectedTab, transitionSpec = {
+                        if (targetState > initialState) {
+                            slideInHorizontally(animationSpec = tween(durationMillis = Dimens.ANIMATION_DURATION_SHORT)) { height -> height } + fadeIn() togetherWith
+                                    slideOutHorizontally(animationSpec = tween(durationMillis = Dimens.ANIMATION_DURATION_SHORT)) { height -> -height } + fadeOut()
+                        } else {
+                            slideInHorizontally(animationSpec = tween(durationMillis = Dimens.ANIMATION_DURATION_SHORT)) { height -> -height } + fadeIn() togetherWith
+                                    slideOutHorizontally(animationSpec = tween(durationMillis = Dimens.ANIMATION_DURATION_SHORT)) { height -> height } + fadeOut()
+                        }
+                    }) {
+                    when (it) {
                         TabsContract.Tabs.Games -> {
                             GameListScreen()
                         }

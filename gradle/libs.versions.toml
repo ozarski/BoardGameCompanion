@@ -13,6 +13,7 @@ androidxHilt = "1.4.0"
 lifecycle = "2.11.0"
 room = "2.8.4"
 ksp = "2.3.11"
+animation = "1.12.1"
 
 
 [libraries]
@@ -38,6 +39,7 @@ lifecycle-runtime-compose = { group = "androidx.lifecycle", name = "lifecycle-ru
 room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
 room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "room" }
 room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+androidx-compose-animation = { group = "androidx.compose.animation", name = "animation", version.ref = "animation" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

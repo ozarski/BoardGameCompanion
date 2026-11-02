@@ -15,9 +15,12 @@ object Dimens {
     val spacerSizeExtraLarge = 32.dp
     val tabbedListBottomSpacer = 72.dp
 
+
+    const val ANIMATION_DURATION_VERY_LONG = 500
     const val ANIMATION_DURATION_LONG = 350
     const val ANIMATION_DURATION_MEDIUM = 250
     const val ANIMATION_DURATION_SHORT = 150
+    const val ANIMATION_DURATION_VERY_SHORT = 75
 
     val tabItemMinWidth = 90.dp
 

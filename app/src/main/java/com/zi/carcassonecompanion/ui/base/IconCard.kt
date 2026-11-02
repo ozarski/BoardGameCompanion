@@ -1,4 +1,4 @@
-package com.zi.carcassonecompanion.ui.playerstab
+package com.zi.carcassonecompanion.ui.typestab
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -7,20 +7,30 @@ import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Circle
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import com.zi.carcassonecompanion.domain.models.PlayerModel
 import com.zi.carcassonecompanion.ui.base.BaseBackground
 import com.zi.carcassonecompanion.ui.base.BaseCard
+import com.zi.carcassonecompanion.ui.theme.BaseColors
 import com.zi.carcassonecompanion.ui.theme.Dimens
 import com.zi.carcassonecompanion.ui.theme.Typography
 
 @Composable
-fun PlayerCard(player: PlayerModel) {
+fun IconCard(
+    label: String,
+    textColor: Color = BaseColors.textSecondary,
+    iconColor: Color = BaseColors.textSecondary,
+    icon: ImageVector = Icons.Filled.Circle
+) {
     BaseCard {
         Column(
             modifier = Modifier
@@ -30,15 +40,18 @@ fun PlayerCard(player: PlayerModel) {
             verticalArrangement = Arrangement.Center
         ) {
             Icon(
-                PlayerIcons.imageVector(player.iconKey),
+                icon,
                 contentDescription = "player icon",
                 modifier = Modifier.size(Dimens.iconSizeLarge),
-                tint = player.color
+                tint = iconColor
             )
             Spacer(modifier = Modifier.size(Dimens.spacerSizeMedium))
             Text(
-                player.name,
-                style = Typography.titleLarge
+                label,
+                style = Typography.titleMedium,
+                color = textColor,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
             )
         }
     }
@@ -46,14 +59,10 @@ fun PlayerCard(player: PlayerModel) {
 
 @Preview
 @Composable
-fun PlayerCardPreview() {
-    val player = PlayerModel(
-        id = 1,
-        name = "John Doe"
-    )
+fun IconCardPreview() {
     BaseBackground {
         Column(modifier = Modifier.padding(Dimens.paddingMedium)) {
-            PlayerCard(player)
+            IconCard("Card Name")
         }
     }
 }
