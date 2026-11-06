@@ -35,7 +35,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.unit.Constraints
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.navigation.NavController
 import com.zi.carcassonecompanion.ui.base.BaseFAB
+import com.zi.carcassonecompanion.ui.navigation.Screens
 import com.zi.carcassonecompanion.ui.theme.BaseColors
 import com.zi.carcassonecompanion.ui.theme.Dimens
 import com.zi.carcassonecompanion.ui.theme.Transparency
@@ -46,6 +48,7 @@ import kotlin.time.Duration.Companion.milliseconds
 @Composable
 fun TabsBar(
     modifier: Modifier = Modifier,
+    navController: NavController,
     onTabSelect: (TabsContract.Tabs) -> Unit,
 ) {
     val viewModel: TabsViewModel = hiltViewModel()
@@ -77,7 +80,9 @@ fun TabsBar(
             AddButton(
                 modifier = Modifier,
                 onPlayerAdd = {},
-                onGameAdd = {},
+                onGameAdd = {
+                    navController.navigate(Screens.AddGame.route)
+                },
                 onTypeAdd = {},
                 onHold = {},
             )

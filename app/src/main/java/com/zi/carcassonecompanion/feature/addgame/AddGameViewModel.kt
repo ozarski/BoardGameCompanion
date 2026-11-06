@@ -1,6 +1,7 @@
 package com.zi.carcassonecompanion.feature.addgame
 
 import androidx.lifecycle.viewModelScope
+import com.zi.carcassonecompanion.domain.models.PlayerModel
 import com.zi.carcassonecompanion.domain.repository.GameRepository
 import com.zi.carcassonecompanion.domain.repository.GameTypeRepository
 import com.zi.carcassonecompanion.domain.repository.PlayerRepository
@@ -26,7 +27,7 @@ class AddGameViewModel @Inject constructor(
 ) : MviViewModel<AddGameContract.State, AddGameContract.Intent, AddGameContract.Effect>() {
     override fun initialState(): AddGameContract.State = AddGameContract.State(
         isLoading = true,
-        players = emptyMap(),
+        players = emptyList(),
         playersWithPoints = emptyList(),
         availablePointTypes = emptyList(),
         selectedPointType = null,
@@ -90,9 +91,7 @@ class AddGameViewModel @Inject constructor(
                 playerRepo.observePlayers().collectLatest { playerList ->
                     updateState {
                         copy(
-                            players = players.ifEmpty {
-                                playerList.associateWith { false }
-                            },
+                            players = playerList,
                             isLoading = false
                         )
                     }
@@ -101,7 +100,7 @@ class AddGameViewModel @Inject constructor(
                 updateState {
                     copy(
                         isLoading = false,
-                        players = emptyMap()
+                        players = emptyList()
                     )
                 }
                 emitEffect(AddGameContract.Effect.ShowError(message = e.message ?: "Unknown error"))
@@ -109,13 +108,23 @@ class AddGameViewModel @Inject constructor(
         }
     }
 
+    fun isPlayerPicked(player: PlayerModel): Boolean {
+        return state.value.pickedPlayers.contains(player)
+    }
+
     override fun processIntent(intent: AddGameContract.Intent) {
         when (intent) {
             is AddGameContract.Intent.TogglePlayer -> {
-                updateState {
-                    copy(players = players.toMutableMap().apply {
-                        put(intent.player, !(players[intent.player] ?: false))
-                    })
+                if (!isPlayerPicked(intent.player)) {
+                    updateState {
+                        copy(pickedPlayers = state.value.pickedPlayers + intent.player)
+                    }
+                } else {
+                    updateState {
+                        copy(
+                            pickedPlayers = state.value.pickedPlayers.toMutableList()
+                                .apply { this.remove(intent.player) })
+                    }
                 }
             }
 

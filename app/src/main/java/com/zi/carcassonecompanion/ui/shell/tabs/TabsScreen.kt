@@ -48,7 +48,8 @@ fun TabsScreen(navController: NavController) {
                             slideInHorizontally(animationSpec = tween(durationMillis = Dimens.ANIMATION_DURATION_SHORT)) { height -> -height } + fadeIn() togetherWith
                                     slideOutHorizontally(animationSpec = tween(durationMillis = Dimens.ANIMATION_DURATION_SHORT)) { height -> height } + fadeOut()
                         }
-                    }) {
+                    }
+                ) {
                     when (it) {
                         TabsContract.Tabs.Games -> {
                             GameListScreen()
@@ -67,6 +68,7 @@ fun TabsScreen(navController: NavController) {
         }
         TabsBar(
             modifier = Modifier.align(alignment = Alignment.BottomCenter),
+            navController = navController
         ) { tab ->
             viewModel.sendIntent(TabsContract.Intent.SelectTab(tab))
         }

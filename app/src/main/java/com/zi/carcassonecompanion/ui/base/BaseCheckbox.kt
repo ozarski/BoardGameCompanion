@@ -1,5 +1,6 @@
 package com.zi.carcassonecompanion.ui.base
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
@@ -57,24 +58,32 @@ fun BaseCheckbox(
         Row(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
-            DefaultCheckboxIcon(
-                checked,
-                contentColorChecked,
-                contentColorUnchecked,
-                checkedIcon,
-                uncheckedIcon
-            )
-            Text(
-                label,
-                style = Typography.labelMedium,
-                modifier = Modifier.padding(
-                    horizontal = Dimens.paddingLarge,
-                    vertical = Dimens.paddingMedium
-                ),
-                color = if (checked) contentColorChecked else contentColorUnchecked,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+            AnimatedContent(
+                targetState = checked
+            ) { checked ->
+                DefaultCheckboxIcon(
+                    checked,
+                    contentColorChecked,
+                    contentColorUnchecked,
+                    checkedIcon,
+                    uncheckedIcon
+                )
+            }
+            AnimatedContent(
+                targetState = checked
+            ) { checked ->
+                Text(
+                    label,
+                    style = Typography.labelMedium,
+                    modifier = Modifier.padding(
+                        horizontal = Dimens.paddingLarge,
+                        vertical = Dimens.paddingMedium
+                    ),
+                    color = if (checked) contentColorChecked else contentColorUnchecked,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
         }
     }
 }

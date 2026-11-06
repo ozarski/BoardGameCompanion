@@ -19,8 +19,8 @@ import com.zi.carcassonecompanion.ui.theme.Typography
 
 @Composable
 fun BaseButton(
-    modifier: Modifier = Modifier,
     label: String,
+    modifier: Modifier = Modifier,
     buttonColor: Color = BaseColors.primary,
     textColor: Color = BaseColors.textPrimary,
     enabled: Boolean = true,

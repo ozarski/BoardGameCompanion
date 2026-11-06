@@ -31,6 +31,9 @@ fun GameListScreen(
         verticalArrangement = Arrangement.Top
     ) {
         LazyColumn {
+            item {
+                Spacer(modifier = Modifier.size(Dimens.spacerSizeSmall))
+            }
             items(state.games.size) { index ->
                 val game = state.games[index]
                 GameCard(game)

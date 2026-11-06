@@ -14,7 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.zi.carcassonecompanion.feature.addgame.AddGameScreen
+import com.zi.carcassonecompanion.ui.addgamescreen.AddGameScreen
 import com.zi.carcassonecompanion.ui.navigation.Screens
 import com.zi.carcassonecompanion.ui.shell.tabs.TabsScreen
 import com.zi.carcassonecompanion.ui.theme.CarcassoneCompanionTheme

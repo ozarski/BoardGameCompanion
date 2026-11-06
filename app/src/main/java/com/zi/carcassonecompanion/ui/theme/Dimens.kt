@@ -41,6 +41,7 @@ object Dimens {
     val strokeWidthSmall = 1.dp
     val strokeWidthMedium = 2.dp
     val strokeWidthLarge = 4.dp
+    val numberedCheckboxStroke = 1.5.dp
 
     val textFieldIconSize = 20.dp
 
@@ -48,4 +49,10 @@ object Dimens {
     val iconSizeMedium = 32.dp
     val iconSizeLarge = 48.dp
     val iconSizeExtraLarge = 64.dp
+
+    val playerPickListSize = 400.dp
+
+    val playerListFadeGradient = 16.dp
+
+    val gameTypeListMaxHeight = 400.dp
 }
