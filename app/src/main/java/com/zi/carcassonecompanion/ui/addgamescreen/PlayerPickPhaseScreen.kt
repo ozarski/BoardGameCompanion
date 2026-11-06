@@ -44,8 +44,8 @@ import com.zi.carcassonecompanion.ui.base.DropdownExpanded
 import com.zi.carcassonecompanion.ui.base.NumberedCheckbox
 import com.zi.carcassonecompanion.ui.base.drawFadingEdgesRounded
 import com.zi.carcassonecompanion.ui.theme.BaseColors
-import com.zi.carcassonecompanion.ui.theme.Brushes
 import com.zi.carcassonecompanion.ui.theme.Dimens
+import com.zi.carcassonecompanion.ui.theme.Transparency
 
 @Composable
 fun PlayerPickPhaseScreen(viewModel: AddGameViewModel) {
@@ -68,7 +68,7 @@ fun PlayerPickPhaseScreen(viewModel: AddGameViewModel) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        TopBar(viewModel, state)
+        GameTypeDropdown(viewModel, state)
         Spacer(modifier = Modifier.size(Dimens.spacerSizeMedium))
         val listState = rememberLazyListState()
         LazyColumn(
@@ -77,11 +77,11 @@ fun PlayerPickPhaseScreen(viewModel: AddGameViewModel) {
                 .height(Dimens.playerPickListSize)
                 .border(
                     width = Dimens.strokeWidthMedium,
-                    brush = Brushes.BorderBrush,
+                    color = BaseColors.primary.copy(alpha = Transparency.TRANSPARENCY_30),
                     shape = RoundedCornerShape(Dimens.cornerRadiusLarge)
                 )
                 .background(
-                    brush = Brushes.Popup,
+                    color = BaseColors.primary.copy(Transparency.TRANSPARENCY_10),
                     shape = RoundedCornerShape(Dimens.cornerRadiusLarge)
                 )
                 .drawFadingEdgesRounded(
@@ -104,7 +104,11 @@ fun PlayerPickPhaseScreen(viewModel: AddGameViewModel) {
                     number = state.pickedPlayers.indexOf(player) + 1,
                     uncheckedIcon = rememberVectorPainter(Icons.Filled.Clear),
                     label = player.name,
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    colorChecked = BaseColors.secondary.copy(Transparency.TRANSPARENCY_70),
+                    colorUnchecked = BaseColors.secondaryDark.copy(Transparency.TRANSPARENCY_50),
+                    contentColorChecked = BaseColors.textPrimary,
+                    contentColorUnchecked = BaseColors.textSecondary
                 ) {
                     viewModel.sendIntent(AddGameContract.Intent.TogglePlayer(player))
                 }
@@ -117,7 +121,7 @@ fun PlayerPickPhaseScreen(viewModel: AddGameViewModel) {
 }
 
 @Composable
-fun TopBar(viewModel: AddGameViewModel, state: AddGameContract.State) {
+fun GameTypeDropdown(viewModel: AddGameViewModel, state: AddGameContract.State) {
     Box(
         contentAlignment = Alignment.TopCenter
     ) {

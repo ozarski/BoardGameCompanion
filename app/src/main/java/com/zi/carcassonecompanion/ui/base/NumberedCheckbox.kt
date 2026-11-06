@@ -117,7 +117,7 @@ fun NumberedCheckboxIcon(
             Text(
                 number.toString(),
                 style = Typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
-                color = BaseColors.textPrimary,
+                color = colorChecked,
                 textAlign = TextAlign.Center,
             )
         }
