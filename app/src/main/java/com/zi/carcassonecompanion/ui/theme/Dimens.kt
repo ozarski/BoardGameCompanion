@@ -3,6 +3,7 @@ package com.zi.carcassonecompanion.ui.theme
 import androidx.compose.ui.unit.dp
 
 object Dimens {
+    val playerListMaxHeight = 300.dp
     val paddingSmall = 4.dp
     val paddingMedium = 8.dp
     val paddingLarge = 16.dp
@@ -56,4 +57,6 @@ object Dimens {
     val playerListFadeGradient = 16.dp
 
     val gameTypeListMaxHeight = 400.dp
+
+    val pointTypeDropdownCollapsedHeight = 60.dp
 }

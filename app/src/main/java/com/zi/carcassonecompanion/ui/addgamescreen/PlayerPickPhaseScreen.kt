@@ -50,17 +50,6 @@ import com.zi.carcassonecompanion.ui.theme.Transparency
 @Composable
 fun PlayerPickPhaseScreen(viewModel: AddGameViewModel) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
-        BaseButton(
-            "Continue",
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = Dimens.paddingMedium, vertical = Dimens.paddingLarge),
-            buttonColor = BaseColors.secondary
-        ) {
-            viewModel.sendIntent(AddGameContract.Intent.NextPhase)
-        }
-    }
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -116,6 +105,17 @@ fun PlayerPickPhaseScreen(viewModel: AddGameViewModel) {
             item {
                 Spacer(modifier = Modifier.size(Dimens.spacerSizeLarge))
             }
+        }
+    }
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
+        BaseButton(
+            "Continue",
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = Dimens.paddingMedium, vertical = Dimens.paddingLarge),
+            buttonColor = BaseColors.secondary
+        ) {
+            viewModel.sendIntent(AddGameContract.Intent.NextPhase)
         }
     }
 }

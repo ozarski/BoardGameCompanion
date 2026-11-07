@@ -1,36 +1,46 @@
 package com.zi.carcassonecompanion.ui.addgamescreen
 
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Circle
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.outlined.Circle
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
+import com.zi.carcassonecompanion.ui.base.BaseButton
+import com.zi.carcassonecompanion.ui.base.BaseCheckbox
+import com.zi.carcassonecompanion.ui.theme.BaseColors
+import com.zi.carcassonecompanion.ui.theme.Dimens
+import com.zi.carcassonecompanion.ui.theme.Transparency
 
 @Composable
 fun StackAdjustDialog(
     players: Set<PlayerScore>,
+    pointType: String?,
     onDismiss: () -> Unit,
     onApply: (playerIndex: Int, delta: Int) -> Unit
 ) {
@@ -39,43 +49,37 @@ fun StackAdjustDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        containerColor = BaseColors.secondaryDark.copy(alpha = Transparency.TRANSPARENCY_90),
         title = {
-            Text("Add points")
+            Text(pointType?.let { "$pointType points" } ?: "Invalid point type")
         },
+        titleContentColor = BaseColors.secondary,
         text = {
             Row(
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier
+                    .fillMaxWidth()
             ) {
                 // Left column: player list
-                Column(
+                LazyColumn(
                     verticalArrangement = Arrangement.spacedBy(4.dp),
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(max = Dimens.playerListMaxHeight)
                 ) {
-                    players.forEachIndexed { index, player ->
+                    items(players.size) { index ->
+                        val player = players.elementAt(index)
                         val isSelected = index == selectedIndex.intValue
-                        val shape = RoundedCornerShape(6.dp)
-                        Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .clip(shape)
-                                .then(
-                                    if (isSelected) Modifier.border(
-                                        1.5.dp,
-                                        MaterialTheme.colorScheme.primary,
-                                        shape
-                                    ) else Modifier
-                                )
-                                .clickable { selectedIndex.intValue = index }
-                                .padding(horizontal = 8.dp, vertical = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(8.dp)
+                        BaseCheckbox(
+                            checked = isSelected,
+                            checkedIcon = rememberVectorPainter(Icons.Filled.Circle),
+                            uncheckedIcon = rememberVectorPainter(Icons.Outlined.Circle),
+                            label = player.name,
+                            colorChecked = BaseColors.secondary.copy(alpha = Transparency.TRANSPARENCY_90),
+                            colorUnchecked = Color.Transparent,
+                            contentColorUnchecked = BaseColors.secondary
                         ) {
-                            Text(
-                                text = player.name,
-                                color = player.color,
-                                style = MaterialTheme.typography.titleMedium
-                            )
+                            selectedIndex.intValue = index
                         }
                     }
                 }
@@ -87,10 +91,14 @@ fun StackAdjustDialog(
                     modifier = Modifier.width(80.dp)
                 ) {
                     IconButton(onClick = {
-                        val d = (delta.value.toIntOrNull() ?: 1) - 1
+                        val d = (delta.value.toIntOrNull() ?: 1) + 1
                         delta.value = d.toString()
                     }) {
-                        Text("-", fontSize = 20.sp)
+                        Icon(
+                            rememberVectorPainter(Icons.Default.KeyboardArrowUp),
+                            "Points increase",
+                            tint = BaseColors.secondary
+                        )
                     }
                     OutlinedTextField(
                         value = delta.value,
@@ -105,28 +113,43 @@ fun StackAdjustDialog(
                         modifier = Modifier.width(64.dp),
                         textStyle = MaterialTheme.typography.titleMedium.copy(textAlign = TextAlign.Center),
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                        singleLine = true
+                        singleLine = true,
+                        colors = OutlinedTextFieldDefaults.colors(
+                            unfocusedBorderColor = BaseColors.secondary,
+                            focusedBorderColor = BaseColors.secondary,
+                            cursorColor = BaseColors.secondary,
+                            focusedTextColor = BaseColors.secondary,
+                            unfocusedTextColor = BaseColors.secondary
+                        )
                     )
                     IconButton(onClick = {
-                        val d = (delta.value.toIntOrNull() ?: 0) + 1
+                        val d = (delta.value.toIntOrNull() ?: 0) - 1
                         delta.value = d.toString()
                     }) {
-                        Text("+", fontSize = 20.sp)
+                        Icon(
+                            rememberVectorPainter(Icons.Default.KeyboardArrowDown),
+                            "Points decrease",
+                            tint = BaseColors.secondary
+                        )
                     }
                 }
             }
         },
         confirmButton = {
-            TextButton(onClick = {
+            BaseButton(
+                "Done",
+                buttonColor = BaseColors.secondary
+            ) {
                 val d = delta.value.toIntOrNull() ?: 0
                 if (d != 0) onApply(selectedIndex.intValue, d) else onDismiss()
-            }) {
-                Text("Done")
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text("Cancel")
+            BaseButton(
+                "Cancel",
+                buttonColor = BaseColors.secondary
+            ) {
+                onDismiss()
             }
         }
     )

@@ -91,7 +91,7 @@ class AddGameViewModel @Inject constructor(
                 playerRepo.observePlayers().collectLatest { playerList ->
                     updateState {
                         copy(
-                            players = playerList,
+                            players = playerList.sortedBy { it.name },
                             isLoading = false
                         )
                     }
@@ -150,7 +150,14 @@ class AddGameViewModel @Inject constructor(
                 updateState {
                     copy(
                         phase = when (phase) {
-                            AddGameContract.Phase.ADDING_PLAYERS -> AddGameContract.Phase.ADDING_POINTS
+                            AddGameContract.Phase.ADDING_PLAYERS -> {
+                                if (state.value.pickedPlayers.size > 1) {
+                                    AddGameContract.Phase.ADDING_POINTS
+                                } else {
+                                    AddGameContract.Phase.ADDING_PLAYERS
+                                }
+                            }
+
                             AddGameContract.Phase.ADDING_POINTS -> AddGameContract.Phase.FINAL_RESULTS
                             else -> AddGameContract.Phase.FINAL_RESULTS
                         }

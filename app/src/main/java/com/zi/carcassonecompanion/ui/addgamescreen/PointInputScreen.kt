@@ -10,6 +10,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -19,6 +20,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -32,6 +38,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zi.carcassonecompanion.domain.models.PlayerScoreEntry
 import com.zi.carcassonecompanion.feature.addgame.AddGameContract
 import com.zi.carcassonecompanion.feature.addgame.AddGameViewModel
+import com.zi.carcassonecompanion.ui.base.BaseButton
+import com.zi.carcassonecompanion.ui.theme.BaseColors
 import com.zi.carcassonecompanion.ui.theme.Dimens
 
 @Composable
@@ -56,7 +64,7 @@ fun PointInputScreen(viewModel: AddGameViewModel) {
         val pulseRequest = remember { mutableStateOf<Pair<String, Long>?>(null) }
 
 
-        Spacer(modifier = Modifier.size(Dimens.spacerSizeMedium))
+        Spacer(modifier = Modifier.size(Dimens.spacerSizeLarge))
         ScoreBoard(
             players = playersWithScores,
             onStackTap = { group ->
@@ -67,10 +75,12 @@ fun PointInputScreen(viewModel: AddGameViewModel) {
                 .fillMaxWidth()
                 .weight(1f)
         )
+        Spacer(modifier = Modifier.size(Dimens.spacerSizeLarge))
 
         if (tappedPlayers.isNotEmpty()) {
             StackAdjustDialog(
                 players = tappedPlayers,
+                pointType = state.selectedPointType?.name,
                 onDismiss = { tappedPlayers.clear() },
                 onApply = { playerIndex, delta ->
                     val player = tappedPlayers.elementAt(playerIndex)
@@ -100,16 +110,52 @@ fun PointInputScreen(viewModel: AddGameViewModel) {
             .padding(horizontal = Dimens.paddingMedium, vertical = Dimens.paddingMedium),
         contentAlignment = Alignment.TopCenter
     ) {
-        Row(modifier = Modifier.fillMaxWidth()) {
-            PointTypeDropdown(viewModel, state)
+        Row(
+            modifier = Modifier
+                .fillMaxWidth(),
+            verticalAlignment = Alignment.Top
+        ) {
+            PointTypeDropdown(viewModel, state, Modifier.weight(1f))
+            Spacer(modifier = Modifier.size(Dimens.spacerSizeSmall))
+            IconButton(
+                onClick = {
+                    //TODO("implement add point type popup")
+                },
+                modifier = Modifier
+                    .background(BaseColors.secondary, CircleShape)
+                    .size(Dimens.pointTypeDropdownCollapsedHeight)
+            ) {
+                Icon(
+                    Icons.Default.Add,
+                    "add point type icon",
+                    tint = BaseColors.textPrimary
+                )
+            }
+        }
+    }
+
+    Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.BottomCenter) {
+        BaseButton(
+            "Continue",
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = Dimens.paddingMedium, vertical = Dimens.paddingLarge),
+            buttonColor = BaseColors.secondary
+        ) {
+            viewModel.sendIntent(AddGameContract.Intent.NextPhase)
         }
     }
 }
 
 @Composable
-fun PointTypeDropdown(viewModel: AddGameViewModel, state: AddGameContract.State) {
+fun PointTypeDropdown(
+    viewModel: AddGameViewModel,
+    state: AddGameContract.State,
+    modifier: Modifier
+) {
     Box(
-        contentAlignment = Alignment.TopCenter
+        contentAlignment = Alignment.TopCenter,
+        modifier = modifier.fillMaxWidth()
     ) {
         var dropdownVisible by remember { mutableStateOf(false) }
         val transition = updateTransition(targetState = dropdownVisible, label = "typesDropdown")

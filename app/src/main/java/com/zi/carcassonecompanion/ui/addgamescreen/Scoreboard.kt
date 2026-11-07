@@ -19,8 +19,10 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
+import com.zi.carcassonecompanion.ui.theme.BaseColors
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.min
@@ -317,7 +319,7 @@ fun ScoreBoard(
             when (el) {
                 is PathElement.Line -> {
                     drawLine(
-                        color = Color.Gray,
+                        color = BaseColors.secondary,
                         start = el.start,
                         end = el.end,
                         strokeWidth = strokeW
@@ -338,7 +340,7 @@ fun ScoreBoard(
                     }
                     drawPath(
                         path = path,
-                        color = Color.Gray,
+                        color = BaseColors.secondary,
                         style = Stroke(width = strokeW, cap = StrokeCap.Round)
                     )
                 }
@@ -402,10 +404,10 @@ fun ScoreBoard(
                 drawContext.canvas.nativeCanvas.apply {
                     val paint = android.graphics.Paint().apply {
                         textSize = scoreTextSize.toPx()
-                        color = android.graphics.Color.WHITE
+                        color = BaseColors.textSecondary.toArgb()
                         textAlign = align
                         isFakeBoldText = true
-                        setShadowLayer(3f, 0f, 0f, android.graphics.Color.BLACK)
+                        setShadowLayer(3f, 0f, 0f, android.graphics.Color.TRANSPARENT)
                     }
                     drawText("$realScore", labelX, labelY, paint)
                 }
@@ -435,7 +437,7 @@ fun ScoreBoard(
                 drawContext.canvas.nativeCanvas.apply {
                     val paint = android.graphics.Paint().apply {
                         textSize = markerR * 0.75f
-                        color = android.graphics.Color.WHITE
+                        color = BaseColors.textPrimary.toArgb()
                         textAlign = android.graphics.Paint.Align.CENTER
                         isFakeBoldText = true
                     }
@@ -455,20 +457,14 @@ fun ScoreBoard(
             is PathElement.Arc -> last.end
         }
         drawCircle(
-            color = Color.Gray,
+            color = BaseColors.secondary,
             radius = markerR * 1.2f,
             center = endPoint
-        )
-        drawCircle(
-            color = Color.Black.copy(alpha = 0.3f),
-            radius = markerR * 1.2f,
-            center = endPoint,
-            style = Stroke(width = 1.dp.toPx())
         )
         drawContext.canvas.nativeCanvas.apply {
             val paint = android.graphics.Paint().apply {
                 textSize = markerR * 1.2f * 0.8f
-                color = android.graphics.Color.WHITE
+                color = BaseColors.textPrimary.toArgb()
                 textAlign = android.graphics.Paint.Align.CENTER
                 isFakeBoldText = true
             }
@@ -488,21 +484,15 @@ fun ScoreBoard(
             }
             val startR = markerR * 1.2f
             drawCircle(
-                color = Color.Gray,
+                color = BaseColors.secondary,
                 radius = startR,
                 center = startPoint
-            )
-            drawCircle(
-                color = Color.Black.copy(alpha = 0.3f),
-                radius = startR,
-                center = startPoint,
-                style = Stroke(width = 1.dp.toPx())
             )
             val startLabel = if (targetTrackMin > 0f) "${targetTrackMin.toInt()}" else "START"
             drawContext.canvas.nativeCanvas.apply {
                 val paint = android.graphics.Paint().apply {
                     textSize = startR * 0.6f
-                    color = android.graphics.Color.WHITE
+                    color = BaseColors.textPrimary.toArgb()
                     textAlign = android.graphics.Paint.Align.CENTER
                     isFakeBoldText = true
                 }
