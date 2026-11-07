@@ -39,8 +39,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zi.carcassonecompanion.feature.addgame.AddGameContract
 import com.zi.carcassonecompanion.feature.addgame.AddGameViewModel
 import com.zi.carcassonecompanion.ui.base.BaseButton
-import com.zi.carcassonecompanion.ui.base.DropdownCollapsed
-import com.zi.carcassonecompanion.ui.base.DropdownExpanded
+import com.zi.carcassonecompanion.ui.base.GameTypeDropdownCollapsed
+import com.zi.carcassonecompanion.ui.base.GameTypeDropdownExpanded
 import com.zi.carcassonecompanion.ui.base.NumberedCheckbox
 import com.zi.carcassonecompanion.ui.base.drawFadingEdgesRounded
 import com.zi.carcassonecompanion.ui.theme.BaseColors
@@ -149,7 +149,7 @@ fun GameTypeDropdown(viewModel: AddGameViewModel, state: AddGameContract.State) 
         ) {
             if (it) {
                 val dropdownState = openedWith ?: state
-                DropdownExpanded(
+                GameTypeDropdownExpanded(
                     dropdownState.selectedGameType,
                     dropdownState.availableGameTypes
                 ) { game ->
@@ -157,7 +157,7 @@ fun GameTypeDropdown(viewModel: AddGameViewModel, state: AddGameContract.State) 
                     dropdownVisible = false
                 }
             } else {
-                DropdownCollapsed(state.selectedGameType?.name ?: "-") {
+                GameTypeDropdownCollapsed(state.selectedGameType?.name ?: "-") {
                     openedWith = state
                     dropdownVisible = true
                 }

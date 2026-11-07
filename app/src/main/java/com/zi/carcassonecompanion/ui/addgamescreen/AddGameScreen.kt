@@ -19,7 +19,7 @@ fun AddGameScreen() {
         ) { phase ->
             when (phase) {
                 AddGameContract.Phase.ADDING_PLAYERS -> PlayerPickPhaseScreen(viewModel)
-                AddGameContract.Phase.ADDING_POINTS -> TODO("Adding points screen")
+                AddGameContract.Phase.ADDING_POINTS -> PointInputScreen(viewModel)
                 AddGameContract.Phase.FINAL_RESULTS -> TODO("Final results screen")
             }
         }

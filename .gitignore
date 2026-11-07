@@ -13,6 +13,7 @@
 /buildSrc/build
 /buildSrc/.kotlin
 /captures
+/app/release
 .externalNativeBuild
 .cxx
 local.properties

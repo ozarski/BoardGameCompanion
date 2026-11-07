@@ -41,7 +41,7 @@ import com.zi.carcassonecompanion.ui.theme.Transparency
 import com.zi.carcassonecompanion.ui.theme.Typography
 
 @Composable
-fun DropdownCollapsed(selectedGame: String, onClick: () -> Unit) {
+fun GameTypeDropdownCollapsed(selectedGame: String, onClick: () -> Unit) {
     val interactionSource = remember { MutableInteractionSource() }
 
     CompositionLocalProvider(
@@ -102,7 +102,7 @@ fun DropdownCollapsed(selectedGame: String, onClick: () -> Unit) {
 }
 
 @Composable
-fun DropdownExpanded(
+fun GameTypeDropdownExpanded(
     selectedGame: GameTypeModel?,
     games: List<GameTypeModel>,
     onClick: (GameTypeModel) -> Unit

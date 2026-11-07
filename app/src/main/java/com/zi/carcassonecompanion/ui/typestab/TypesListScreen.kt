@@ -32,8 +32,8 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zi.carcassonecompanion.domain.models.PointTypeModel
 import com.zi.carcassonecompanion.ui.base.BackgroundOrientation
 import com.zi.carcassonecompanion.ui.base.BaseBackground
-import com.zi.carcassonecompanion.ui.base.DropdownCollapsed
-import com.zi.carcassonecompanion.ui.base.DropdownExpanded
+import com.zi.carcassonecompanion.ui.base.GameTypeDropdownCollapsed
+import com.zi.carcassonecompanion.ui.base.GameTypeDropdownExpanded
 import com.zi.carcassonecompanion.ui.playerstab.ExtendedIcons
 import com.zi.carcassonecompanion.ui.theme.Dimens
 import com.zi.carcassonecompanion.ui.typestab.IconCard
@@ -97,7 +97,7 @@ fun TopBar(viewModel: TypeViewModel, state: TypeContract.State) {
         ) {
             if (it) {
                 val dropdownState = openedWith ?: state
-                DropdownExpanded(
+                GameTypeDropdownExpanded(
                     dropdownState.selectedGameType,
                     dropdownState.gameTypeList
                 ) { game ->
@@ -105,7 +105,7 @@ fun TopBar(viewModel: TypeViewModel, state: TypeContract.State) {
                     dropdownVisible = false
                 }
             } else {
-                DropdownCollapsed(state.selectedGameType?.name ?: "-") {
+                GameTypeDropdownCollapsed(state.selectedGameType?.name ?: "-") {
                     openedWith = state
                     dropdownVisible = true
                 }
