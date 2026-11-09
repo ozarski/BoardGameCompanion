@@ -6,6 +6,7 @@ import com.zi.carcassonecompanion.domain.models.PointTypeModel
 import com.zi.carcassonecompanion.domain.repository.GameTypeRepository
 import com.zi.carcassonecompanion.domain.repository.PointTypeRepository
 import com.zi.carcassonecompanion.mvicore.MviViewModel
+import com.zi.carcassonecompanion.ui.theme.BaseColors
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.collectLatest
@@ -82,13 +83,16 @@ class TypeViewModel @Inject constructor(
     private fun addPointType(name: String) {
         viewModelScope.launch {
             try {
-                pointTypeRepo.addPointType(
-                    PointTypeModel(
-                        name = name,
-                        gameTypeId = state.value.selectedGameType?.id
-                            ?: throw IllegalStateException("No game type selected")
+                state.value.selectedGameType?.let { game ->
+                    pointTypeRepo.addPointType(
+                        PointTypeModel(
+                            gameTypeId = game.id,
+                            name = name,
+                            iconKey = "filled/ControlPoint",
+                            color = BaseColors.textPrimary
+                        )
                     )
-                )
+                }
             } catch (e: Exception) {
                 updateState { copy(isLoading = false) }
                 emitEffect(TypeContract.Effect.ShowError(message = e.message ?: "Unknown error"))
@@ -121,7 +125,15 @@ class TypeViewModel @Inject constructor(
     private fun addGameType(name: String) {
         viewModelScope.launch {
             try {
-                gameTypeRepo.addGameType(GameTypeModel(name = name))
+                val id = gameTypeRepo.addGameType(GameTypeModel(name = name))
+                pointTypeRepo.addPointType(
+                    PointTypeModel(
+                        gameTypeId = id,
+                        name = "points",
+                        iconKey = "filled/ControlPoint",
+                        color = BaseColors.textPrimary
+                    )
+                )
             } catch (e: Exception) {
                 updateState { copy(isLoading = false) }
                 emitEffect(TypeContract.Effect.ShowError(message = e.message ?: "Unknown error"))
@@ -144,7 +156,7 @@ class TypeViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 gameTypeRepo.deleteGameType(gameType.id)
-                if(state.value.selectedGameType?.id == gameType.id) {
+                if (state.value.selectedGameType?.id == gameType.id) {
                     updateState { copy(selectedGameType = null) }
                 }
             } catch (e: Exception) {

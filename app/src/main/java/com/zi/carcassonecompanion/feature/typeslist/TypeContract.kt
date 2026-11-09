@@ -16,18 +16,18 @@ object TypeContract {
     )
 
     sealed class Intent {
-        data class AddPointType(val name: String): Intent()
-        data class DeletePointType(val pointType: PointTypeModel): Intent()
-        data class EditPointType(val pointType: PointTypeModel): Intent()
+        data class AddPointType(val name: String) : Intent()
+        data class DeletePointType(val pointType: PointTypeModel) : Intent()
+        data class EditPointType(val pointType: PointTypeModel) : Intent()
 
-        data class AddGameType(val name: String): Intent()
-        data class DeleteGameType(val gameType: GameTypeModel): Intent()
-        data class EditGameType(val gameType: GameTypeModel): Intent()
+        data class AddGameType(val name: String) : Intent()
+        data class DeleteGameType(val gameType: GameTypeModel) : Intent()
+        data class EditGameType(val gameType: GameTypeModel) : Intent()
 
-        data class SelectGameType(val gameType: GameTypeModel): Intent()
+        data class SelectGameType(val gameType: GameTypeModel) : Intent()
     }
 
     sealed class Effect {
-        data class ShowError(val message: String): Effect()
+        data class ShowError(val message: String) : Effect()
     }
 }

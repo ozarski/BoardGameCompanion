@@ -45,6 +45,8 @@ fun TabsBar(
     viewModel: TabsViewModel,
     modifier: Modifier = Modifier,
     navController: NavController,
+    onTypeAdd: () -> Unit,
+    onPlayerAdd: () -> Unit,
     onTabSelect: (Tabs) -> Unit,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
@@ -75,11 +77,11 @@ fun TabsBar(
             AddButton(
                 state.selectedTab,
                 modifier = Modifier,
-                onPlayerAdd = {},
+                onPlayerAdd = onPlayerAdd,
                 onGameAdd = {
                     navController.navigate(Screens.AddGame.route)
                 },
-                onTypeAdd = {},
+                onTypeAdd = onTypeAdd,
                 onHold = {},
             )
         }

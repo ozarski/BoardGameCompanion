@@ -13,6 +13,9 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -24,12 +27,15 @@ import com.zi.carcassonecompanion.ui.base.BaseBackground
 import com.zi.carcassonecompanion.ui.gamestab.GameListScreen
 import com.zi.carcassonecompanion.ui.playerstab.PlayerListScreen
 import com.zi.carcassonecompanion.ui.theme.Dimens
+import com.zi.carcassonecompanion.ui.typestab.AddTypePopup
 
 @Composable
 fun TabsScreen(navController: NavController) {
 
     val viewModel: TabsViewModel = hiltViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
+
+    var addTypePopup by remember { mutableStateOf(false) }
 
     Box {
         Column(
@@ -70,9 +76,20 @@ fun TabsScreen(navController: NavController) {
         TabsBar(
             viewModel,
             modifier = Modifier.align(alignment = Alignment.BottomCenter),
+            onTypeAdd = {
+                addTypePopup = true
+            },
+            onPlayerAdd = {
+                //TODO("add player popup")
+            },
             navController = navController
         ) { tab ->
             viewModel.sendIntent(TabsContract.Intent.SelectTab(tab))
+        }
+    }
+    if (addTypePopup) {
+        AddTypePopup {
+            addTypePopup = false
         }
     }
 }
