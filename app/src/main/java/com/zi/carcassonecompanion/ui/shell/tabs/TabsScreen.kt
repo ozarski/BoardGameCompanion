@@ -12,10 +12,11 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.zi.carcassonecompanion.feature.typeslist.TypesListScreen
 import com.zi.carcassonecompanion.ui.base.BackgroundOrientation
@@ -28,7 +29,7 @@ import com.zi.carcassonecompanion.ui.theme.Dimens
 fun TabsScreen(navController: NavController) {
 
     val viewModel: TabsViewModel = hiltViewModel()
-    val state = viewModel.state.collectAsState().value
+    val state by viewModel.state.collectAsStateWithLifecycle()
 
     Box {
         Column(
@@ -67,6 +68,7 @@ fun TabsScreen(navController: NavController) {
             }
         }
         TabsBar(
+            viewModel,
             modifier = Modifier.align(alignment = Alignment.BottomCenter),
             navController = navController
         ) { tab ->

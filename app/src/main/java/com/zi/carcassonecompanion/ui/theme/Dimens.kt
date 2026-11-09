@@ -31,6 +31,7 @@ object Dimens {
     val cornerRadiusLarge = 16.dp
     val cornerRadiusExtraLarge = 24.dp
     val cornerRadiusMax = 9999.dp
+    val cornerRadiusZero = 0.dp
 
     val elevationExtraSmall = 2.dp
     val elevationSmall = 4.dp
@@ -59,4 +60,5 @@ object Dimens {
     val gameTypeListMaxHeight = 400.dp
 
     val pointTypeDropdownCollapsedHeight = 60.dp
+    val scoreAdjustListFadeGradient = 32.dp
 }

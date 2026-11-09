@@ -5,13 +5,17 @@ import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 
 @HiltViewModel
-class TabsViewModel @Inject constructor(): MviViewModel<TabsContract.State, TabsContract.Intent, TabsContract.Effect>() {
+class TabsViewModel @Inject constructor() :
+    MviViewModel<TabsContract.State, TabsContract.Intent, TabsContract.Effect>() {
+    init {
+        println("initializing")
+    }
+
     override fun initialState(): TabsContract.State {
         return TabsContract.State()
     }
 
-    override fun processIntent(intent: TabsContract.Intent)
-     {
+    override fun processIntent(intent: TabsContract.Intent) {
         when (intent) {
             is TabsContract.Intent.SelectTab -> {
                 updateState {
