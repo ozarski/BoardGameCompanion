@@ -130,5 +130,6 @@ fun AddPointType(viewModel: TypeViewModel) {
         label = "Add"
     ) {
         viewModel.sendIntent(TypeContract.Intent.AddPointType(name))
+        name = ""
     }
 }

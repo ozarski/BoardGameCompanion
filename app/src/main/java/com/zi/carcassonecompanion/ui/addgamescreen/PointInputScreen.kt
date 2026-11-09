@@ -34,17 +34,22 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.IntSize
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zi.carcassonecompanion.domain.models.PlayerScoreEntry
 import com.zi.carcassonecompanion.feature.addgame.AddGameContract
 import com.zi.carcassonecompanion.feature.addgame.AddGameViewModel
+import com.zi.carcassonecompanion.feature.typeslist.TypeViewModel
 import com.zi.carcassonecompanion.ui.base.BaseButton
+import com.zi.carcassonecompanion.ui.base.BasePopupContainer
 import com.zi.carcassonecompanion.ui.theme.BaseColors
 import com.zi.carcassonecompanion.ui.theme.Dimens
+import com.zi.carcassonecompanion.ui.typestab.AddPointType
 
 @Composable
 fun PointInputScreen(viewModel: AddGameViewModel) {
     val state by viewModel.state.collectAsStateWithLifecycle()
+    var addPointTypePopup by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -119,7 +124,7 @@ fun PointInputScreen(viewModel: AddGameViewModel) {
             Spacer(modifier = Modifier.size(Dimens.spacerSizeSmall))
             IconButton(
                 onClick = {
-                    //TODO("implement add point type popup")
+                    addPointTypePopup = true
                 },
                 modifier = Modifier
                     .background(BaseColors.secondary, CircleShape)
@@ -143,6 +148,28 @@ fun PointInputScreen(viewModel: AddGameViewModel) {
             buttonColor = BaseColors.secondary
         ) {
             viewModel.sendIntent(AddGameContract.Intent.NextPhase)
+        }
+    }
+
+    if (addPointTypePopup) {
+        AddPointTypePopup {
+            addPointTypePopup = false
+        }
+    }
+}
+
+@Composable
+fun AddPointTypePopup(onDismiss: () -> Unit) {
+    val viewModel: TypeViewModel = hiltViewModel()
+    BasePopupContainer(onDismiss) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+            modifier = Modifier
+                .padding(Dimens.paddingLarge)
+                .fillMaxWidth()
+        ) {
+            AddPointType(viewModel)
         }
     }
 }

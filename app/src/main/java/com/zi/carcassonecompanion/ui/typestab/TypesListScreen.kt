@@ -1,4 +1,4 @@
-package com.zi.carcassonecompanion.feature.typeslist
+package com.zi.carcassonecompanion.ui.typestab
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.SizeTransform
@@ -12,10 +12,9 @@ import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.runtime.Composable
@@ -30,13 +29,14 @@ import androidx.compose.ui.unit.IntSize
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zi.carcassonecompanion.domain.models.PointTypeModel
+import com.zi.carcassonecompanion.feature.typeslist.TypeContract
+import com.zi.carcassonecompanion.feature.typeslist.TypeViewModel
 import com.zi.carcassonecompanion.ui.base.BackgroundOrientation
 import com.zi.carcassonecompanion.ui.base.BaseBackground
 import com.zi.carcassonecompanion.ui.base.GameTypeDropdownCollapsed
 import com.zi.carcassonecompanion.ui.base.GameTypeDropdownExpanded
 import com.zi.carcassonecompanion.ui.playerstab.ExtendedIcons
 import com.zi.carcassonecompanion.ui.theme.Dimens
-import com.zi.carcassonecompanion.ui.typestab.IconCard
 
 @Composable
 fun TypesListScreen(viewModel: TypeViewModel = hiltViewModel()) {
@@ -46,8 +46,7 @@ fun TypesListScreen(viewModel: TypeViewModel = hiltViewModel()) {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(horizontal = Dimens.paddingMedium)
-            .padding(top = Dimens.tabbedListBottomSpacer),
+            .padding(horizontal = Dimens.paddingMedium),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         AnimatedContent(
@@ -57,7 +56,6 @@ fun TypesListScreen(viewModel: TypeViewModel = hiltViewModel()) {
                         fadeOut(animationSpec = tween(Dimens.ANIMATION_DURATION_VERY_LONG))
             }
         ) {
-            Spacer(modifier = Modifier.size(Dimens.spacerSizeMedium))
             TypeGrid(it)
         }
     }
@@ -116,7 +114,10 @@ fun TopBar(viewModel: TypeViewModel, state: TypeContract.State) {
 
 @Composable
 fun TypeGrid(types: List<PointTypeModel>) {
-    LazyVerticalGrid(columns = GridCells.Fixed(2)) {
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(2),
+        contentPadding = PaddingValues(vertical = Dimens.tabbedListBottomSpacer)
+    ) {
         items(types.size) { index ->
             Box(modifier = Modifier.padding(Dimens.paddingMedium)) {
                 val type = types[index]
