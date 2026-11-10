@@ -160,6 +160,11 @@ class AddGameViewModel @Inject constructor(
 
                             AddGameContract.Phase.ADDING_POINTS -> AddGameContract.Phase.FINAL_RESULTS
                             else -> AddGameContract.Phase.FINAL_RESULTS
+                        },
+                        selectedPointType = if (phase == AddGameContract.Phase.ADDING_PLAYERS) {
+                            state.value.availablePointTypes.first()
+                        } else {
+                            state.value.selectedPointType
                         }
                     )
                 }

@@ -42,6 +42,7 @@ import com.zi.carcassonecompanion.feature.addgame.AddGameViewModel
 import com.zi.carcassonecompanion.feature.typeslist.TypeViewModel
 import com.zi.carcassonecompanion.ui.base.BaseButton
 import com.zi.carcassonecompanion.ui.base.BasePopupContainer
+import com.zi.carcassonecompanion.ui.base.ConfirmationPopup
 import com.zi.carcassonecompanion.ui.theme.BaseColors
 import com.zi.carcassonecompanion.ui.theme.Dimens
 import com.zi.carcassonecompanion.ui.typestab.AddPointType
@@ -50,6 +51,7 @@ import com.zi.carcassonecompanion.ui.typestab.AddPointType
 fun PointInputScreen(viewModel: AddGameViewModel) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     var addPointTypePopup by remember { mutableStateOf(false) }
+    var finishPopup by remember { mutableStateOf(false) }
 
     Column(
         modifier = Modifier
@@ -147,7 +149,7 @@ fun PointInputScreen(viewModel: AddGameViewModel) {
                 .padding(horizontal = Dimens.paddingMedium, vertical = Dimens.paddingLarge),
             buttonColor = BaseColors.secondary
         ) {
-            viewModel.sendIntent(AddGameContract.Intent.NextPhase)
+            finishPopup = true
         }
     }
 
@@ -155,6 +157,12 @@ fun PointInputScreen(viewModel: AddGameViewModel) {
         AddPointTypePopup {
             addPointTypePopup = false
         }
+    }
+    if (finishPopup) {
+        ConfirmationPopup(
+            onAccept = { viewModel.sendIntent(AddGameContract.Intent.NextPhase) },
+            onDecline = { finishPopup = false }
+        )
     }
 }
 
