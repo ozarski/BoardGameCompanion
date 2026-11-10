@@ -37,10 +37,8 @@ import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import codes.side.color.Hsl
-import codes.side.color.Okhsl
 import codes.side.colorpicker.material3.ChannelSlider
 import codes.side.colorpicker.material3.HslColorPicker
-import codes.side.colorpicker.state.rememberSaveableColorPickerState
 import com.zi.carcassonecompanion.core.hueDegrees
 import com.zi.carcassonecompanion.ui.theme.BaseColors
 import com.zi.carcassonecompanion.ui.theme.Dimens
@@ -60,7 +58,6 @@ fun ColorPicker(onColorSelect: (Color) -> Unit) {
     }
     val scrollableState = rememberLazyGridState()
     var selectedColor by remember { mutableStateOf(PlayerColorPalette.colors.first()) }
-    val state = rememberSaveableColorPickerState(Okhsl(250.0, 0.8, 0.6))
     var mode by remember { mutableStateOf(PickerMode.Palette) }
     Column {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
@@ -148,7 +145,7 @@ fun ColorPicker(onColorSelect: (Color) -> Unit) {
                                     }
                                     .border(
                                         width = Dimens.strokeWidthMedium,
-                                        color = if (selectedColor == color) BaseColors.secondaryDark else Color.Transparent,
+                                        color = if (selectedColor == color) BaseColors.secondary else Color.Transparent,
                                         shape = RoundedCornerShape(Dimens.cornerRadiusMedium)
                                     )
                             )
@@ -160,7 +157,10 @@ fun ColorPicker(onColorSelect: (Color) -> Unit) {
                     modifier = Modifier.padding(horizontal = Dimens.paddingSmall)
                 ) {
                     HslColorPicker(
-                        state,
+                        color = selectedColor,
+                        onColorChange = { value ->
+                            selectedColor = value
+                        },
                         channelSlider = { part ->
                             if (part.channel === Hsl.H) {
                                 ChannelSlider(part.state, part.channel)
@@ -176,7 +176,7 @@ fun ColorPicker(onColorSelect: (Color) -> Unit) {
                             .fillMaxWidth()
                             .height(Dimens.pickedColorIndicatorHeight)
                             .background(
-                                color = state.color,
+                                color = selectedColor,
                                 shape = RoundedCornerShape(Dimens.cornerRadiusMedium)
                             )
                             .border(
@@ -194,11 +194,7 @@ fun ColorPicker(onColorSelect: (Color) -> Unit) {
             buttonColor = BaseColors.secondary,
             modifier = Modifier.fillMaxWidth()
         ) {
-            if (mode == PickerMode.Palette) {
-                onColorSelect(selectedColor)
-            } else {
-                onColorSelect(state.color)
-            }
+            onColorSelect(selectedColor)
         }
     }
 }
