@@ -61,4 +61,9 @@ object Dimens {
 
     val pointTypeDropdownCollapsedHeight = 60.dp
     val scoreAdjustListFadeGradient = 32.dp
+    val colorGridMaxHeight = 500.dp
+    val pickedColorIndicatorHeight = 32.dp
+    val colorPickerFadeGradient = 16.dp
+
+    const val COLOR_PICKER_GRID_SIZE = 4
 }

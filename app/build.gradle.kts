@@ -89,6 +89,8 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+    // build.gradle.kts
+    implementation(libs.colorpicker.material3)
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
