@@ -165,6 +165,13 @@ class AddGameViewModel @Inject constructor(
                             state.value.availablePointTypes.first()
                         } else {
                             state.value.selectedPointType
+                        },
+                        playerColors = if (phase == AddGameContract.Phase.ADDING_PLAYERS) {
+                            state.value.pickedPlayers.associate {
+                                Pair(it.id, it.color)
+                            }
+                        } else {
+                            state.value.playerColors
                         }
                     )
                 }
@@ -208,6 +215,16 @@ class AddGameViewModel @Inject constructor(
                             )
                         )
                     }
+                }
+            }
+
+            is AddGameContract.Intent.ChangePlayerColor -> {
+                updateState {
+                    copy(
+                        playerColors = playerColors.toMutableMap().apply {
+                            this[intent.id] = intent.color
+                        }
+                    )
                 }
             }
         }

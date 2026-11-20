@@ -160,6 +160,7 @@ fun ColorPicker(onColorSelect: (Color) -> Unit) {
                         color = selectedColor,
                         onColorChange = { value ->
                             selectedColor = value
+                            onColorSelect(selectedColor)
                         },
                         channelSlider = { part ->
                             if (part.channel === Hsl.H) {
@@ -187,14 +188,6 @@ fun ColorPicker(onColorSelect: (Color) -> Unit) {
                     )
                 }
             }
-        }
-        Spacer(modifier = Modifier.size(Dimens.spacerSizeLarge))
-        BaseButton(
-            "Confirm",
-            buttonColor = BaseColors.secondary,
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            onColorSelect(selectedColor)
         }
     }
 }

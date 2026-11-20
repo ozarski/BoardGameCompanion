@@ -63,7 +63,7 @@ fun PointInputScreen(viewModel: AddGameViewModel) {
             PlayerScore(
                 player.id,
                 player.name,
-                player.color,
+                state.playerColors[player.id] ?: player.color,
                 state.playersWithPoints.filter { it.playerId == player.id }.sumOf { it.score }
             )
         }
@@ -106,6 +106,9 @@ fun PointInputScreen(viewModel: AddGameViewModel) {
                         }
                     }
                     tappedPlayers.clear()
+                },
+                onColorChange = { id, color ->
+                    viewModel.sendIntent(AddGameContract.Intent.ChangePlayerColor(id, color))
                 }
             )
         }

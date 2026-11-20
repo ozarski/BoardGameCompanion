@@ -2,6 +2,7 @@ package com.zi.carcassonecompanion.ui.base
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -22,6 +23,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
@@ -44,15 +46,20 @@ fun BaseCheckbox(
     colorUnchecked: Color = BaseColors.primary,
     contentColorChecked: Color = BaseColors.textPrimary,
     contentColorUnchecked: Color = BaseColors.textSecondary,
+    onLongClick: () -> Unit = {},
     onClick: () -> Unit
 ) {
     Surface(
-        onClick = {
-            onClick()
-        },
+        modifier = modifier
+            .clip(
+                RoundedCornerShape(Dimens.cornerRadiusMax)
+            )
+            .combinedClickable(
+            onClick = onClick,
+            onLongClick = onLongClick
+        ),
         shape = RoundedCornerShape(Dimens.cornerRadiusMax),
         color = if (checked) colorChecked else colorUnchecked,
-        modifier = modifier
     ) {
 
         Row(

@@ -1,9 +1,11 @@
 package com.zi.carcassonecompanion.feature.addgame
 
+import androidx.compose.ui.graphics.Color
 import com.zi.carcassonecompanion.domain.models.GameTypeModel
 import com.zi.carcassonecompanion.domain.models.PlayerModel
 import com.zi.carcassonecompanion.domain.models.PlayerScoreEntry
 import com.zi.carcassonecompanion.domain.models.PointTypeModel
+import java.util.Collections.emptyMap
 
 
 object AddGameContract {
@@ -19,6 +21,7 @@ object AddGameContract {
         val players: List<PlayerModel> = emptyList(),
         val pickedPlayers: List<PlayerModel> = emptyList(),
         val playersWithPoints: List<PlayerScoreEntry> = emptyList(),
+        val playerColors: Map<Long, Color> = emptyMap(),
         val availablePointTypes: List<PointTypeModel> = emptyList(),
         val availableGameTypes: List<GameTypeModel> = emptyList(),
         val selectedPointType: PointTypeModel? = null,
@@ -31,6 +34,7 @@ object AddGameContract {
         data class AddPoints(val points: PlayerScoreEntry) : Intent()
         data class SelectPointType(val pointType: PointTypeModel) : Intent()
         data class SelectGameType(val gameType: GameTypeModel) : Intent()
+        data class ChangePlayerColor(val id: Long, val color: Color) : Intent()
         object NextPhase : Intent()
         object PreviousPhase : Intent()
         object FinishGame : Intent()
