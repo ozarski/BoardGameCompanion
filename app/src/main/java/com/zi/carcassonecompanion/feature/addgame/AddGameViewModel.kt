@@ -151,11 +151,7 @@ class AddGameViewModel @Inject constructor(
                     copy(
                         phase = when (phase) {
                             AddGameContract.Phase.ADDING_PLAYERS -> {
-                                if (state.value.pickedPlayers.size > 1) {
-                                    AddGameContract.Phase.ADDING_POINTS
-                                } else {
-                                    AddGameContract.Phase.ADDING_PLAYERS
-                                }
+                                AddGameContract.Phase.ADDING_POINTS
                             }
 
                             AddGameContract.Phase.ADDING_POINTS -> AddGameContract.Phase.FINAL_RESULTS

@@ -19,6 +19,8 @@ object BaseColors {
 
     val error = Color(0xFF984447)
     val success = Color(0xFF436852)
+    val disabledButtonColor = Color(0xFF3D3D3D)
+    val disabledButtonText = Color(0x4D7C985E)
 }
 
 object Transparency {

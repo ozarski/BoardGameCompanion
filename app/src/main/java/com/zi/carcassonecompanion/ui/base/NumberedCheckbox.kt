@@ -1,6 +1,7 @@
 package com.zi.carcassonecompanion.ui.base
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -20,6 +21,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -50,12 +52,18 @@ fun NumberedCheckbox(
     contentColorUnchecked: Color = BaseColors.textSecondary,
     onClick: () -> Unit
 ) {
+    val animatedColor by animateColorAsState(
+        targetValue = if (checked) colorChecked else colorUnchecked
+    )
+    val animatedContentColor by animateColorAsState(
+        targetValue = if (checked) contentColorChecked else contentColorUnchecked
+    )
     Surface(
         onClick = {
             onClick()
         },
         shape = RoundedCornerShape(Dimens.cornerRadiusMax),
-        color = if (checked) colorChecked else colorUnchecked,
+        color = animatedColor,
         modifier = modifier
     ) {
 
@@ -68,27 +76,22 @@ fun NumberedCheckbox(
             ) { checked ->
                 NumberedCheckboxIcon(
                     checked,
-                    contentColorChecked,
-                    contentColorUnchecked,
+                    animatedContentColor,
                     number,
                     uncheckedIcon
                 )
             }
-            AnimatedContent(
-                targetState = checked
-            ) { checked ->
-                Text(
-                    label,
-                    style = Typography.labelMedium,
-                    modifier = Modifier.padding(
-                        horizontal = Dimens.paddingLarge,
-                        vertical = Dimens.paddingMedium
-                    ),
-                    color = if (checked) contentColorChecked else contentColorUnchecked,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
+            Text(
+                label,
+                style = Typography.labelMedium,
+                modifier = Modifier.padding(
+                    horizontal = Dimens.paddingLarge,
+                    vertical = Dimens.paddingMedium
+                ),
+                color = animatedContentColor,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
         }
     }
 }
@@ -96,8 +99,7 @@ fun NumberedCheckbox(
 @Composable
 fun NumberedCheckboxIcon(
     checked: Boolean,
-    colorChecked: Color,
-    colorUnchecked: Color,
+    color: Color,
     number: Int,
     iconUnchecked: Painter = rememberVectorPainter(Icons.Filled.Clear),
 ) {
@@ -108,7 +110,7 @@ fun NumberedCheckboxIcon(
                 .padding(horizontal = Dimens.paddingMedium)
                 .border(
                     width = Dimens.numberedCheckboxStroke,
-                    color = colorChecked,
+                    color = color,
                     shape = CircleShape
                 )
                 .padding(Dimens.paddingSmall)
@@ -117,14 +119,14 @@ fun NumberedCheckboxIcon(
             Text(
                 number.toString(),
                 style = Typography.bodyLarge.copy(fontWeight = FontWeight.Medium),
-                color = colorChecked,
+                color = color,
                 textAlign = TextAlign.Center,
             )
         }
     } else {
         Icon(
             painter = iconUnchecked,
-            tint = colorUnchecked,
+            tint = color,
             contentDescription = "checkbox icon",
             modifier = Modifier
                 .padding(

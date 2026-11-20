@@ -49,6 +49,7 @@ import com.zi.carcassonecompanion.ui.theme.Transparency
 
 @Composable
 fun PlayerPickPhaseScreen(viewModel: AddGameViewModel) {
+    val minPlayers = 2
     val state by viewModel.state.collectAsStateWithLifecycle()
     Column(
         modifier = Modifier
@@ -113,7 +114,8 @@ fun PlayerPickPhaseScreen(viewModel: AddGameViewModel) {
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = Dimens.paddingMedium, vertical = Dimens.paddingLarge),
-            buttonColor = BaseColors.secondary
+            buttonColor = BaseColors.secondary,
+            enabled = state.pickedPlayers.size >= minPlayers
         ) {
             viewModel.sendIntent(AddGameContract.Intent.NextPhase)
         }

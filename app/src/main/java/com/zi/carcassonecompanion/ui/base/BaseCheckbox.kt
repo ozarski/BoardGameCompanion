@@ -1,6 +1,7 @@
 package com.zi.carcassonecompanion.ui.base
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Arrangement
@@ -19,6 +20,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -49,17 +51,23 @@ fun BaseCheckbox(
     onLongClick: () -> Unit = {},
     onClick: () -> Unit
 ) {
+    val animatedColor by animateColorAsState(
+        targetValue = if (checked) colorChecked else colorUnchecked
+    )
+    val animatedContentColor by animateColorAsState(
+        targetValue = if (checked) contentColorChecked else contentColorUnchecked
+    )
     Surface(
         modifier = modifier
             .clip(
                 RoundedCornerShape(Dimens.cornerRadiusMax)
             )
             .combinedClickable(
-            onClick = onClick,
-            onLongClick = onLongClick
-        ),
+                onClick = onClick,
+                onLongClick = onLongClick
+            ),
         shape = RoundedCornerShape(Dimens.cornerRadiusMax),
-        color = if (checked) colorChecked else colorUnchecked,
+        color = animatedColor
     ) {
 
         Row(
@@ -70,27 +78,22 @@ fun BaseCheckbox(
             ) { checked ->
                 DefaultCheckboxIcon(
                     checked,
-                    contentColorChecked,
-                    contentColorUnchecked,
+                    animatedContentColor,
                     checkedIcon,
                     uncheckedIcon
                 )
             }
-            AnimatedContent(
-                targetState = checked
-            ) { checked ->
-                Text(
-                    label,
-                    style = Typography.labelMedium,
-                    modifier = Modifier.padding(
-                        horizontal = Dimens.paddingLarge,
-                        vertical = Dimens.paddingMedium
-                    ),
-                    color = if (checked) contentColorChecked else contentColorUnchecked,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-            }
+            Text(
+                label,
+                style = Typography.labelMedium,
+                modifier = Modifier.padding(
+                    horizontal = Dimens.paddingLarge,
+                    vertical = Dimens.paddingMedium
+                ),
+                color = animatedContentColor,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+            )
         }
     }
 }
@@ -98,14 +101,13 @@ fun BaseCheckbox(
 @Composable
 fun DefaultCheckboxIcon(
     checked: Boolean,
-    colorChecked: Color,
-    colorUnchecked: Color,
+    color: Color,
     iconChecked: Painter = rememberVectorPainter(Icons.Filled.Done),
     iconUnchecked: Painter = rememberVectorPainter(Icons.Filled.Clear),
 ) {
     Icon(
         painter = if (checked) iconChecked else iconUnchecked,
-        tint = if (checked) colorChecked else colorUnchecked,
+        tint = color,
         contentDescription = "checkbox icon",
         modifier = Modifier
             .padding(
