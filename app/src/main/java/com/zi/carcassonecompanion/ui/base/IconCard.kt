@@ -29,9 +29,14 @@ fun IconCard(
     label: String,
     textColor: Color = BaseColors.textSecondary,
     iconColor: Color = BaseColors.textSecondary,
-    icon: ImageVector = Icons.Filled.Circle
+    icon: ImageVector = Icons.Filled.Circle,
+    onClick: () -> Unit = {},
+    onHold: () -> Unit = {}
 ) {
-    BaseCard {
+    BaseCard(
+        onClick = onClick,
+        onHold = onHold
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()

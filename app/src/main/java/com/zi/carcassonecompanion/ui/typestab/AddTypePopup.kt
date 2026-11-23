@@ -99,6 +99,7 @@ fun AddGameType(viewModel: TypeViewModel, onDismiss: () -> Unit) {
         label = "Add"
     ) {
         viewModel.sendIntent(TypeContract.Intent.AddGameType(name))
+        viewModel.sendIntent(TypeContract.Intent.ToggleGameTypeDropdown(false))
         onDismiss()
     }
 }

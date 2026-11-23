@@ -56,6 +56,7 @@ object Dimens {
     val playerPickListSize = 400.dp
 
     val playerListFadeGradient = 16.dp
+    val dropdownFadeGradient = 16.dp
 
     val gameTypeListMaxHeight = 400.dp
 

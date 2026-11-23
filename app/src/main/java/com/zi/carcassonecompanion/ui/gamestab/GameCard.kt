@@ -29,13 +29,20 @@ import java.util.Calendar
 import kotlin.random.Random
 
 @Composable
-fun GameCard(game: GameModel) {
+fun GameCard(game: GameModel, onClick: (GameModel) -> Unit = {}, onHold: (GameModel) -> Unit = {}) {
 
     val playerResults = game.playersWithPoints.map {
         Pair(it.key, it.value)
     }.sortedByDescending { it.second }
 
-    BaseCard {
+    BaseCard(
+        onClick = {
+            onClick(game)
+        },
+        onHold = {
+            onHold(game)
+        }
+    ) {
         Column {
             Row(
                 modifier = Modifier.fillMaxWidth(),

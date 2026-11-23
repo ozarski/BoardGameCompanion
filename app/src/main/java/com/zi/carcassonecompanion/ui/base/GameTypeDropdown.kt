@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Circle
@@ -42,7 +43,7 @@ import com.zi.carcassonecompanion.ui.theme.Transparency
 import com.zi.carcassonecompanion.ui.theme.Typography
 
 @Composable
-fun GameTypeDropdownCollapsed(selectedGame: String, onClick: () -> Unit) {
+fun GameTypeDropdownCollapsed(selectedGame: String, onHold: () -> Unit = {}, onClick: () -> Unit) {
     val interactionSource = remember { MutableInteractionSource() }
 
     CompositionLocalProvider(
@@ -107,6 +108,7 @@ fun GameTypeDropdownCollapsed(selectedGame: String, onClick: () -> Unit) {
 fun GameTypeDropdownExpanded(
     selectedGame: GameTypeModel?,
     games: List<GameTypeModel>,
+    onHold: (GameTypeModel) -> Unit = {},
     onClick: (GameTypeModel) -> Unit
 ) {
     Box(
@@ -125,11 +127,18 @@ fun GameTypeDropdownExpanded(
             modifier = Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
+            val listState = rememberLazyListState()
             LazyColumn(
                 modifier = Modifier
+                    .drawFadingEdgesRounded(
+                        scrollableState = listState,
+                        edgeHeight = Dimens.dropdownFadeGradient,
+                        cornerRadius = Dimens.cornerRadiusExtraLarge
+                    )
                     .padding(Dimens.paddingMedium)
                     .heightIn(max = Dimens.gameTypeListMaxHeight),
-                horizontalAlignment = Alignment.CenterHorizontally
+                horizontalAlignment = Alignment.CenterHorizontally,
+                state = listState
             ) {
                 items(games.size) { index ->
                     val game = games[index]
@@ -145,7 +154,10 @@ fun GameTypeDropdownExpanded(
                                 horizontal = Dimens.paddingMedium
                             ),
                         colorChecked = BaseColors.secondary.copy(Transparency.TRANSPARENCY_50),
-                        colorUnchecked = Color.Transparent
+                        colorUnchecked = Color.Transparent,
+                        onLongClick = {
+                            onHold(game)
+                        }
                     ) {
                         onClick(game)
                     }

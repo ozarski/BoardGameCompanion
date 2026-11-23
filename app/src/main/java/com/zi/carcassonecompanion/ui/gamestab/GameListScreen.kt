@@ -1,6 +1,7 @@
 package com.zi.carcassonecompanion.ui.gamestab
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -9,11 +10,17 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zi.carcassonecompanion.domain.models.GameModel
+import com.zi.carcassonecompanion.feature.gamelist.GameListContract
 import com.zi.carcassonecompanion.feature.gamelist.GameListViewModel
+import com.zi.carcassonecompanion.ui.base.ConfirmationPopup
 import com.zi.carcassonecompanion.ui.theme.Dimens
 
 @Composable
@@ -22,6 +29,7 @@ fun GameListScreen(
 ) {
 
     val state by viewModel.state.collectAsStateWithLifecycle()
+    var selectedGame by remember { mutableStateOf<GameModel?>(null) }
 
     Column(
         modifier = Modifier
@@ -34,14 +42,34 @@ fun GameListScreen(
             item {
                 Spacer(modifier = Modifier.size(Dimens.spacerSizeSmall))
             }
-            items(state.games.size) { index ->
+            items(state.games.size, key = { index -> state.games[index].id }) { index ->
                 val game = state.games[index]
-                GameCard(game)
+                Box(modifier = Modifier.animateItem()) {
+                    GameCard(game, onHold = { game ->
+                        selectedGame = game
+                    })
+                }
                 Spacer(modifier = Modifier.size(Dimens.spacerSizeMedium))
             }
             item {
                 Spacer(modifier = Modifier.size(Dimens.tabbedListBottomSpacer))
             }
         }
+    }
+
+    if (selectedGame != null) {
+        ConfirmationPopup(
+            onAccept = {
+                viewModel.sendIntent(
+                    GameListContract.Intent.DeleteGame(
+                        selectedGame ?: throw Exception("no game selected")
+                    )
+                )
+                selectedGame = null
+            },
+            onDecline = {
+                selectedGame = null
+            }
+        )
     }
 }

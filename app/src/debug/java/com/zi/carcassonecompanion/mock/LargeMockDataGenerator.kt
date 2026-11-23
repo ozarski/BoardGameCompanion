@@ -177,7 +177,7 @@ object LargeMockDataGenerator {
             players = playerNames.mapIndexed { index, name ->
                 MockPlayer(
                     name = name,
-                    iconKey = ExtendedIcons.allKeys.random(random),
+                    iconKey = "filled/Person",
                     color = playerColors[index % playerColors.size].toHexString()
                 )
             },

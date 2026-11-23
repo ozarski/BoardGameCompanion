@@ -77,6 +77,11 @@ class TypeViewModel @Inject constructor(
             is TypeContract.Intent.DeleteGameType -> deleteGameType(intent.gameType)
             is TypeContract.Intent.EditGameType -> editGameType(intent.gameType)
             is TypeContract.Intent.SelectGameType -> selectGameType(intent.gameType)
+            is TypeContract.Intent.ToggleGameTypeDropdown -> {
+                updateState {
+                    copy(gameTypeDropdownExpanded = intent.value)
+                }
+            }
         }
     }
 

@@ -11,11 +11,17 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zi.carcassonecompanion.domain.models.PlayerModel
+import com.zi.carcassonecompanion.feature.playerlist.PlayerContract
 import com.zi.carcassonecompanion.feature.playerlist.PlayerListViewModel
+import com.zi.carcassonecompanion.ui.base.ConfirmationPopup
 import com.zi.carcassonecompanion.ui.theme.Dimens
 import com.zi.carcassonecompanion.ui.typestab.IconCard
 
@@ -23,6 +29,7 @@ import com.zi.carcassonecompanion.ui.typestab.IconCard
 fun PlayerListScreen(viewModel: PlayerListViewModel = hiltViewModel()) {
 
     val state by viewModel.state.collectAsStateWithLifecycle()
+    var selectedPlayer by remember { mutableStateOf<PlayerModel?>(null) }
 
     Column(
         modifier = Modifier
@@ -34,13 +41,20 @@ fun PlayerListScreen(viewModel: PlayerListViewModel = hiltViewModel()) {
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
         ) {
-            items(state.players.size) { index ->
+            items(state.players.size, key = { index -> state.players[index].id }) { index ->
                 val player = state.players[index]
-                Box(modifier = Modifier.padding(Dimens.paddingMedium)) {
+                Box(
+                    modifier = Modifier
+                        .padding(Dimens.paddingMedium)
+                        .animateItem()
+                ) {
                     IconCard(
                         player.name,
                         iconColor = player.color,
-                        icon = ExtendedIcons.imageVector(player.iconKey)
+                        icon = ExtendedIcons.imageVector(player.iconKey),
+                        onHold = {
+                            selectedPlayer = player
+                        }
                     )
                 }
             }
@@ -48,5 +62,20 @@ fun PlayerListScreen(viewModel: PlayerListViewModel = hiltViewModel()) {
                 Spacer(modifier = Modifier.size(Dimens.tabbedListBottomSpacer))
             }
         }
+    }
+    if (selectedPlayer != null) {
+        ConfirmationPopup(
+            onAccept = {
+                viewModel.sendIntent(
+                    PlayerContract.Intent.DeletePlayer(
+                        selectedPlayer ?: throw Exception("no player selected")
+                    )
+                )
+                selectedPlayer = null
+            },
+            onDecline = {
+                selectedPlayer = null
+            }
+        )
     }
 }

@@ -28,11 +28,13 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntSize
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.zi.carcassonecompanion.domain.models.GameTypeModel
 import com.zi.carcassonecompanion.domain.models.PointTypeModel
 import com.zi.carcassonecompanion.feature.typeslist.TypeContract
 import com.zi.carcassonecompanion.feature.typeslist.TypeViewModel
 import com.zi.carcassonecompanion.ui.base.BackgroundOrientation
 import com.zi.carcassonecompanion.ui.base.BaseBackground
+import com.zi.carcassonecompanion.ui.base.ConfirmationPopup
 import com.zi.carcassonecompanion.ui.base.GameTypeDropdownCollapsed
 import com.zi.carcassonecompanion.ui.base.GameTypeDropdownExpanded
 import com.zi.carcassonecompanion.ui.playerstab.ExtendedIcons
@@ -42,6 +44,8 @@ import com.zi.carcassonecompanion.ui.theme.Dimens
 fun TypesListScreen(viewModel: TypeViewModel = hiltViewModel()) {
 
     val state by viewModel.state.collectAsStateWithLifecycle()
+    var selectedPointType by remember { mutableStateOf<PointTypeModel?>(null) }
+    var selectedGameType by remember { mutableStateOf<GameTypeModel?>(null) }
 
     Column(
         modifier = Modifier
@@ -49,30 +53,63 @@ fun TypesListScreen(viewModel: TypeViewModel = hiltViewModel()) {
             .padding(horizontal = Dimens.paddingMedium),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        AnimatedContent(
-            state.pointTypeList,
-            transitionSpec = {
-                fadeIn(animationSpec = tween(Dimens.ANIMATION_DURATION_VERY_LONG)) togetherWith
-                        fadeOut(animationSpec = tween(Dimens.ANIMATION_DURATION_VERY_LONG))
-            }
-        ) {
-            TypeGrid(it)
-        }
+        TypeGrid(state.pointTypeList, onHold = { pointType ->
+            selectedPointType = pointType
+        })
     }
 
-    TopBar(viewModel, state)
+    TopBar(viewModel, state, onHold = { gameType ->
+        selectedGameType = gameType
+    })
+
+    if (selectedPointType != null) {
+        ConfirmationPopup(
+            onAccept = {
+                viewModel.sendIntent(
+                    TypeContract.Intent.DeletePointType(
+                        selectedPointType ?: throw Exception("no point type selected")
+                    )
+                )
+                selectedPointType = null
+            },
+            onDecline = {
+                selectedPointType = null
+            }
+        )
+    }
+
+    if (selectedGameType != null) {
+        ConfirmationPopup(
+            onAccept = {
+                viewModel.sendIntent(
+                    TypeContract.Intent.DeleteGameType(
+                        selectedGameType ?: throw Exception("no point type selected")
+                    )
+                )
+                viewModel.sendIntent(TypeContract.Intent.ToggleGameTypeDropdown(false))
+                selectedGameType = null
+            },
+            onDecline = {
+                selectedGameType = null
+            }
+        )
+    }
 }
 
 @Composable
-fun TopBar(viewModel: TypeViewModel, state: TypeContract.State) {
+fun TopBar(
+    viewModel: TypeViewModel,
+    state: TypeContract.State,
+    onHold: (GameTypeModel) -> Unit = {}
+) {
     Box(
         modifier = Modifier
             .fillMaxSize()
             .padding(Dimens.paddingMedium),
         contentAlignment = Alignment.TopCenter
     ) {
-        var dropdownVisible by remember { mutableStateOf(false) }
-        val transition = updateTransition(targetState = dropdownVisible, label = "typesDropdown")
+        val transition =
+            updateTransition(targetState = state.gameTypeDropdownExpanded, label = "typesDropdown")
         //temporary state snapshot to ensure smooth animation of collapsing dropdown
         var openedWith by remember { mutableStateOf<TypeContract.State?>(null) }
         val duration = Dimens.ANIMATION_DURATION_MEDIUM
@@ -97,15 +134,16 @@ fun TopBar(viewModel: TypeViewModel, state: TypeContract.State) {
                 val dropdownState = openedWith ?: state
                 GameTypeDropdownExpanded(
                     dropdownState.selectedGameType,
-                    dropdownState.gameTypeList
+                    dropdownState.gameTypeList,
+                    onHold = onHold
                 ) { game ->
                     viewModel.sendIntent(TypeContract.Intent.SelectGameType(game))
-                    dropdownVisible = false
+                    viewModel.sendIntent(TypeContract.Intent.ToggleGameTypeDropdown(false))
                 }
             } else {
                 GameTypeDropdownCollapsed(state.selectedGameType?.name ?: "-") {
                     openedWith = state
-                    dropdownVisible = true
+                    viewModel.sendIntent(TypeContract.Intent.ToggleGameTypeDropdown(true))
                 }
             }
         }
@@ -113,18 +151,32 @@ fun TopBar(viewModel: TypeViewModel, state: TypeContract.State) {
 }
 
 @Composable
-fun TypeGrid(types: List<PointTypeModel>) {
+fun TypeGrid(
+    types: List<PointTypeModel>,
+    onClick: (PointTypeModel) -> Unit = {},
+    onHold: (PointTypeModel) -> Unit = {}
+) {
     LazyVerticalGrid(
         columns = GridCells.Fixed(2),
         contentPadding = PaddingValues(vertical = Dimens.tabbedListBottomSpacer)
     ) {
-        items(types.size) { index ->
-            Box(modifier = Modifier.padding(Dimens.paddingMedium)) {
+        items(types.size, key = { index -> types[index].id }) { index ->
+            Box(
+                modifier = Modifier
+                    .padding(Dimens.paddingMedium)
+                    .animateItem()
+            ) {
                 val type = types[index]
                 IconCard(
                     type.name,
                     icon = ExtendedIcons.imageVector(type.iconKey),
-                    iconColor = type.color
+                    iconColor = type.color,
+                    onHold = {
+                        onHold(type)
+                    },
+                    onClick = {
+                        onClick(type)
+                    }
                 )
             }
         }

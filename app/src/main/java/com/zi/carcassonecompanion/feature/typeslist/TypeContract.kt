@@ -9,10 +9,8 @@ object TypeContract {
         val pointTypeList: List<PointTypeModel> = emptyList(),
         val gameTypeList: List<GameTypeModel> = emptyList(),
         val selectedGameType: GameTypeModel? = null,
-        val isLoading: Boolean = false,
-        val showAddDialog: Boolean = false,
-        val showDeleteDialog: Boolean = false,
-        val showEditDialog: Boolean = false,
+        val gameTypeDropdownExpanded: Boolean = false,
+        val isLoading: Boolean = false
     )
 
     sealed class Intent {
@@ -25,6 +23,8 @@ object TypeContract {
         data class EditGameType(val gameType: GameTypeModel) : Intent()
 
         data class SelectGameType(val gameType: GameTypeModel) : Intent()
+
+        data class ToggleGameTypeDropdown(val value: Boolean) : Intent()
     }
 
     sealed class Effect {
