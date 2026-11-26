@@ -16,11 +16,10 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Circle
-import androidx.compose.material.icons.outlined.Circle
+import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalRippleConfiguration
 import androidx.compose.material3.RippleConfiguration
 import androidx.compose.material3.Text
@@ -32,10 +31,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextOverflow
 import com.zi.carcassonecompanion.domain.models.PointTypeModel
 import com.zi.carcassonecompanion.ui.base.BaseCheckbox
+import com.zi.carcassonecompanion.ui.icons.AllIcons
 import com.zi.carcassonecompanion.ui.theme.BaseColors
 import com.zi.carcassonecompanion.ui.theme.Brushes
 import com.zi.carcassonecompanion.ui.theme.Dimens
@@ -43,7 +43,7 @@ import com.zi.carcassonecompanion.ui.theme.Transparency
 import com.zi.carcassonecompanion.ui.theme.Typography
 
 @Composable
-fun PointTypeDropdownCollapsed(selectedPointType: String, onClick: () -> Unit) {
+fun PointTypeDropdownCollapsed(selectedPointType: PointTypeModel, onClick: () -> Unit) {
     val interactionSource = remember { MutableInteractionSource() }
 
     CompositionLocalProvider(
@@ -78,18 +78,27 @@ fun PointTypeDropdownCollapsed(selectedPointType: String, onClick: () -> Unit) {
                     indication = remember { ripple() }
                 ),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center
+            AnimatedContent(
+                selectedPointType,
+                transitionSpec = {
+                    fadeIn() togetherWith fadeOut()
+                }
             ) {
-                AnimatedContent(
-                    selectedPointType,
-                    transitionSpec = {
-                        fadeIn() togetherWith fadeOut()
-                    }
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(start = Dimens.paddingExtraLarge, end = Dimens.paddingMedium),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
+                    Icon(
+                        painterResource(AllIcons.icon(it.iconKey).drawableRes),
+                        "selected point type icon",
+                        modifier = Modifier.size(Dimens.iconSizeMedium),
+                        tint = BaseColors.textSecondary
+                    )
                     Text(
-                        it,
+                        it.name,
                         style = Typography.labelMedium,
                         color = BaseColors.textSecondary,
                         modifier = Modifier.padding(
@@ -137,8 +146,8 @@ fun PointTypeDropdownExpanded(
                     BaseCheckbox(
                         checked = selectedType == type,
                         label = type.name,
-                        checkedIcon = rememberVectorPainter(Icons.Filled.Circle),
-                        uncheckedIcon = rememberVectorPainter(Icons.Outlined.Circle),
+                        checkedIcon = painterResource(AllIcons.icon(type.iconKey).drawableRes),
+                        uncheckedIcon = painterResource(AllIcons.icon(type.iconKey).drawableRes),
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(

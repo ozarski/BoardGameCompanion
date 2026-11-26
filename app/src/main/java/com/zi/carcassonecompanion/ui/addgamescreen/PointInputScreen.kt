@@ -227,7 +227,9 @@ fun PointTypeDropdown(
                     dropdownVisible = false
                 }
             } else {
-                PointTypeDropdownCollapsed(state.selectedPointType?.name ?: "-") {
+                PointTypeDropdownCollapsed(
+                    state.selectedPointType ?: throw Exception("invalid point type")
+                ) {
                     openedWith = state
                     dropdownVisible = true
                 }
