@@ -76,26 +76,27 @@ fun IconPicker(onSelect: (GameIcon) -> Unit) {
             query = value.text
         }
         Spacer(modifier = Modifier.size(Dimens.spacerSizeMedium))
-        if (filteredIcons.size > 0) {
+        if (filteredIcons.isNotEmpty()) {
             LazyVerticalGrid(
                 columns = GridCells.Fixed(Dimens.ICON_PICKER_GRID_SIZE),
-                modifier = Modifier.drawFadingEdgesRounded(
-                    scrollableState = listState,
-                    edgeHeight = Dimens.iconPickerFadeGradient,
-                    cornerRadius = Dimens.cornerRadiusZero
-                ).heightIn(max = Dimens.iconPickerMaxHeight),
+                modifier = Modifier
+                    .drawFadingEdgesRounded(
+                        scrollableState = listState,
+                        edgeHeight = Dimens.iconPickerFadeGradient,
+                        cornerRadius = Dimens.cornerRadiusZero
+                    )
+                    .heightIn(max = Dimens.iconPickerMaxHeight),
                 state = listState,
             ) {
                 items(count = filteredIcons.size) { index ->
                     val icon = filteredIcons[index]
-                    val context = LocalContext.current
                     Icon(
                         painter = painterResource(icon.drawableRes),
                         contentDescription = null,
                         modifier = Modifier
                             .size(Dimens.iconSizeLarge)
                             .clickable {
-                                Toast.makeText(context, icon.key, Toast.LENGTH_SHORT).show()
+                                onSelect(icon)
                             },
                         tint = BaseColors.textSecondary
                     )

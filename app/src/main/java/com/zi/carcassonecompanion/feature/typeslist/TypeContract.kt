@@ -1,5 +1,6 @@
 package com.zi.carcassonecompanion.feature.typeslist
 
+import androidx.compose.ui.graphics.Color
 import com.zi.carcassonecompanion.domain.models.GameTypeModel
 import com.zi.carcassonecompanion.domain.models.PointTypeModel
 
@@ -14,7 +15,7 @@ object TypeContract {
     )
 
     sealed class Intent {
-        data class AddPointType(val name: String) : Intent()
+        data class AddPointType(val name: String, val color: Color, val iconKey: String) : Intent()
         data class DeletePointType(val pointType: PointTypeModel) : Intent()
         data class EditPointType(val pointType: PointTypeModel) : Intent()
 

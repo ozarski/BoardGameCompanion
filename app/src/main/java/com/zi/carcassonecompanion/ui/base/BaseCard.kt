@@ -67,7 +67,10 @@ fun BaseCard(
                 Brushes.BorderBrush
             ),
         ) {
-            Box(modifier = Modifier.padding(Dimens.paddingLarge)) {
+            Box(
+                modifier = Modifier.padding(Dimens.paddingLarge),
+                contentAlignment = Alignment.Center
+            ) {
                 content()
             }
         }

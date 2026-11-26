@@ -72,4 +72,6 @@ object Dimens {
 
     const val ICON_PICKER_GRID_SIZE = 5
     val iconPickerMaxHeight = 500.dp
+
+    val pointTypeAddIconSize = 72.dp
 }

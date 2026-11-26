@@ -38,7 +38,7 @@ import com.zi.carcassonecompanion.ui.base.BaseBackground
 import com.zi.carcassonecompanion.ui.base.ConfirmationPopup
 import com.zi.carcassonecompanion.ui.base.GameTypeDropdownCollapsed
 import com.zi.carcassonecompanion.ui.base.GameTypeDropdownExpanded
-import com.zi.carcassonecompanion.ui.icons.CuratedIcons
+import com.zi.carcassonecompanion.ui.icons.AllIcons
 import com.zi.carcassonecompanion.ui.theme.Dimens
 
 @Composable
@@ -170,7 +170,7 @@ fun TypeGrid(
                 val type = types[index]
                 IconCard(
                     type.name,
-                    icon = painterResource(CuratedIcons.drawableRes(type.iconKey)),
+                    icon = painterResource(AllIcons.drawableRes(type.iconKey)),
                     iconColor = type.color,
                     onHold = {
                         onHold(type)

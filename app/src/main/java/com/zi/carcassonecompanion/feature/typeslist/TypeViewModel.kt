@@ -1,5 +1,6 @@
 package com.zi.carcassonecompanion.feature.typeslist
 
+import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.viewModelScope
 import com.zi.carcassonecompanion.domain.models.GameTypeModel
 import com.zi.carcassonecompanion.domain.models.PointTypeModel
@@ -70,7 +71,12 @@ class TypeViewModel @Inject constructor(
 
     override fun processIntent(intent: TypeContract.Intent) {
         when (intent) {
-            is TypeContract.Intent.AddPointType -> addPointType(intent.name)
+            is TypeContract.Intent.AddPointType -> addPointType(
+                intent.name,
+                intent.color,
+                intent.iconKey
+            )
+
             is TypeContract.Intent.DeletePointType -> deletePointType(intent.pointType)
             is TypeContract.Intent.EditPointType -> editPointType(intent.pointType)
             is TypeContract.Intent.AddGameType -> addGameType(intent.name)
@@ -85,7 +91,7 @@ class TypeViewModel @Inject constructor(
         }
     }
 
-    private fun addPointType(name: String) {
+    private fun addPointType(name: String, color: Color, iconKey: String) {
         viewModelScope.launch {
             try {
                 state.value.selectedGameType?.let { game ->
@@ -93,8 +99,8 @@ class TypeViewModel @Inject constructor(
                         PointTypeModel(
                             gameTypeId = game.id,
                             name = name,
-                            iconKey = "game-icons/star",
-                            color = BaseColors.textPrimary
+                            iconKey = iconKey,
+                            color = color
                         )
                     )
                 }
