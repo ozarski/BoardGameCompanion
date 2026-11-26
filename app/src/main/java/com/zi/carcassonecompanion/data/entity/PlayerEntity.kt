@@ -11,7 +11,7 @@ import com.zi.carcassonecompanion.ui.theme.BaseColors
 class PlayerEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val name: String,
-    val iconKey: String = "filled/Face",
+    val iconKey: String = "game-icons/meeple",
     val color: String = BaseColors.textPrimary.toHexString(),
     val isDeleted: Boolean = false
 ) {

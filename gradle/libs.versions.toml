@@ -12,6 +12,7 @@ composeBom = "2026.08.00"
 hilt = "2.60.1"
 androidxHilt = "1.4.0"
 lifecycle = "2.11.0"
+pagingCompose = "3.5.3"
 room = "2.8.4"
 ksp = "2.3.11"
 animation = "1.12.1"
@@ -19,6 +20,7 @@ animation = "1.12.1"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-paging-compose = { module = "androidx.paging:paging-compose", version.ref = "pagingCompose" }
 colorpicker-material3 = { module = "codes.side:colorpicker-material3", version.ref = "colorpickerMaterial3" }
 junit = { group = "junit", name = "junit", version.ref = "junit" }
 androidx-junit = { group = "androidx.test.ext", name = "junit", version.ref = "junitVersion" }

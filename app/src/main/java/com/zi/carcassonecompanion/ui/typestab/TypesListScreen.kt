@@ -24,6 +24,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntSize
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -37,7 +38,7 @@ import com.zi.carcassonecompanion.ui.base.BaseBackground
 import com.zi.carcassonecompanion.ui.base.ConfirmationPopup
 import com.zi.carcassonecompanion.ui.base.GameTypeDropdownCollapsed
 import com.zi.carcassonecompanion.ui.base.GameTypeDropdownExpanded
-import com.zi.carcassonecompanion.ui.playerstab.ExtendedIcons
+import com.zi.carcassonecompanion.ui.icons.CuratedIcons
 import com.zi.carcassonecompanion.ui.theme.Dimens
 
 @Composable
@@ -169,7 +170,7 @@ fun TypeGrid(
                 val type = types[index]
                 IconCard(
                     type.name,
-                    icon = ExtendedIcons.imageVector(type.iconKey),
+                    icon = painterResource(CuratedIcons.drawableRes(type.iconKey)),
                     iconColor = type.color,
                     onHold = {
                         onHold(type)

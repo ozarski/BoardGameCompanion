@@ -8,7 +8,7 @@ import com.zi.carcassonecompanion.ui.theme.BaseColors
 data class PlayerModel(
     val id: Long = 0,
     val name: String,
-    val iconKey: String = "filled/Face",
+    val iconKey: String = "game-icons/meeple",
     val color: Color = BaseColors.textPrimary,
 ) {
     fun toEntity(): PlayerEntity {

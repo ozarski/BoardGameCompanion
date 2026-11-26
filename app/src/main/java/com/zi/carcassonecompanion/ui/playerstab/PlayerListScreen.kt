@@ -16,12 +16,14 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zi.carcassonecompanion.domain.models.PlayerModel
 import com.zi.carcassonecompanion.feature.playerlist.PlayerContract
 import com.zi.carcassonecompanion.feature.playerlist.PlayerListViewModel
 import com.zi.carcassonecompanion.ui.base.ConfirmationPopup
+import com.zi.carcassonecompanion.ui.icons.CuratedIcons
 import com.zi.carcassonecompanion.ui.theme.Dimens
 import com.zi.carcassonecompanion.ui.typestab.IconCard
 
@@ -51,7 +53,7 @@ fun PlayerListScreen(viewModel: PlayerListViewModel = hiltViewModel()) {
                     IconCard(
                         player.name,
                         iconColor = player.color,
-                        icon = ExtendedIcons.imageVector(player.iconKey),
+                        icon = painterResource(CuratedIcons.drawableRes(player.iconKey)),
                         onHold = {
                             selectedPlayer = player
                         }

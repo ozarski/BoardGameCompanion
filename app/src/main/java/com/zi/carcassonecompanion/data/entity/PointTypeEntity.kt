@@ -13,7 +13,7 @@ data class PointTypeEntity(
     val id: Long = 0,
     val gameTypeId: Long,
     val name: String,
-    val iconKey: String = "filled/Circle",
+    val iconKey: String = "game-icons/star",
     val color: String = BaseColors.textSecondary.toHexString(),
     val isDeleted: Boolean = false
 ) {

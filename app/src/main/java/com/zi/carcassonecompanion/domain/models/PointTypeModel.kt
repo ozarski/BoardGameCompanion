@@ -9,7 +9,7 @@ data class PointTypeModel(
     val id: Long = 0,
     val gameTypeId: Long,
     val name: String,
-    val iconKey: String = "filled/Circle",
+    val iconKey: String = "game-icons/star",
     val color: Color = BaseColors.textSecondary
 ) {
     fun toEntity() = PointTypeEntity(

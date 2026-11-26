@@ -57,6 +57,7 @@ object Dimens {
 
     val playerListFadeGradient = 16.dp
     val dropdownFadeGradient = 16.dp
+    val iconPickerFadeGradient = 16.dp
 
     val gameTypeListMaxHeight = 400.dp
 
@@ -66,5 +67,9 @@ object Dimens {
     val pickedColorIndicatorHeight = 32.dp
     val colorPickerFadeGradient = 16.dp
 
+
     const val COLOR_PICKER_GRID_SIZE = 4
+
+    const val ICON_PICKER_GRID_SIZE = 5
+    val iconPickerMaxHeight = 500.dp
 }

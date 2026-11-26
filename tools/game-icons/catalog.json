@@ -1,0 +1,2750 @@
+{
+  "source": "https://github.com/game-icons/icons",
+  "revision": "82d948812bfe3f269ef8f731dcdb07b08160edc4",
+  "license": "CC BY 3.0",
+  "icons": [
+    {
+      "name": "3d-meeple",
+      "label": "3D Meeple",
+      "category": "Players",
+      "author": "Delapouite",
+      "tags": [
+        "3d",
+        "meeple",
+        "follower",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "abbot-meeple",
+      "label": "Abbot Meeple",
+      "category": "Players",
+      "author": "Delapouite",
+      "tags": [
+        "abbot",
+        "meeple",
+        "monk",
+        "follower",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "archer",
+      "label": "Archer",
+      "category": "Players",
+      "author": "Delapouite",
+      "tags": [
+        "archer",
+        "bow",
+        "arrow",
+        "hunter",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "bandit",
+      "label": "Bandit",
+      "category": "Players",
+      "author": "Delapouite",
+      "tags": [
+        "bandit",
+        "thief",
+        "outlaw",
+        "rogue",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "blacksmith",
+      "label": "Blacksmith",
+      "category": "Players",
+      "author": "Delapouite",
+      "tags": [
+        "blacksmith",
+        "smith",
+        "forge",
+        "anvil",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "bowman",
+      "label": "Bowman",
+      "category": "Players",
+      "author": "Lorc",
+      "tags": [
+        "bowman",
+        "archer",
+        "bow",
+        "hunter",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "character",
+      "label": "Character",
+      "category": "Players",
+      "author": "Delapouite",
+      "tags": [
+        "character",
+        "person",
+        "avatar",
+        "profile",
+        "player"
+      ]
+    },
+    {
+      "name": "chess-king",
+      "label": "Chess King",
+      "category": "Players",
+      "author": "Skoll",
+      "tags": [
+        "chess",
+        "king",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "chess-knight",
+      "label": "Chess Knight",
+      "category": "Players",
+      "author": "Skoll",
+      "tags": [
+        "chess",
+        "knight",
+        "horse",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "chess-pawn",
+      "label": "Chess Pawn",
+      "category": "Players",
+      "author": "Skoll",
+      "tags": [
+        "chess",
+        "pawn",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "chess-queen",
+      "label": "Chess Queen",
+      "category": "Players",
+      "author": "Skoll",
+      "tags": [
+        "chess",
+        "queen",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "crown",
+      "label": "Crown",
+      "category": "Players",
+      "author": "Lorc",
+      "tags": [
+        "crown",
+        "royal",
+        "king",
+        "queen",
+        "points",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "dwarf-face",
+      "label": "Dwarf",
+      "category": "Players",
+      "author": "Delapouite",
+      "tags": [
+        "dwarf",
+        "face",
+        "warrior",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "dwarf-helmet",
+      "label": "Dwarf Helmet",
+      "category": "Players",
+      "author": "Kier Heyl",
+      "tags": [
+        "dwarf",
+        "helmet",
+        "armor",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "elf-helmet",
+      "label": "Elf Helmet",
+      "category": "Players",
+      "author": "Kier Heyl",
+      "tags": [
+        "elf",
+        "helmet",
+        "armor",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "woman-elf-face",
+      "label": "Elf Woman",
+      "category": "Players",
+      "author": "Delapouite",
+      "tags": [
+        "woman",
+        "elf",
+        "face",
+        "archer",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "farmer",
+      "label": "Farmer",
+      "category": "Players",
+      "author": "Delapouite",
+      "tags": [
+        "farmer",
+        "farm",
+        "peasant",
+        "agriculture",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "guards",
+      "label": "Guards",
+      "category": "Players",
+      "author": "Delapouite",
+      "tags": [
+        "guards",
+        "guard",
+        "soldier",
+        "army",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "king",
+      "label": "King",
+      "category": "Players",
+      "author": "Lorc",
+      "tags": [
+        "king",
+        "monarch",
+        "ruler",
+        "crown",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "knight-banner",
+      "label": "Knight Banner",
+      "category": "Players",
+      "author": "Delapouite",
+      "tags": [
+        "knight",
+        "banner",
+        "flag",
+        "warrior",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "meeple",
+      "label": "Meeple",
+      "category": "Players",
+      "author": "Delapouite",
+      "tags": [
+        "meeple",
+        "follower",
+        "piece",
+        "token",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "meeple-army",
+      "label": "Meeple Army",
+      "category": "Players",
+      "author": "Delapouite",
+      "tags": [
+        "meeple",
+        "army",
+        "team",
+        "group",
+        "followers",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "meeple-circle",
+      "label": "Meeple Circle",
+      "category": "Players",
+      "author": "Delapouite",
+      "tags": [
+        "meeple",
+        "circle",
+        "group",
+        "players",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "meeple-group",
+      "label": "Meeple Group",
+      "category": "Players",
+      "author": "Delapouite",
+      "tags": [
+        "meeple",
+        "group",
+        "team",
+        "players",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "meeple-king",
+      "label": "Meeple King",
+      "category": "Players",
+      "author": "Delapouite",
+      "tags": [
+        "meeple",
+        "king",
+        "leader",
+        "follower",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "monk-face",
+      "label": "Monk",
+      "category": "Players",
+      "author": "Delapouite",
+      "tags": [
+        "monk",
+        "face",
+        "priest",
+        "monastery",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "mounted-knight",
+      "label": "Mounted Knight",
+      "category": "Players",
+      "author": "Skoll",
+      "tags": [
+        "mounted",
+        "knight",
+        "horse",
+        "cavalry",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "orc-head",
+      "label": "Orc",
+      "category": "Players",
+      "author": "Delapouite",
+      "tags": [
+        "orc",
+        "head",
+        "monster",
+        "enemy",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "pawn",
+      "label": "Pawn",
+      "category": "Players",
+      "author": "Lorc",
+      "tags": [
+        "pawn",
+        "chess",
+        "piece",
+        "token",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "pirate-captain",
+      "label": "Pirate Captain",
+      "category": "Players",
+      "author": "Delapouite",
+      "tags": [
+        "pirate",
+        "captain",
+        "sea",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "queen-crown",
+      "label": "Queen's Crown",
+      "category": "Players",
+      "author": "Lorc",
+      "tags": [
+        "queen",
+        "crown",
+        "royal",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "rogue",
+      "label": "Rogue",
+      "category": "Players",
+      "author": "Lorc",
+      "tags": [
+        "rogue",
+        "thief",
+        "assassin",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "viking-head",
+      "label": "Viking",
+      "category": "Players",
+      "author": "Delapouite",
+      "tags": [
+        "viking",
+        "head",
+        "warrior",
+        "nordic",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "viking-helmet",
+      "label": "Viking Helmet",
+      "category": "Players",
+      "author": "Delapouite",
+      "tags": [
+        "viking",
+        "helmet",
+        "armor",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "witch-face",
+      "label": "Witch",
+      "category": "Players",
+      "author": "Cathelineau",
+      "tags": [
+        "witch",
+        "face",
+        "magic",
+        "sorceress",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "wizard-face",
+      "label": "Wizard",
+      "category": "Players",
+      "author": "Delapouite",
+      "tags": [
+        "wizard",
+        "face",
+        "mage",
+        "magic",
+        "sorcerer",
+        "player",
+        "avatar",
+        "character",
+        "person"
+      ]
+    },
+    {
+      "name": "bow-arrow",
+      "label": "Bow and Arrow",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "bow",
+        "arrow",
+        "archer",
+        "hunting",
+        "weapon",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "castle",
+      "label": "Castle",
+      "category": "Scoring",
+      "author": "Lorc",
+      "tags": [
+        "castle",
+        "city",
+        "fortress",
+        "town",
+        "keep",
+        "citadel",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "castle-ruins",
+      "label": "Castle Ruins",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "castle",
+        "ruins",
+        "ancient",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "church",
+      "label": "Church",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "church",
+        "monastery",
+        "temple",
+        "cathedral",
+        "abbey",
+        "chapel",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "crossroad",
+      "label": "Crossroad",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "crossroad",
+        "junction",
+        "intersection",
+        "road",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "deer",
+      "label": "Deer",
+      "category": "Scoring",
+      "author": "Caro Asercion",
+      "tags": [
+        "deer",
+        "animal",
+        "stag",
+        "forest",
+        "hunt",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "elven-castle",
+      "label": "Elven Castle",
+      "category": "Scoring",
+      "author": "Pepijn Poolman",
+      "tags": [
+        "elven",
+        "castle",
+        "elf",
+        "fortress",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "field",
+      "label": "Field",
+      "category": "Scoring",
+      "author": "Lorc",
+      "tags": [
+        "field",
+        "farm",
+        "farmland",
+        "crop",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "fishing",
+      "label": "Fishing",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "fishing",
+        "fish",
+        "rod",
+        "angler",
+        "fisher",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "fishing-boat",
+      "label": "Fishing Boat",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "fishing",
+        "boat",
+        "ship",
+        "sea",
+        "fish",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "gold-mine",
+      "label": "Gold Mine",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "gold",
+        "mine",
+        "ore",
+        "mining",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "grass",
+      "label": "Grass",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "grass",
+        "meadow",
+        "field",
+        "pasture",
+        "lawn",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "greek-temple",
+      "label": "Greek Temple",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "greek",
+        "temple",
+        "shrine",
+        "monastery",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "high-grass",
+      "label": "High Grass",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "high",
+        "grass",
+        "meadow",
+        "field",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "horizon-road",
+      "label": "Horizon Road",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "horizon",
+        "road",
+        "path",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "huts-village",
+      "label": "Huts Village",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "huts",
+        "village",
+        "houses",
+        "settlement",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "island",
+      "label": "Island",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "island",
+        "land",
+        "sea",
+        "water",
+        "isle",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "jungle",
+      "label": "Jungle",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "jungle",
+        "forest",
+        "trees",
+        "tropics",
+        "rainforest",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "medieval-village-01",
+      "label": "Medieval Village",
+      "category": "Scoring",
+      "author": "Caro Asercion",
+      "tags": [
+        "medieval",
+        "village",
+        "01",
+        "town",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "mine-wagon",
+      "label": "Mine Wagon",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "mine",
+        "wagon",
+        "cart",
+        "ore",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "mountain-road",
+      "label": "Mountain Road",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "mountain",
+        "road",
+        "path",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "mountains",
+      "label": "Mountains",
+      "category": "Scoring",
+      "author": "Lorc",
+      "tags": [
+        "mountains",
+        "mountain",
+        "hill",
+        "terrain",
+        "landscape",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "mountaintop",
+      "label": "Mountaintop",
+      "category": "Scoring",
+      "author": "Lorc",
+      "tags": [
+        "mountaintop",
+        "mountain",
+        "peak",
+        "hill",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "pirate-flag",
+      "label": "Pirate Flag",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "pirate",
+        "flag",
+        "jolly roger",
+        "skull",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "railway",
+      "label": "Railway",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "railway",
+        "train",
+        "tracks",
+        "rail",
+        "railroad",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "river",
+      "label": "River",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "river",
+        "water",
+        "stream",
+        "lake",
+        "waterway",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "road",
+      "label": "Road",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "road",
+        "route",
+        "street",
+        "path",
+        "highway",
+        "way",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "round-shield",
+      "label": "Round Shield",
+      "category": "Scoring",
+      "author": "Willdabeast",
+      "tags": [
+        "round",
+        "shield",
+        "defense",
+        "points",
+        "score",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "sailboat",
+      "label": "Sailboat",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "sailboat",
+        "boat",
+        "ship",
+        "sea",
+        "sail",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "sheep",
+      "label": "Sheep",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "sheep",
+        "farm",
+        "animal",
+        "livestock",
+        "wool",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "shield",
+      "label": "Shield",
+      "category": "Scoring",
+      "author": "Sbed",
+      "tags": [
+        "shield",
+        "coat of arms",
+        "crest",
+        "blazon",
+        "points",
+        "defense",
+        "score",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "star",
+      "label": "Star",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "star",
+        "points",
+        "score",
+        "favorite",
+        "rating",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "temple-door",
+      "label": "Temple Door",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "temple",
+        "door",
+        "shrine",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "temple-gate",
+      "label": "Temple Gate",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "temple",
+        "gate",
+        "shrine",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "tower-flag",
+      "label": "Tower with Flag",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "tower",
+        "flag",
+        "castle",
+        "banner",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "tropical-fish",
+      "label": "Tropical Fish",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "tropical",
+        "fish",
+        "sea",
+        "water",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "viking-church",
+      "label": "Viking Church",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "viking",
+        "church",
+        "monastery",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "village",
+      "label": "Village",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "village",
+        "town",
+        "settlement",
+        "houses",
+        "city",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "water-mill",
+      "label": "Water Mill",
+      "category": "Scoring",
+      "author": "Caro Asercion",
+      "tags": [
+        "water",
+        "mill",
+        "wheel",
+        "building",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "wheat",
+      "label": "Wheat",
+      "category": "Scoring",
+      "author": "Lorc",
+      "tags": [
+        "wheat",
+        "farm",
+        "field",
+        "grain",
+        "harvest",
+        "crop",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "windmill",
+      "label": "Windmill",
+      "category": "Scoring",
+      "author": "Delapouite",
+      "tags": [
+        "windmill",
+        "mill",
+        "wind",
+        "farm",
+        "building",
+        "score",
+        "points",
+        "carcassonne"
+      ]
+    },
+    {
+      "name": "barn",
+      "label": "Barn",
+      "category": "Buildings",
+      "author": "Delapouite",
+      "tags": [
+        "barn",
+        "building",
+        "place",
+        "structure"
+      ]
+    },
+    {
+      "name": "brick-wall",
+      "label": "Brick Wall",
+      "category": "Buildings",
+      "author": "Delapouite",
+      "tags": [
+        "brick",
+        "wall",
+        "building",
+        "place",
+        "structure"
+      ]
+    },
+    {
+      "name": "clock-tower",
+      "label": "Clock Tower",
+      "category": "Buildings",
+      "author": "Caro Asercion",
+      "tags": [
+        "clock",
+        "tower",
+        "building",
+        "place",
+        "structure"
+      ]
+    },
+    {
+      "name": "drawbridge",
+      "label": "Drawbridge",
+      "category": "Buildings",
+      "author": "Delapouite",
+      "tags": [
+        "drawbridge",
+        "building",
+        "place",
+        "structure"
+      ]
+    },
+    {
+      "name": "fountain",
+      "label": "Fountain",
+      "category": "Buildings",
+      "author": "Lorc",
+      "tags": [
+        "fountain",
+        "building",
+        "place",
+        "structure"
+      ]
+    },
+    {
+      "name": "gate",
+      "label": "Gate",
+      "category": "Buildings",
+      "author": "Delapouite",
+      "tags": [
+        "gate",
+        "building",
+        "place",
+        "structure"
+      ]
+    },
+    {
+      "name": "greenhouse",
+      "label": "Greenhouse",
+      "category": "Buildings",
+      "author": "Delapouite",
+      "tags": [
+        "greenhouse",
+        "building",
+        "place",
+        "structure"
+      ]
+    },
+    {
+      "name": "harbor-dock",
+      "label": "Harbor Dock",
+      "category": "Buildings",
+      "author": "Delapouite",
+      "tags": [
+        "harbor",
+        "dock",
+        "building",
+        "place",
+        "structure"
+      ]
+    },
+    {
+      "name": "hobbit-dwelling",
+      "label": "Hobbit Dwelling",
+      "category": "Buildings",
+      "author": "Delapouite",
+      "tags": [
+        "hobbit",
+        "dwelling",
+        "building",
+        "place",
+        "structure"
+      ]
+    },
+    {
+      "name": "house",
+      "label": "House",
+      "category": "Buildings",
+      "author": "Delapouite",
+      "tags": [
+        "house",
+        "building",
+        "place",
+        "structure"
+      ]
+    },
+    {
+      "name": "hut",
+      "label": "Hut",
+      "category": "Buildings",
+      "author": "Delapouite",
+      "tags": [
+        "hut",
+        "building",
+        "place",
+        "structure"
+      ]
+    },
+    {
+      "name": "lighthouse",
+      "label": "Lighthouse",
+      "category": "Buildings",
+      "author": "Delapouite",
+      "tags": [
+        "lighthouse",
+        "building",
+        "place",
+        "structure"
+      ]
+    },
+    {
+      "name": "medieval-gate",
+      "label": "Medieval Gate",
+      "category": "Buildings",
+      "author": "Delapouite",
+      "tags": [
+        "medieval",
+        "gate",
+        "building",
+        "place",
+        "structure"
+      ]
+    },
+    {
+      "name": "shop",
+      "label": "Shop",
+      "category": "Buildings",
+      "author": "Delapouite",
+      "tags": [
+        "shop",
+        "building",
+        "place",
+        "structure"
+      ]
+    },
+    {
+      "name": "spooky-house",
+      "label": "Spooky House",
+      "category": "Buildings",
+      "author": "Delapouite",
+      "tags": [
+        "spooky",
+        "house",
+        "building",
+        "place",
+        "structure"
+      ]
+    },
+    {
+      "name": "stone-tower",
+      "label": "Stone Tower",
+      "category": "Buildings",
+      "author": "Lorc",
+      "tags": [
+        "stone",
+        "tower",
+        "building",
+        "place",
+        "structure"
+      ]
+    },
+    {
+      "name": "stone-wall",
+      "label": "Stone Wall",
+      "category": "Buildings",
+      "author": "Delapouite",
+      "tags": [
+        "stone",
+        "wall",
+        "building",
+        "place",
+        "structure"
+      ]
+    },
+    {
+      "name": "tavern-sign",
+      "label": "Tavern Sign",
+      "category": "Buildings",
+      "author": "Delapouite",
+      "tags": [
+        "tavern",
+        "sign",
+        "building",
+        "place",
+        "structure"
+      ]
+    },
+    {
+      "name": "treehouse",
+      "label": "Treehouse",
+      "category": "Buildings",
+      "author": "Caro Asercion",
+      "tags": [
+        "treehouse",
+        "building",
+        "place",
+        "structure"
+      ]
+    },
+    {
+      "name": "viking-longhouse",
+      "label": "Viking Longhouse",
+      "category": "Buildings",
+      "author": "Delapouite",
+      "tags": [
+        "viking",
+        "longhouse",
+        "building",
+        "place",
+        "structure"
+      ]
+    },
+    {
+      "name": "warehouse",
+      "label": "Warehouse",
+      "category": "Buildings",
+      "author": "Delapouite",
+      "tags": [
+        "warehouse",
+        "building",
+        "place",
+        "structure"
+      ]
+    },
+    {
+      "name": "watchtower",
+      "label": "Watchtower",
+      "category": "Buildings",
+      "author": "Delapouite",
+      "tags": [
+        "watchtower",
+        "building",
+        "place",
+        "structure"
+      ]
+    },
+    {
+      "name": "water-tower",
+      "label": "Water Tower",
+      "category": "Buildings",
+      "author": "Delapouite",
+      "tags": [
+        "water",
+        "tower",
+        "building",
+        "place",
+        "structure"
+      ]
+    },
+    {
+      "name": "well",
+      "label": "Well",
+      "category": "Buildings",
+      "author": "Delapouite",
+      "tags": [
+        "well",
+        "building",
+        "place",
+        "structure"
+      ]
+    },
+    {
+      "name": "bear-head",
+      "label": "Bear Head",
+      "category": "Nature",
+      "author": "Delapouite",
+      "tags": [
+        "bear",
+        "head",
+        "animal",
+        "forest",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "birch-trees",
+      "label": "Birch Trees",
+      "category": "Nature",
+      "author": "Caro Asercion",
+      "tags": [
+        "birch",
+        "trees",
+        "forest",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "cactus",
+      "label": "Cactus",
+      "category": "Nature",
+      "author": "Delapouite",
+      "tags": [
+        "cactus",
+        "desert",
+        "plant",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "cave-entrance",
+      "label": "Cave Entrance",
+      "category": "Nature",
+      "author": "Delapouite",
+      "tags": [
+        "cave",
+        "entrance",
+        "dungeon",
+        "underground",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "chicken",
+      "label": "Chicken",
+      "category": "Nature",
+      "author": "Delapouite",
+      "tags": [
+        "chicken",
+        "animal",
+        "farm",
+        "bird",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "fluffy-cloud",
+      "label": "Cloud",
+      "category": "Nature",
+      "author": "Lorc",
+      "tags": [
+        "fluffy",
+        "cloud",
+        "sky",
+        "weather",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "cow",
+      "label": "Cow",
+      "category": "Nature",
+      "author": "Delapouite",
+      "tags": [
+        "cow",
+        "animal",
+        "farm",
+        "livestock",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "desert",
+      "label": "Desert",
+      "category": "Nature",
+      "author": "Delapouite",
+      "tags": [
+        "desert",
+        "sand",
+        "dunes",
+        "dry",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "dragon-head",
+      "label": "Dragon Head",
+      "category": "Nature",
+      "author": "Lorc",
+      "tags": [
+        "dragon",
+        "head",
+        "monster",
+        "fantasy",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "eagle-head",
+      "label": "Eagle Head",
+      "category": "Nature",
+      "author": "Delapouite",
+      "tags": [
+        "eagle",
+        "head",
+        "bird",
+        "animal",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "falling-leaf",
+      "label": "Falling Leaf",
+      "category": "Nature",
+      "author": "Lorc",
+      "tags": [
+        "falling",
+        "leaf",
+        "autumn",
+        "tree",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "fire",
+      "label": "Fire",
+      "category": "Nature",
+      "author": "Sbed",
+      "tags": [
+        "fire",
+        "flame",
+        "heat",
+        "campfire",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "forest",
+      "label": "Forest",
+      "category": "Nature",
+      "author": "Delapouite",
+      "tags": [
+        "forest",
+        "trees",
+        "woods",
+        "woodland",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "fox",
+      "label": "Fox",
+      "category": "Nature",
+      "author": "Caro Asercion",
+      "tags": [
+        "fox",
+        "animal",
+        "forest",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "grain",
+      "label": "Grain",
+      "category": "Nature",
+      "author": "Delapouite",
+      "tags": [
+        "grain",
+        "wheat",
+        "farm",
+        "harvest",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "grain-bundle",
+      "label": "Grain Bundle",
+      "category": "Nature",
+      "author": "Delapouite",
+      "tags": [
+        "grain",
+        "bundle",
+        "wheat",
+        "farm",
+        "harvest",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "hills",
+      "label": "Hills",
+      "category": "Nature",
+      "author": "Delapouite",
+      "tags": [
+        "hills",
+        "hill",
+        "landscape",
+        "terrain",
+        "nature",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "horse-head",
+      "label": "Horse Head",
+      "category": "Nature",
+      "author": "Lorc",
+      "tags": [
+        "horse",
+        "head",
+        "animal",
+        "mount",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "moon",
+      "label": "Moon",
+      "category": "Nature",
+      "author": "Lorc",
+      "tags": [
+        "moon",
+        "night",
+        "light",
+        "lunar",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "mushroom",
+      "label": "Mushroom",
+      "category": "Nature",
+      "author": "Lorc",
+      "tags": [
+        "mushroom",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "mushrooms",
+      "label": "Mushrooms",
+      "category": "Nature",
+      "author": "Delapouite",
+      "tags": [
+        "mushrooms",
+        "mushroom",
+        "fungi",
+        "forest",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "oak",
+      "label": "Oak",
+      "category": "Nature",
+      "author": "Lorc",
+      "tags": [
+        "oak",
+        "tree",
+        "forest",
+        "wood",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "oak-leaf",
+      "label": "Oak Leaf",
+      "category": "Nature",
+      "author": "Delapouite",
+      "tags": [
+        "oak",
+        "leaf",
+        "tree",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "pig",
+      "label": "Pig",
+      "category": "Nature",
+      "author": "Skoll",
+      "tags": [
+        "pig",
+        "animal",
+        "farm",
+        "livestock",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "pine-tree",
+      "label": "Pine Tree",
+      "category": "Nature",
+      "author": "Lorc",
+      "tags": [
+        "pine",
+        "tree",
+        "forest",
+        "evergreen",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "rabbit",
+      "label": "Rabbit",
+      "category": "Nature",
+      "author": "Delapouite",
+      "tags": [
+        "rabbit",
+        "animal",
+        "hare",
+        "forest",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "rock",
+      "label": "Rock",
+      "category": "Nature",
+      "author": "Lorc",
+      "tags": [
+        "rock",
+        "stone",
+        "boulder",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "seagull",
+      "label": "Seagull",
+      "category": "Nature",
+      "author": "Delapouite",
+      "tags": [
+        "seagull",
+        "bird",
+        "sea",
+        "animal",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "stone-pile",
+      "label": "Stone Pile",
+      "category": "Nature",
+      "author": "Delapouite",
+      "tags": [
+        "stone",
+        "pile",
+        "stones",
+        "rocks",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "sun",
+      "label": "Sun",
+      "category": "Nature",
+      "author": "Lorc",
+      "tags": [
+        "sun",
+        "day",
+        "light",
+        "weather",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "sunflower",
+      "label": "Sunflower",
+      "category": "Nature",
+      "author": "Delapouite",
+      "tags": [
+        "sunflower",
+        "flower",
+        "plant",
+        "sun",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "swamp",
+      "label": "Swamp",
+      "category": "Nature",
+      "author": "Delapouite",
+      "tags": [
+        "swamp",
+        "marsh",
+        "wetland",
+        "water",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "volcano",
+      "label": "Volcano",
+      "category": "Nature",
+      "author": "Lorc",
+      "tags": [
+        "volcano",
+        "lava",
+        "mountain",
+        "eruption",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "waves",
+      "label": "Waves",
+      "category": "Nature",
+      "author": "Lorc",
+      "tags": [
+        "waves",
+        "water",
+        "sea",
+        "ocean",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "willow-tree",
+      "label": "Willow Tree",
+      "category": "Nature",
+      "author": "Caro Asercion",
+      "tags": [
+        "willow",
+        "tree",
+        "forest",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "wolf-head",
+      "label": "Wolf Head",
+      "category": "Nature",
+      "author": "Lorc",
+      "tags": [
+        "wolf",
+        "head",
+        "animal",
+        "predator",
+        "nature",
+        "landscape",
+        "outdoors"
+      ]
+    },
+    {
+      "name": "anvil",
+      "label": "Anvil",
+      "category": "Objects",
+      "author": "Lorc",
+      "tags": [
+        "anvil",
+        "forge",
+        "blacksmith",
+        "smith",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "barrel",
+      "label": "Barrel",
+      "category": "Objects",
+      "author": "Delapouite",
+      "tags": [
+        "barrel",
+        "cask",
+        "wood",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "battle-axe",
+      "label": "Battle Axe",
+      "category": "Objects",
+      "author": "Lorc",
+      "tags": [
+        "battle",
+        "axe",
+        "weapon",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "black-flag",
+      "label": "Black Flag",
+      "category": "Objects",
+      "author": "Lorc",
+      "tags": [
+        "black",
+        "flag",
+        "banner",
+        "pirate",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "broadsword",
+      "label": "Broadsword",
+      "category": "Objects",
+      "author": "Lorc",
+      "tags": [
+        "broadsword",
+        "sword",
+        "weapon",
+        "blade",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "campfire",
+      "label": "Campfire",
+      "category": "Objects",
+      "author": "Lorc",
+      "tags": [
+        "campfire",
+        "fire",
+        "camp",
+        "outdoors",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "camping-tent",
+      "label": "Camping Tent",
+      "category": "Objects",
+      "author": "Delapouite",
+      "tags": [
+        "camping",
+        "tent",
+        "camp",
+        "outdoors",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "chess-rook",
+      "label": "Chess Rook",
+      "category": "Objects",
+      "author": "Skoll",
+      "tags": [
+        "chess",
+        "rook",
+        "tower",
+        "castle",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "coins",
+      "label": "Coins",
+      "category": "Objects",
+      "author": "Delapouite",
+      "tags": [
+        "coins",
+        "money",
+        "gold",
+        "currency",
+        "points",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "compass",
+      "label": "Compass",
+      "category": "Objects",
+      "author": "Lorc",
+      "tags": [
+        "compass",
+        "navigation",
+        "direction",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "crossbow",
+      "label": "Crossbow",
+      "category": "Objects",
+      "author": "Carl Olsen",
+      "tags": [
+        "crossbow",
+        "bow",
+        "weapon",
+        "ranged",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "crossed-swords",
+      "label": "Crossed Swords",
+      "category": "Objects",
+      "author": "Lorc",
+      "tags": [
+        "crossed",
+        "swords",
+        "battle",
+        "weapon",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "dice-twenty-faces-twenty",
+      "label": "D20",
+      "category": "Objects",
+      "author": "Delapouite",
+      "tags": [
+        "dice",
+        "twenty",
+        "faces",
+        "d20",
+        "rpg",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "plain-dagger",
+      "label": "Dagger",
+      "category": "Objects",
+      "author": "Lorc",
+      "tags": [
+        "plain",
+        "dagger",
+        "knife",
+        "weapon",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "dice-six-faces-five",
+      "label": "Dice Five",
+      "category": "Objects",
+      "author": "Delapouite",
+      "tags": [
+        "dice",
+        "six",
+        "faces",
+        "five",
+        "die",
+        "random",
+        "game",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "fishing-net",
+      "label": "Fishing Net",
+      "category": "Objects",
+      "author": "Lorc",
+      "tags": [
+        "fishing",
+        "net",
+        "fish",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "gem-pendant",
+      "label": "Gem Pendant",
+      "category": "Objects",
+      "author": "Lorc",
+      "tags": [
+        "gem",
+        "pendant",
+        "amulet",
+        "necklace",
+        "jewel",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "gems",
+      "label": "Gems",
+      "category": "Objects",
+      "author": "Lorc",
+      "tags": [
+        "gems",
+        "gem",
+        "jewel",
+        "treasure",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "gold-bar",
+      "label": "Gold Bar",
+      "category": "Objects",
+      "author": "Willdabeast",
+      "tags": [
+        "gold",
+        "bar",
+        "treasure",
+        "wealth",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "gold-nuggets",
+      "label": "Gold Nuggets",
+      "category": "Objects",
+      "author": "Delapouite",
+      "tags": [
+        "gold",
+        "nuggets",
+        "treasure",
+        "ore",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "health-potion",
+      "label": "Health Potion",
+      "category": "Objects",
+      "author": "Delapouite",
+      "tags": [
+        "health",
+        "potion",
+        "heal",
+        "bottle",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "helmet",
+      "label": "Helmet",
+      "category": "Objects",
+      "author": "Sbed",
+      "tags": [
+        "helmet",
+        "armor",
+        "head",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "hourglass",
+      "label": "Hourglass",
+      "category": "Objects",
+      "author": "Lorc",
+      "tags": [
+        "hourglass",
+        "time",
+        "timer",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "key",
+      "label": "Key",
+      "category": "Objects",
+      "author": "Sbed",
+      "tags": [
+        "key",
+        "unlock",
+        "door",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "lantern",
+      "label": "Lantern",
+      "category": "Objects",
+      "author": "Lorc",
+      "tags": [
+        "lantern",
+        "light",
+        "lamp",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "magic-potion",
+      "label": "Magic Potion",
+      "category": "Objects",
+      "author": "Delapouite",
+      "tags": [
+        "magic",
+        "potion",
+        "bottle",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "open-treasure-chest",
+      "label": "Open Treasure Chest",
+      "category": "Objects",
+      "author": "Skoll",
+      "tags": [
+        "open",
+        "treasure",
+        "chest",
+        "loot",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "padlock",
+      "label": "Padlock",
+      "category": "Objects",
+      "author": "Lorc",
+      "tags": [
+        "padlock",
+        "lock",
+        "secure",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "card-play",
+      "label": "Playing Card",
+      "category": "Objects",
+      "author": "Quoting",
+      "tags": [
+        "card",
+        "play",
+        "game",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "ring",
+      "label": "Ring",
+      "category": "Objects",
+      "author": "Delapouite",
+      "tags": [
+        "ring",
+        "jewelry",
+        "treasure",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "rolling-dices",
+      "label": "Rolling Dices",
+      "category": "Objects",
+      "author": "Delapouite",
+      "tags": [
+        "rolling",
+        "dices",
+        "dice",
+        "game",
+        "random",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "rope-coil",
+      "label": "Rope Coil",
+      "category": "Objects",
+      "author": "Delapouite",
+      "tags": [
+        "rope",
+        "coil",
+        "knot",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "round-potion",
+      "label": "Round Potion",
+      "category": "Objects",
+      "author": "Caro Asercion",
+      "tags": [
+        "round",
+        "potion",
+        "bottle",
+        "flask",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "rule-book",
+      "label": "Rule Book",
+      "category": "Objects",
+      "author": "Delapouite",
+      "tags": [
+        "rule",
+        "book",
+        "rules",
+        "manual",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "scroll-unfurled",
+      "label": "Scroll",
+      "category": "Objects",
+      "author": "Lorc",
+      "tags": [
+        "scroll",
+        "unfurled",
+        "parchment",
+        "map",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "scythe",
+      "label": "Scythe",
+      "category": "Objects",
+      "author": "Lorc",
+      "tags": [
+        "scythe",
+        "farm",
+        "harvest",
+        "reaper",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "sickle",
+      "label": "Sickle",
+      "category": "Objects",
+      "author": "Delapouite",
+      "tags": [
+        "sickle",
+        "farm",
+        "harvest",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "spears",
+      "label": "Spears",
+      "category": "Objects",
+      "author": "Lorc",
+      "tags": [
+        "spears",
+        "spear",
+        "weapon",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "spell-book",
+      "label": "Spell Book",
+      "category": "Objects",
+      "author": "Delapouite",
+      "tags": [
+        "spell",
+        "book",
+        "magic",
+        "spells",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "tattered-banner",
+      "label": "Tattered Banner",
+      "category": "Objects",
+      "author": "Lorc",
+      "tags": [
+        "tattered",
+        "banner",
+        "flag",
+        "battle",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "templar-shield",
+      "label": "Templar Shield",
+      "category": "Objects",
+      "author": "Delapouite",
+      "tags": [
+        "templar",
+        "shield",
+        "knight",
+        "defense",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "torch",
+      "label": "Torch",
+      "category": "Objects",
+      "author": "Delapouite",
+      "tags": [
+        "torch",
+        "fire",
+        "light",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "treasure-map",
+      "label": "Treasure Map",
+      "category": "Objects",
+      "author": "Lorc",
+      "tags": [
+        "treasure",
+        "map",
+        "adventure",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "trophies-shelf",
+      "label": "Trophy Shelf",
+      "category": "Objects",
+      "author": "Delapouite",
+      "tags": [
+        "trophies",
+        "shelf",
+        "trophy",
+        "award",
+        "win",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "vertical-banner",
+      "label": "Vertical Banner",
+      "category": "Objects",
+      "author": "Delapouite",
+      "tags": [
+        "vertical",
+        "banner",
+        "flag",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "warhammer",
+      "label": "Warhammer",
+      "category": "Objects",
+      "author": "Delapouite",
+      "tags": [
+        "warhammer",
+        "hammer",
+        "weapon",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "wheelbarrow",
+      "label": "Wheelbarrow",
+      "category": "Objects",
+      "author": "Delapouite",
+      "tags": [
+        "wheelbarrow",
+        "cart",
+        "farm",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "wizard-staff",
+      "label": "Wizard Staff",
+      "category": "Objects",
+      "author": "Lorc",
+      "tags": [
+        "wizard",
+        "staff",
+        "magic",
+        "object",
+        "item",
+        "equipment"
+      ]
+    },
+    {
+      "name": "wooden-crate",
+      "label": "Wooden Crate",
+      "category": "Objects",
+      "author": "Delapouite",
+      "tags": [
+        "wooden",
+        "crate",
+        "box",
+        "wood",
+        "object",
+        "item",
+        "equipment"
+      ]
+    }
+  ]
+}

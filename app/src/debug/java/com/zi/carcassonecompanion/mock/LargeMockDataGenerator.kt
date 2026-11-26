@@ -1,7 +1,6 @@
 package com.zi.carcassonecompanion.mock
 
 import com.zi.carcassonecompanion.core.toHexString
-import com.zi.carcassonecompanion.ui.playerstab.ExtendedIcons
 import com.zi.carcassonecompanion.ui.theme.PlayerColorPalette
 import kotlin.math.roundToInt
 import kotlin.random.Random
@@ -60,6 +59,51 @@ object LargeMockDataGenerator {
     private data class PointTypeTemplate(val name: String, val maxScore: Int)
 
     private data class GameTypeTemplate(val name: String, val pointTypes: List<PointTypeTemplate>)
+
+    private val playerIcons = listOf(
+        "game-icons/meeple",
+        "game-icons/3d_meeple",
+        "game-icons/meeple_king",
+        "game-icons/abbot_meeple",
+        "game-icons/knight_banner",
+        "game-icons/mounted_knight",
+        "game-icons/archer",
+        "game-icons/bowman",
+        "game-icons/wizard_face",
+        "game-icons/witch_face",
+        "game-icons/monk_face",
+        "game-icons/dwarf_face",
+        "game-icons/orc_head",
+        "game-icons/viking_head",
+        "game-icons/pirate_captain",
+        "game-icons/rogue",
+        "game-icons/farmer",
+        "game-icons/blacksmith",
+        "game-icons/woman_elf_face",
+        "game-icons/character",
+    )
+
+    private val pointTypeIcons = mapOf(
+        "Road" to "game-icons/road",
+        "City" to "game-icons/castle_lorc",
+        "Monastery" to "game-icons/church",
+        "Farm" to "game-icons/wheat",
+        "Shield" to "game-icons/shield",
+        "Meadow" to "game-icons/grass",
+        "Hunting" to "game-icons/bow_arrow",
+        "River" to "game-icons/river",
+        "Island" to "game-icons/island",
+        "Pirate" to "game-icons/pirate_flag",
+        "Fish" to "game-icons/tropical_fish",
+        "Market" to "game-icons/shop",
+        "Boat" to "game-icons/sailboat",
+        "Village" to "game-icons/village",
+        "Jungle" to "game-icons/jungle",
+        "Temple" to "game-icons/greek_temple",
+        "Mountain" to "game-icons/mountains",
+        "Railway" to "game-icons/railway",
+        "Mine" to "game-icons/gold_mine",
+    )
 
     private val gameTypeTemplates = listOf(
         GameTypeTemplate(
@@ -139,7 +183,7 @@ object LargeMockDataGenerator {
                     MockPointType(
                         name = pointType.name,
                         maxScore = pointType.maxScore,
-                        iconKey = ExtendedIcons.allKeys.random(random),
+                        iconKey = pointTypeIcons.getValue(pointType.name),
                         color = color.toHexString()
                     )
                 }
@@ -177,7 +221,7 @@ object LargeMockDataGenerator {
             players = playerNames.mapIndexed { index, name ->
                 MockPlayer(
                     name = name,
-                    iconKey = "filled/Person",
+                    iconKey = playerIcons[index % playerIcons.size],
                     color = playerColors[index % playerColors.size].toHexString()
                 )
             },

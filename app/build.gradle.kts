@@ -1,4 +1,4 @@
-import com.zi.carcassonecompanion.gradle.GenerateExtendedIconsTask
+import com.zi.carcassonecompanion.gradle.GenerateIconSetsTask
 
 plugins {
     alias(libs.plugins.android.application)
@@ -8,30 +8,22 @@ plugins {
 
 }
 
-val generatedIconsDir = layout.buildDirectory.dir("generated/extendedIcons")
+val generatedIconsDir = layout.buildDirectory.dir("generated/iconSets")
 
-val generateExtendedIcons = tasks.register<GenerateExtendedIconsTask>("generateExtendedIcons") {
-    description = "Generates the ExtendedIcons catalog from the Material filled icons"
-    generatedPackage.set("com.zi.carcassonecompanion.ui.playerstab")
-    classpath.from(
-        configurations.named("debugCompileClasspath").map { configuration ->
-            configuration.incoming.artifactView {
-                componentFilter { component ->
-                    component is ModuleComponentIdentifier &&
-                            component.group == "androidx.compose.material" &&
-                            component.module.startsWith("material-icons")
-                }
-            }.files
-        }
-    )
+val generateIconSets = tasks.register<GenerateIconSetsTask>("generateIconSets") {
+    description = "Generates the CuratedIcons and AllIcons catalogs from imported drawables"
+    catalogFile.set(rootProject.layout.projectDirectory.file("tools/game-icons/catalog.json"))
+    allManifestFile.set(rootProject.layout.projectDirectory.file("tools/game-icons/all-icons.tsv"))
+    drawableFiles.from(fileTree("src/main/res/drawable") { include("ic_game_*.xml") })
+    generatedPackage.set("com.zi.carcassonecompanion.ui.icons")
     outputDir.set(generatedIconsDir)
 }
 
 androidComponents {
     onVariants { variant ->
         variant.sources.kotlin?.addGeneratedSourceDirectory(
-            generateExtendedIcons,
-            GenerateExtendedIconsTask::outputDir
+            generateIconSets,
+            GenerateIconSetsTask::outputDir
         )
     }
 }

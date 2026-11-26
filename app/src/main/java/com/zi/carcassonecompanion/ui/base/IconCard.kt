@@ -15,7 +15,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import com.zi.carcassonecompanion.ui.base.BaseBackground
@@ -29,7 +30,7 @@ fun IconCard(
     label: String,
     textColor: Color = BaseColors.textSecondary,
     iconColor: Color = BaseColors.textSecondary,
-    icon: ImageVector = Icons.Filled.Circle,
+    icon: Painter? = null,
     onClick: () -> Unit = {},
     onHold: () -> Unit = {}
 ) {
@@ -45,7 +46,7 @@ fun IconCard(
             verticalArrangement = Arrangement.Center
         ) {
             Icon(
-                icon,
+                painter = icon ?: rememberVectorPainter(Icons.Filled.Circle),
                 contentDescription = "player icon",
                 modifier = Modifier.size(Dimens.iconSizeLarge),
                 tint = iconColor

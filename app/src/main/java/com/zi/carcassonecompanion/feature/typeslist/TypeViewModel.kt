@@ -93,7 +93,7 @@ class TypeViewModel @Inject constructor(
                         PointTypeModel(
                             gameTypeId = game.id,
                             name = name,
-                            iconKey = "filled/ControlPoint",
+                            iconKey = "game-icons/star",
                             color = BaseColors.textPrimary
                         )
                     )
@@ -135,7 +135,7 @@ class TypeViewModel @Inject constructor(
                     PointTypeModel(
                         gameTypeId = id,
                         name = "points",
-                        iconKey = "filled/ControlPoint",
+                        iconKey = "game-icons/star",
                         color = BaseColors.textPrimary
                     )
                 )
