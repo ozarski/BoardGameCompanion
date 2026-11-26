@@ -24,6 +24,7 @@ import androidx.navigation.NavController
 import com.zi.carcassonecompanion.ui.base.BackgroundOrientation
 import com.zi.carcassonecompanion.ui.base.BaseBackground
 import com.zi.carcassonecompanion.ui.gamestab.GameListScreen
+import com.zi.carcassonecompanion.ui.playerstab.AddPlayerPopup
 import com.zi.carcassonecompanion.ui.playerstab.PlayerListScreen
 import com.zi.carcassonecompanion.ui.theme.Dimens
 import com.zi.carcassonecompanion.ui.typestab.AddTypePopup
@@ -36,6 +37,7 @@ fun TabsScreen(navController: NavController) {
     val state by viewModel.state.collectAsStateWithLifecycle()
 
     var addTypePopup by remember { mutableStateOf(false) }
+    var addPlayerPopup by remember { mutableStateOf(false) }
 
     Box {
         Column(
@@ -80,7 +82,7 @@ fun TabsScreen(navController: NavController) {
                 addTypePopup = true
             },
             onPlayerAdd = {
-                //TODO("add player popup")
+                addPlayerPopup = true
             },
             navController = navController
         ) { tab ->
@@ -92,5 +94,9 @@ fun TabsScreen(navController: NavController) {
             addTypePopup = false
         }
     }
+    if (addPlayerPopup) {
+        AddPlayerPopup {
+            addPlayerPopup = false
+        }
+    }
 }
-

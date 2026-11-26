@@ -6,6 +6,8 @@ import com.zi.carcassonecompanion.domain.repository.GameRepository
 import com.zi.carcassonecompanion.domain.repository.GameTypeRepository
 import com.zi.carcassonecompanion.domain.repository.PlayerRepository
 import com.zi.carcassonecompanion.domain.repository.PointTypeRepository
+import com.zi.carcassonecompanion.feature.addgame.AddGameContract.Effect.ShowError
+import com.zi.carcassonecompanion.feature.addgame.AddGameContract.Effect.ShowSuccess
 import com.zi.carcassonecompanion.mvicore.MviViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -199,14 +201,14 @@ class AddGameViewModel @Inject constructor(
                             }
                         )
                         emitEffect(
-                            AddGameContract.Effect.ShowSuccess(
+                            ShowSuccess(
                                 message = "Game finished"
                             )
                         )
                         //navigate back to game list screen
                     } catch (e: Exception) {
                         emitEffect(
-                            AddGameContract.Effect.ShowError(
+                            ShowError(
                                 message = e.message ?: "Unknown error"
                             )
                         )
@@ -222,6 +224,12 @@ class AddGameViewModel @Inject constructor(
                         }
                     )
                 }
+            }
+
+            is AddGameContract.Intent.TogglePointTypeDropdown -> updateState {
+                copy(
+                    pointTypeDropdownVisible = intent.value
+                )
             }
         }
     }

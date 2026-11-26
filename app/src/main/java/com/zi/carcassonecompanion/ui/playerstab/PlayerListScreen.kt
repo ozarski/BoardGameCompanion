@@ -67,6 +67,7 @@ fun PlayerListScreen(viewModel: PlayerListViewModel = hiltViewModel()) {
     }
     if (selectedPlayer != null) {
         ConfirmationPopup(
+            label = "Delete player?",
             onAccept = {
                 viewModel.sendIntent(
                     PlayerContract.Intent.DeletePlayer(

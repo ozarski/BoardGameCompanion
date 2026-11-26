@@ -26,6 +26,7 @@ object AddGameContract {
         val availableGameTypes: List<GameTypeModel> = emptyList(),
         val selectedPointType: PointTypeModel? = null,
         val selectedGameType: GameTypeModel? = null,
+        val pointTypeDropdownVisible: Boolean = false,
         val isLoading: Boolean = false
     )
 
@@ -38,6 +39,7 @@ object AddGameContract {
         object NextPhase : Intent()
         object PreviousPhase : Intent()
         object FinishGame : Intent()
+        data class TogglePointTypeDropdown(val value: Boolean) : Intent()
     }
 
     sealed class Effect {

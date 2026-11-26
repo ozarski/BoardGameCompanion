@@ -39,13 +39,14 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zi.carcassonecompanion.domain.models.PlayerScoreEntry
 import com.zi.carcassonecompanion.feature.addgame.AddGameContract
 import com.zi.carcassonecompanion.feature.addgame.AddGameViewModel
+import com.zi.carcassonecompanion.feature.typeslist.TypeContract
 import com.zi.carcassonecompanion.feature.typeslist.TypeViewModel
+import com.zi.carcassonecompanion.ui.base.AddNameIconColorEntityComposable
 import com.zi.carcassonecompanion.ui.base.BaseButton
 import com.zi.carcassonecompanion.ui.base.BasePopupContainer
 import com.zi.carcassonecompanion.ui.base.ConfirmationPopup
 import com.zi.carcassonecompanion.ui.theme.BaseColors
 import com.zi.carcassonecompanion.ui.theme.Dimens
-import com.zi.carcassonecompanion.ui.typestab.AddPointType
 
 @Composable
 fun PointInputScreen(viewModel: AddGameViewModel) {
@@ -159,6 +160,7 @@ fun PointInputScreen(viewModel: AddGameViewModel) {
     if (addPointTypePopup) {
         AddPointTypePopup {
             addPointTypePopup = false
+            viewModel.sendIntent(AddGameContract.Intent.TogglePointTypeDropdown(false))
         }
     }
     if (finishPopup) {
@@ -172,6 +174,7 @@ fun PointInputScreen(viewModel: AddGameViewModel) {
 @Composable
 fun AddPointTypePopup(onDismiss: () -> Unit) {
     val viewModel: TypeViewModel = hiltViewModel()
+    val state by viewModel.state.collectAsStateWithLifecycle()
     BasePopupContainer(onDismiss) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -180,7 +183,12 @@ fun AddPointTypePopup(onDismiss: () -> Unit) {
                 .padding(Dimens.paddingLarge)
                 .fillMaxWidth()
         ) {
-            AddPointType(viewModel)
+            AddNameIconColorEntityComposable(
+                "Add point type to ${state.selectedGameType?.name}"
+            ) { name, icon, color ->
+                viewModel.sendIntent(TypeContract.Intent.AddPointType(name, color, icon.key))
+                onDismiss()
+            }
         }
     }
 }
@@ -195,8 +203,8 @@ fun PointTypeDropdown(
         contentAlignment = Alignment.TopCenter,
         modifier = modifier.fillMaxWidth()
     ) {
-        var dropdownVisible by remember { mutableStateOf(false) }
-        val transition = updateTransition(targetState = dropdownVisible, label = "typesDropdown")
+        val transition =
+            updateTransition(targetState = state.pointTypeDropdownVisible, label = "typesDropdown")
         //temporary state snapshot to ensure smooth animation of collapsing dropdown
         var openedWith by remember { mutableStateOf<AddGameContract.State?>(null) }
         val duration = Dimens.ANIMATION_DURATION_MEDIUM
@@ -224,14 +232,14 @@ fun PointTypeDropdown(
                     dropdownState.availablePointTypes
                 ) { type ->
                     viewModel.sendIntent(AddGameContract.Intent.SelectPointType(type))
-                    dropdownVisible = false
+                    viewModel.sendIntent(AddGameContract.Intent.TogglePointTypeDropdown(false))
                 }
             } else {
                 PointTypeDropdownCollapsed(
                     state.selectedPointType ?: throw Exception("invalid point type")
                 ) {
                     openedWith = state
-                    dropdownVisible = true
+                    viewModel.sendIntent(AddGameContract.Intent.TogglePointTypeDropdown(true))
                 }
             }
         }

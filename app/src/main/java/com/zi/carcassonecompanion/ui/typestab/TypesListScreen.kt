@@ -65,6 +65,7 @@ fun TypesListScreen(viewModel: TypeViewModel = hiltViewModel()) {
 
     if (selectedPointType != null) {
         ConfirmationPopup(
+            label = "Delete point type?",
             onAccept = {
                 viewModel.sendIntent(
                     TypeContract.Intent.DeletePointType(
@@ -81,6 +82,7 @@ fun TypesListScreen(viewModel: TypeViewModel = hiltViewModel()) {
 
     if (selectedGameType != null) {
         ConfirmationPopup(
+            label = "Delete game type?",
             onAccept = {
                 viewModel.sendIntent(
                     TypeContract.Intent.DeleteGameType(

@@ -59,6 +59,7 @@ fun GameListScreen(
 
     if (selectedGame != null) {
         ConfirmationPopup(
+            label = "Delete game?",
             onAccept = {
                 viewModel.sendIntent(
                     GameListContract.Intent.DeleteGame(
