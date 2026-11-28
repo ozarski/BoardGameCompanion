@@ -3,6 +3,7 @@ package com.zi.carcassonecompanion.ui.playerstab
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -42,6 +43,7 @@ fun PlayerListScreen(viewModel: PlayerListViewModel = hiltViewModel()) {
     ) {
         LazyVerticalGrid(
             columns = GridCells.Fixed(2),
+            contentPadding = PaddingValues(bottom = Dimens.tabbedListBottomSpacer)
         ) {
             items(state.players.size, key = { index -> state.players[index].id }) { index ->
                 val player = state.players[index]
