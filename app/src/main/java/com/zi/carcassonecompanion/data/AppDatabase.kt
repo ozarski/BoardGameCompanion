@@ -21,7 +21,7 @@ import com.zi.carcassonecompanion.data.entity.PointTypeEntity
         PointTypeEntity::class,
         GameTypeEntity::class
     ],
-    version = 1,
+    version = 2,
     exportSchema = false //TODO("set to true later for migration purposes")
 )
 abstract class AppDatabase : RoomDatabase() {
