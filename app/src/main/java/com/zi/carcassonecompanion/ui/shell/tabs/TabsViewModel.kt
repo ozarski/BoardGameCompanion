@@ -22,6 +22,10 @@ class TabsViewModel @Inject constructor() :
                     copy(selectedTab = intent.tab)
                 }
             }
+
+            is TabsContract.Intent.AddGame -> {
+                emitEffect(TabsContract.Effect.NavigateToAddGameScreen)
+            }
         }
     }
 }

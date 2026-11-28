@@ -1,13 +1,14 @@
 package com.zi.carcassonecompanion.feature.addgame
 
+import android.icu.util.Calendar
+import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.viewModelScope
 import com.zi.carcassonecompanion.domain.models.PlayerModel
+import com.zi.carcassonecompanion.domain.models.PlayerScoreEntry
 import com.zi.carcassonecompanion.domain.repository.GameRepository
 import com.zi.carcassonecompanion.domain.repository.GameTypeRepository
 import com.zi.carcassonecompanion.domain.repository.PlayerRepository
 import com.zi.carcassonecompanion.domain.repository.PointTypeRepository
-import com.zi.carcassonecompanion.feature.addgame.AddGameContract.Effect.ShowError
-import com.zi.carcassonecompanion.feature.addgame.AddGameContract.Effect.ShowSuccess
 import com.zi.carcassonecompanion.mvicore.MviViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -156,7 +157,33 @@ class AddGameViewModel @Inject constructor(
                                 AddGameContract.Phase.ADDING_POINTS
                             }
 
-                            AddGameContract.Phase.ADDING_POINTS -> AddGameContract.Phase.FINAL_RESULTS
+                            AddGameContract.Phase.ADDING_POINTS -> {
+                                viewModelScope.launch {
+                                    val results = state.value.playersWithPoints.toMutableList()
+                                    state.value.pickedPlayers.forEach { player ->
+                                        if (!results.map { it.playerId }.contains(player.id)) {
+                                            results.add(
+                                                PlayerScoreEntry(
+                                                    playerId = player.id,
+                                                    pointTypeId = state.value.availablePointTypes.first().id,
+                                                    score = 0
+                                                )
+                                            )
+                                        }
+                                    }
+                                    updateState {
+                                        copy(playersWithPoints = results)
+                                    }
+                                    gameRepo.addGame(
+                                        Calendar.getInstance().timeInMillis,
+                                        gameTypeId = state.value.selectedGameType?.id
+                                            ?: throw Exception("Invalid game type!"),
+                                        points = results,
+                                    )
+                                }
+                                AddGameContract.Phase.FINAL_RESULTS
+                            }
+
                             else -> AddGameContract.Phase.FINAL_RESULTS
                         },
                         selectedPointType = if (phase == AddGameContract.Phase.ADDING_PLAYERS) {
@@ -165,9 +192,13 @@ class AddGameViewModel @Inject constructor(
                             state.value.selectedPointType
                         },
                         playerColors = if (phase == AddGameContract.Phase.ADDING_PLAYERS) {
-                            state.value.pickedPlayers.associate {
-                                Pair(it.id, it.color)
+                            val colors = mutableMapOf<Long, Color>()
+                            state.value.pickedPlayers.forEach { player ->
+                                if (!state.value.playerColors.contains(player.id)) {
+                                    colors[player.id] = player.color
+                                }
                             }
+                            colors
                         } else {
                             state.value.playerColors
                         }
@@ -180,40 +211,22 @@ class AddGameViewModel @Inject constructor(
                     copy(
                         phase = when (phase) {
                             AddGameContract.Phase.ADDING_POINTS -> AddGameContract.Phase.ADDING_PLAYERS
-                            AddGameContract.Phase.FINAL_RESULTS -> AddGameContract.Phase.ADDING_POINTS
-                            else -> AddGameContract.Phase.ADDING_PLAYERS
+                            AddGameContract.Phase.FINAL_RESULTS -> {
+                                emitEffect(AddGameContract.Effect.NavigateToMain)
+                                AddGameContract.Phase.ADDING_POINTS
+                            }
+
+                            else -> {
+                                emitEffect(AddGameContract.Effect.NavigateToMain)
+                                AddGameContract.Phase.ADDING_PLAYERS
+                            }
                         }
                     )
                 }
             }
 
-            is AddGameContract.Intent.FinishGame -> {
-                viewModelScope.launch {
-                    try {
-                        gameRepo.addGame(
-                            date = System.currentTimeMillis(),
-                            gameTypeId = state.value.selectedGameType?.id
-                                ?: throw IllegalStateException("No game type selected"),
-                            points = state.value.playersWithPoints.ifEmpty {
-                                throw IllegalStateException(
-                                    "No points added"
-                                )
-                            }
-                        )
-                        emitEffect(
-                            ShowSuccess(
-                                message = "Game finished"
-                            )
-                        )
-                        //navigate back to game list screen
-                    } catch (e: Exception) {
-                        emitEffect(
-                            ShowError(
-                                message = e.message ?: "Unknown error"
-                            )
-                        )
-                    }
-                }
+            is AddGameContract.Intent.Done -> {
+                emitEffect(AddGameContract.Effect.NavigateToMain)
             }
 
             is AddGameContract.Intent.ChangePlayerColor -> {

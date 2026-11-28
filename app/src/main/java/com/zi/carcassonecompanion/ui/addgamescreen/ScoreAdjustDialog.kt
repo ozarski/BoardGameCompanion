@@ -31,6 +31,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
@@ -54,7 +56,8 @@ fun StackAdjustDialog(
     val delta = remember { mutableStateOf("1") }
     var adjustColor by remember { mutableStateOf(false) }
     var selectedColor by remember { mutableStateOf(players.elementAt(selectedIndex).color) }
-
+    val density = LocalDensity.current
+    var listHeight by remember { mutableStateOf(0.dp) }
 
     AlertDialog(
         onDismissRequest = {
@@ -75,6 +78,7 @@ fun StackAdjustDialog(
                     horizontalArrangement = Arrangement.spacedBy(16.dp),
                     modifier = Modifier
                         .fillMaxWidth()
+
                 ) {
                     // Left column: player list
                     val scrollState = rememberLazyListState()
@@ -88,7 +92,11 @@ fun StackAdjustDialog(
                                 gradientSourceColor = BaseColors.secondaryDark
                             )
                             .weight(1f)
-                            .heightIn(max = Dimens.playerListMaxHeight),
+                            .heightIn(max = Dimens.playerListMaxHeight)
+                            .onGloballyPositioned { cords ->
+                                val h = with(density) { cords.size.height.toDp() }
+                                if (h != listHeight) listHeight = h
+                            },
                         state = scrollState
                     ) {
                         items(players.size) { index ->
@@ -116,7 +124,9 @@ fun StackAdjustDialog(
                     Column(
                         horizontalAlignment = Alignment.CenterHorizontally,
                         verticalArrangement = Arrangement.Center,
-                        modifier = Modifier.width(80.dp)
+                        modifier = Modifier
+                            .width(80.dp)
+                            .heightIn(min = listHeight)
                     ) {
                         IconButton(onClick = {
                             val d = (delta.value.toIntOrNull() ?: 1) + 1

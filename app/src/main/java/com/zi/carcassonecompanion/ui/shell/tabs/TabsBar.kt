@@ -31,10 +31,9 @@ import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.IntOffset
+import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.NavController
 import com.zi.carcassonecompanion.ui.base.BaseFAB
-import com.zi.carcassonecompanion.ui.navigation.Screens
 import com.zi.carcassonecompanion.ui.shell.tabs.TabsContract.Tabs
 import com.zi.carcassonecompanion.ui.theme.BaseColors
 import com.zi.carcassonecompanion.ui.theme.Dimens
@@ -44,7 +43,6 @@ import com.zi.carcassonecompanion.ui.theme.Transparency
 fun TabsBar(
     viewModel: TabsViewModel,
     modifier: Modifier = Modifier,
-    navController: NavController,
     onTypeAdd: () -> Unit,
     onPlayerAdd: () -> Unit,
     onTabSelect: (Tabs) -> Unit,
@@ -78,9 +76,6 @@ fun TabsBar(
                 state.selectedTab,
                 modifier = Modifier,
                 onPlayerAdd = onPlayerAdd,
-                onGameAdd = {
-                    navController.navigate(Screens.AddGame.route)
-                },
                 onTypeAdd = onTypeAdd,
                 onHold = {},
             )
@@ -167,17 +162,17 @@ fun AddButton(
     selectedTab: Tabs,
     modifier: Modifier,
     onPlayerAdd: () -> Unit,
-    onGameAdd: () -> Unit,
     onTypeAdd: () -> Unit,
     onHold: () -> Unit,
 ) {
+    val viewModel: TabsViewModel = hiltViewModel()
     val interactionSource = remember { MutableInteractionSource() }
 
     BaseFAB(
         onClick = {
             when (selectedTab) {
                 Tabs.Players -> onPlayerAdd()
-                Tabs.Games -> onGameAdd()
+                Tabs.Games -> viewModel.sendIntent(TabsContract.Intent.AddGame)
                 Tabs.Types -> onTypeAdd()
             }
         },

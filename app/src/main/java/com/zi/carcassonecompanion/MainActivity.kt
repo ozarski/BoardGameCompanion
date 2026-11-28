@@ -4,8 +4,8 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.animation.EnterTransition
-import androidx.compose.animation.ExitTransition
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.Scaffold
@@ -41,14 +41,18 @@ fun AppNavigation(innerPadding: PaddingValues) {
     NavHost(
         navController = navController,
         startDestination = Screens.MainTabs.route,
-        enterTransition = { EnterTransition.None },
-        exitTransition = { ExitTransition.None },
+        enterTransition = { fadeIn() },
+        exitTransition = { fadeOut() },
     ) {
         composable(Screens.MainTabs.route) {
-            TabsScreen(navController)
+            TabsScreen(
+                onAddGame = { navController.navigate(Screens.AddGame.route) }
+            )
         }
         composable(Screens.AddGame.route) {
-            AddGameScreen()
+            AddGameScreen(
+                onDone = { navController.popBackStack(Screens.MainTabs.route, false) }
+            )
         }
     }
 }

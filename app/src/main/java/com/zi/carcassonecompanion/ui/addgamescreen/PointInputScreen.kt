@@ -165,7 +165,10 @@ fun PointInputScreen(viewModel: AddGameViewModel) {
     }
     if (finishPopup) {
         ConfirmationPopup(
-            onAccept = { viewModel.sendIntent(AddGameContract.Intent.NextPhase) },
+            onAccept = {
+                finishPopup = false
+                viewModel.sendIntent(AddGameContract.Intent.NextPhase)
+            },
             onDecline = { finishPopup = false }
         )
     }

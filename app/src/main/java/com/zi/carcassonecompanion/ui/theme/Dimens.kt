@@ -74,4 +74,11 @@ object Dimens {
     val iconPickerMaxHeight = 500.dp
 
     val pointTypeAddIconSize = 72.dp
+
+    val podiumIconSize = 96.dp
+
+    val podiumPaddingFirstPlace = 24.dp
+    val podiumPaddingSecondPlace = 48.dp
+    val podiumPaddingThirdPlace = 72.dp
+    val podiumBoxWidth = 100.dp
 }

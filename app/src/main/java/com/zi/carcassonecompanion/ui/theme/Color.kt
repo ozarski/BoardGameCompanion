@@ -21,6 +21,19 @@ object BaseColors {
     val success = Color(0xFF436852)
     val disabledButtonColor = Color(0xFF3D3D3D)
     val disabledButtonText = Color(0x4D7C985E)
+
+    val firstPlaceGradient = Pair(
+        Color(0xFFEFBF04),
+        Color(0xFFECCA44)
+    )
+    val secondPlaceGradient = Pair(
+        Color(0xFFC4C4C4),
+        Color(0xFFD9D9D9)
+    )
+    val thirdPlaceGradient = Pair(
+        Color(0xFFCE8946),
+        Color(0xFFCC9152)
+    )
 }
 
 object Transparency {

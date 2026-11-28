@@ -32,7 +32,7 @@ import kotlin.math.sqrt
 object PathConstants {
     const val START_PADDING = 3
     const val END_PADDING = 5
-    const val INITIAL_MAX = 50
+    const val INITIAL_MAX = 25
     const val DEFAULT_ROWS = 5
     const val DEFAULT_COLUMNS = 4
     const val PULSE_ANIMATION_NORMAL = 1f

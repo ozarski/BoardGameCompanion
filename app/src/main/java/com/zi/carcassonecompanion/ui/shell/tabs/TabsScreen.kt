@@ -1,5 +1,7 @@
 package com.zi.carcassonecompanion.ui.shell.tabs
 
+import android.R.id.message
+import android.widget.Toast
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -12,15 +14,16 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.NavController
 import com.zi.carcassonecompanion.ui.base.BackgroundOrientation
 import com.zi.carcassonecompanion.ui.base.BaseBackground
 import com.zi.carcassonecompanion.ui.gamestab.GameListScreen
@@ -31,13 +34,32 @@ import com.zi.carcassonecompanion.ui.typestab.AddTypePopup
 import com.zi.carcassonecompanion.ui.typestab.TypesListScreen
 
 @Composable
-fun TabsScreen(navController: NavController) {
+fun TabsScreen(onAddGame: () -> Unit) {
 
     val viewModel: TabsViewModel = hiltViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
+    val context = LocalContext.current
 
     var addTypePopup by remember { mutableStateOf(false) }
     var addPlayerPopup by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        viewModel.effect.collect { effect ->
+            when (effect) {
+                TabsContract.Effect.NavigateToAddGameScreen -> onAddGame()
+                is TabsContract.Effect.ShowError -> Toast.makeText(
+                    context,
+                    "$message",
+                    Toast.LENGTH_SHORT
+                ).show()
+
+                is TabsContract.Effect.ShowSuccess -> Toast.makeText(
+                    context,
+                    "$message",
+                    Toast.LENGTH_SHORT
+                ).show()
+            }
+        }
+    }
 
     Box {
         Column(
@@ -84,7 +106,6 @@ fun TabsScreen(navController: NavController) {
             onPlayerAdd = {
                 addPlayerPopup = true
             },
-            navController = navController
         ) { tab ->
             viewModel.sendIntent(TabsContract.Intent.SelectTab(tab))
         }

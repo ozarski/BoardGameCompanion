@@ -38,12 +38,13 @@ object AddGameContract {
         data class ChangePlayerColor(val id: Long, val color: Color) : Intent()
         object NextPhase : Intent()
         object PreviousPhase : Intent()
-        object FinishGame : Intent()
+        object Done : Intent()
         data class TogglePointTypeDropdown(val value: Boolean) : Intent()
     }
 
     sealed class Effect {
         data class ShowError(val message: String) : Effect()
         data class ShowSuccess(val message: String) : Effect()
+        data object NavigateToMain : Effect()
     }
 }
