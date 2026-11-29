@@ -82,4 +82,7 @@ object Dimens {
     val podiumPaddingSecondPlace = 48.dp
     val podiumPaddingThirdPlace = 72.dp
     val podiumBoxWidth = 100.dp
+
+    val resultsPaddingBottom = 128.dp
+    val standingsListMaxHeight = 400.dp
 }

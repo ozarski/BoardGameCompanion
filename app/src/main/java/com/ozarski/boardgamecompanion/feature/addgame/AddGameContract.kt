@@ -36,9 +36,9 @@ object AddGameContract {
         data class SelectPointType(val pointType: PointTypeModel) : Intent()
         data class SelectGameType(val gameType: GameTypeModel) : Intent()
         data class ChangePlayerColor(val id: Long, val color: Color) : Intent()
-        object NextPhase : Intent()
-        object PreviousPhase : Intent()
-        object Done : Intent()
+        data object NextPhase : Intent()
+        data object PreviousPhase : Intent()
+        data object Done : Intent()
         data class TogglePointTypeDropdown(val value: Boolean) : Intent()
     }
 
