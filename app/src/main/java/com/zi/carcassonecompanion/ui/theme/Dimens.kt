@@ -41,6 +41,7 @@ object Dimens {
 
     val tabsFabPaddingBottom = 64.dp
 
+    val strokeWidthExtraSmall = 0.4.dp
     val strokeWidthSmall = 1.dp
     val strokeWidthMedium = 2.dp
     val strokeWidthLarge = 4.dp

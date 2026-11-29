@@ -28,6 +28,10 @@ object Brushes {
         Brush.horizontalGradient(
             listOf(BaseColors.onSecondary, BaseColors.secondaryDark)
         )
+    val BackgroundHorizontalReversed =
+        Brush.horizontalGradient(
+            listOf(BaseColors.secondaryDark, BaseColors.onSecondary)
+        )
 
     val BackgroundVertical =
         Brush.verticalGradient(

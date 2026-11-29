@@ -41,7 +41,7 @@ import kotlin.time.Duration.Companion.milliseconds
 @OptIn(FlowPreview::class)
 @Composable
 fun IconPicker(onSelect: (GameIcon) -> Unit) {
-    val icons = CuratedIcons.icons
+    val icons = CuratedIcons.icons.sortedBy { it.key }
     val listState = rememberLazyGridState()
     var query by remember { mutableStateOf("") }
     var searchText by remember { mutableStateOf("") }
@@ -73,7 +73,7 @@ fun IconPicker(onSelect: (GameIcon) -> Unit) {
             value = query,
             hint = "Search"
         ) { value ->
-            query = value.text
+            query = value
         }
         Spacer(modifier = Modifier.size(Dimens.spacerSizeMedium))
         if (filteredIcons.isNotEmpty()) {

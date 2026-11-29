@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Circle
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -21,6 +20,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import com.zi.carcassonecompanion.ui.base.BaseBackground
 import com.zi.carcassonecompanion.ui.base.BaseCard
+import com.zi.carcassonecompanion.ui.base.OutlinedIcon
 import com.zi.carcassonecompanion.ui.theme.BaseColors
 import com.zi.carcassonecompanion.ui.theme.Dimens
 import com.zi.carcassonecompanion.ui.theme.Typography
@@ -45,12 +45,18 @@ fun IconCard(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            Icon(
+            OutlinedIcon(
                 painter = icon ?: rememberVectorPainter(Icons.Filled.Circle),
                 contentDescription = "player icon",
-                modifier = Modifier.size(Dimens.iconSizeLarge),
-                tint = iconColor
+                tint = iconColor,
+                iconSize = Dimens.iconSizeLarge,
             )
+            //Icon(
+            //    painter = icon ?: rememberVectorPainter(Icons.Filled.Circle),
+            //    contentDescription = "player icon",
+            //    modifier = Modifier.size(Dimens.iconSizeLarge),
+            //    tint = iconColor
+            //)
             Spacer(modifier = Modifier.size(Dimens.spacerSizeMedium))
             Text(
                 label,

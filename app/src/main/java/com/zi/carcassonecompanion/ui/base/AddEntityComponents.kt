@@ -12,17 +12,22 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Shuffle
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import com.zi.carcassonecompanion.ui.icons.AllIcons
 import com.zi.carcassonecompanion.ui.icons.CuratedIcons
 import com.zi.carcassonecompanion.ui.icons.GameIcon
 import com.zi.carcassonecompanion.ui.theme.BaseColors
@@ -47,14 +52,17 @@ fun AddNameEntityComposable(label: String, onAdd: (String) -> Unit) {
         value = name,
         hint = "name",
     ) {
-        name = it.text
+        name = it
     }
     Spacer(modifier = Modifier.size(Dimens.paddingLarge))
     BaseButton(
         modifier = Modifier.fillMaxWidth(),
         label = "Add"
     ) {
-        onAdd(name)
+        if (name.isNotBlank()) {
+            onAdd(name)
+        }
+        name = ""
     }
 }
 
@@ -81,7 +89,7 @@ fun AddNameIconColorEntityComposable(label: String, onAdd: (String, GameIcon, Co
                 value = name,
                 hint = "name",
             ) {
-                name = it.text
+                name = it
             }
             Spacer(modifier = Modifier.size(Dimens.paddingLarge))
             Row(
@@ -93,19 +101,30 @@ fun AddNameIconColorEntityComposable(label: String, onAdd: (String, GameIcon, Co
                         RoundedCornerShape(Dimens.cornerRadiusExtraLarge)
                     )
                     .padding(vertical = Dimens.paddingExtraLarge),
-                horizontalArrangement = Arrangement.SpaceEvenly
+                horizontalArrangement = Arrangement.SpaceEvenly,
+                verticalAlignment = Alignment.CenterVertically
             ) {
-                androidx.compose.material3.Icon(
+                OutlinedIcon(
                     painter = painterResource(icon.drawableRes),
                     "type icon",
                     tint = color,
                     modifier = Modifier
-                        .size(Dimens.pointTypeAddIconSize)
                         .clickable {
                             pickerMode = TypePickerMode.IconPick
-                        }
+                        },
+                    iconSize = Dimens.pointTypeAddIconSize
                 )
-                Spacer(modifier = Modifier.size(Dimens.spacerSizeLarge))
+                Icon(
+                    imageVector = Icons.Default.Shuffle,
+                    "random icon/color",
+                    modifier = Modifier
+                        .size(Dimens.iconSizeMedium)
+                        .clickable(indication = null, interactionSource = null) {
+                            icon = AllIcons.icons.random()
+                            color = PlayerColorPalette.colors.random()
+                        },
+                    tint = BaseColors.primary.copy(alpha = Transparency.TRANSPARENCY_30)
+                )
                 Box(
                     modifier = Modifier
                         .size(Dimens.pointTypeAddIconSize)
@@ -123,9 +142,11 @@ fun AddNameIconColorEntityComposable(label: String, onAdd: (String, GameIcon, Co
                 modifier = Modifier.fillMaxWidth(),
                 label = "Add"
             ) {
-                onAdd(name, icon, color)
-                name = ""
-                icon = CuratedIcons.icons.first()
+                if (name.isNotBlank()) {
+                    onAdd(name, icon, color)
+                    name = ""
+                    icon = CuratedIcons.icons.first()
+                }
             }
         }
 

@@ -22,10 +22,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.zi.carcassonecompanion.ui.theme.BaseColors
@@ -42,16 +40,14 @@ fun BaseInputField(
     action: ImeAction = ImeAction.Done,
     icon: ImageVector? = null,
     keyboardAction: () -> Unit = {},
-    onValueChange: (TextFieldValue) -> Unit
+    onValueChange: (String) -> Unit
 ) {
     val fieldFocused = remember { mutableStateOf(false) }
     OutlinedTextField(
         modifier = modifier.onFocusChanged {
             fieldFocused.value = it.hasFocus
         },
-        value = TextFieldValue(
-            value, TextRange(value.length)
-        ),
+        value = value,
         keyboardActions = KeyboardActions {
             keyboardAction()
         },
@@ -100,8 +96,8 @@ fun BaseInputField(
 fun BaseInputFieldPreview() {
     BaseBackground(modifier = Modifier.fillMaxSize()) {
         val textFieldValue = remember { mutableStateOf("") }
-        val onValueChange = fun(value: TextFieldValue) {
-            textFieldValue.value = value.text
+        val onValueChange = fun(value: String) {
+            textFieldValue.value = value
         }
         Row(
             modifier = Modifier

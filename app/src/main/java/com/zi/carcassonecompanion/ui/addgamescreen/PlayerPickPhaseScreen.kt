@@ -26,6 +26,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Clear
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -34,6 +35,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntSize
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zi.carcassonecompanion.feature.addgame.AddGameContract
@@ -46,6 +48,7 @@ import com.zi.carcassonecompanion.ui.base.drawFadingEdgesRounded
 import com.zi.carcassonecompanion.ui.theme.BaseColors
 import com.zi.carcassonecompanion.ui.theme.Dimens
 import com.zi.carcassonecompanion.ui.theme.Transparency
+import com.zi.carcassonecompanion.ui.theme.Typography
 
 @Composable
 fun PlayerPickPhaseScreen(viewModel: AddGameViewModel) {
@@ -58,53 +61,83 @@ fun PlayerPickPhaseScreen(viewModel: AddGameViewModel) {
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        GameTypeDropdown(viewModel, state)
-        Spacer(modifier = Modifier.size(Dimens.spacerSizeMedium))
-        val listState = rememberLazyListState()
-        LazyColumn(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(Dimens.playerPickListSize)
-                .border(
-                    width = Dimens.strokeWidthMedium,
-                    color = BaseColors.primary.copy(alpha = Transparency.TRANSPARENCY_30),
-                    shape = RoundedCornerShape(Dimens.cornerRadiusLarge)
-                )
-                .background(
-                    color = BaseColors.primary.copy(Transparency.TRANSPARENCY_10),
-                    shape = RoundedCornerShape(Dimens.cornerRadiusLarge)
-                )
-                .drawFadingEdgesRounded(
-                    listState,
-                    edgeHeight = Dimens.playerListFadeGradient,
-                    cornerRadius = Dimens.cornerRadiusMedium,
-                    gradientSourceColor = BaseColors.secondaryDark
-                )
-                .padding(horizontal = Dimens.paddingExtraLarge),
-            state = listState
-        ) {
-            item {
-                Spacer(modifier = Modifier.size(Dimens.spacerSizeLarge))
+        if (state.players.isEmpty()) {
+            Text(
+                "No players found. Add players before adding a game",
+                style = Typography.bodyLarge,
+                color = BaseColors.textSecondary,
+                textAlign = TextAlign.Center
+            )
+            Spacer(modifier = Modifier.size(Dimens.spacerSizeLarge))
+            BaseButton(
+                "Back",
+                buttonColor = BaseColors.secondary
+            ) {
+                viewModel.sendIntent(AddGameContract.Intent.Done)
             }
-            items(state.players.size) { index ->
-                val player = state.players[index]
-                val playerPicked = state.pickedPlayers.contains(player)
-                NumberedCheckbox(
-                    checked = playerPicked,
-                    number = state.pickedPlayers.indexOf(player) + 1,
-                    uncheckedIcon = rememberVectorPainter(Icons.Filled.Clear),
-                    label = player.name,
-                    modifier = Modifier.fillMaxWidth(),
-                    colorChecked = BaseColors.secondary.copy(Transparency.TRANSPARENCY_70),
-                    colorUnchecked = BaseColors.secondaryDark.copy(Transparency.TRANSPARENCY_50),
-                    contentColorChecked = BaseColors.textPrimary,
-                    contentColorUnchecked = BaseColors.textSecondary
-                ) {
-                    viewModel.sendIntent(AddGameContract.Intent.TogglePlayer(player))
+        } else if (state.availableGameTypes.isEmpty()) {
+            Text(
+                "No game types found. Add game type before adding a game",
+                style = Typography.bodyLarge,
+                color = BaseColors.textSecondary,
+                textAlign = TextAlign.Center
+            )
+            Spacer(modifier = Modifier.size(Dimens.spacerSizeLarge))
+            BaseButton(
+                "Back",
+                buttonColor = BaseColors.secondary
+            ) {
+                viewModel.sendIntent(AddGameContract.Intent.Done)
+            }
+        } else {
+            GameTypeDropdown(viewModel, state)
+            Spacer(modifier = Modifier.size(Dimens.spacerSizeMedium))
+            val listState = rememberLazyListState()
+            LazyColumn(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(Dimens.playerPickListSize)
+                    .border(
+                        width = Dimens.strokeWidthMedium,
+                        color = BaseColors.primary.copy(alpha = Transparency.TRANSPARENCY_30),
+                        shape = RoundedCornerShape(Dimens.cornerRadiusLarge)
+                    )
+                    .background(
+                        color = BaseColors.primary.copy(Transparency.TRANSPARENCY_10),
+                        shape = RoundedCornerShape(Dimens.cornerRadiusLarge)
+                    )
+                    .drawFadingEdgesRounded(
+                        listState,
+                        edgeHeight = Dimens.playerListFadeGradient,
+                        cornerRadius = Dimens.cornerRadiusMedium,
+                        gradientSourceColor = BaseColors.secondaryDark
+                    )
+                    .padding(horizontal = Dimens.paddingExtraLarge),
+                state = listState
+            ) {
+                item {
+                    Spacer(modifier = Modifier.size(Dimens.spacerSizeLarge))
                 }
-            }
-            item {
-                Spacer(modifier = Modifier.size(Dimens.spacerSizeLarge))
+                items(state.players.size) { index ->
+                    val player = state.players[index]
+                    val playerPicked = state.pickedPlayers.contains(player)
+                    NumberedCheckbox(
+                        checked = playerPicked,
+                        number = state.pickedPlayers.indexOf(player) + 1,
+                        uncheckedIcon = rememberVectorPainter(Icons.Filled.Clear),
+                        label = player.name,
+                        modifier = Modifier.fillMaxWidth(),
+                        colorChecked = BaseColors.secondary.copy(Transparency.TRANSPARENCY_70),
+                        colorUnchecked = BaseColors.secondaryDark.copy(Transparency.TRANSPARENCY_50),
+                        contentColorChecked = BaseColors.textPrimary,
+                        contentColorUnchecked = BaseColors.textSecondary
+                    ) {
+                        viewModel.sendIntent(AddGameContract.Intent.TogglePlayer(player))
+                    }
+                }
+                item {
+                    Spacer(modifier = Modifier.size(Dimens.spacerSizeLarge))
+                }
             }
         }
     }

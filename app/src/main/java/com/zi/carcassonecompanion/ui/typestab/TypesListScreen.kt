@@ -11,6 +11,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -28,6 +30,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.IntSize
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -42,7 +45,9 @@ import com.zi.carcassonecompanion.ui.base.ConfirmationPopup
 import com.zi.carcassonecompanion.ui.base.GameTypeDropdownCollapsed
 import com.zi.carcassonecompanion.ui.base.GameTypeDropdownExpanded
 import com.zi.carcassonecompanion.ui.icons.AllIcons
+import com.zi.carcassonecompanion.ui.theme.BaseColors
 import com.zi.carcassonecompanion.ui.theme.Dimens
+import com.zi.carcassonecompanion.ui.theme.Typography
 
 @Composable
 fun TypesListScreen(viewModel: TypeViewModel = hiltViewModel()) {
@@ -68,6 +73,22 @@ fun TypesListScreen(viewModel: TypeViewModel = hiltViewModel()) {
             .padding(horizontal = Dimens.paddingMedium),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
+        if (state.gameTypeList.isEmpty()) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(Dimens.paddingMedium),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Text(
+                    "No game types found. Add game type with \"+\"",
+                    style = Typography.bodyLarge,
+                    color = BaseColors.textSecondary,
+                    textAlign = TextAlign.Center
+                )
+            }
+        }
         TypeGrid(state.pointTypeList, onHold = { pointType ->
             selectedPointType = pointType
         })
@@ -163,8 +184,10 @@ fun TopBar(
                 }
             } else {
                 GameTypeDropdownCollapsed(state.selectedGameType?.name ?: "-") {
-                    openedWith = state
-                    viewModel.sendIntent(TypeContract.Intent.ToggleGameTypeDropdown(true))
+                    if (state.gameTypeList.isNotEmpty()) {
+                        openedWith = state
+                        viewModel.sendIntent(TypeContract.Intent.ToggleGameTypeDropdown(true))
+                    }
                 }
             }
         }

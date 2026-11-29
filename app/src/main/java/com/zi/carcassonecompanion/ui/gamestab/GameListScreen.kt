@@ -8,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -15,13 +16,16 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.zi.carcassonecompanion.domain.models.GameModel
 import com.zi.carcassonecompanion.feature.gamelist.GameListContract
 import com.zi.carcassonecompanion.feature.gamelist.GameListViewModel
 import com.zi.carcassonecompanion.ui.base.ConfirmationPopup
+import com.zi.carcassonecompanion.ui.theme.BaseColors
 import com.zi.carcassonecompanion.ui.theme.Dimens
+import com.zi.carcassonecompanion.ui.theme.Typography
 
 @Composable
 fun GameListScreen(
@@ -38,6 +42,22 @@ fun GameListScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Top
     ) {
+        if (state.games.isEmpty()) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(horizontal = Dimens.paddingMedium),
+                horizontalAlignment = Alignment.CenterHorizontally,
+                verticalArrangement = Arrangement.Center
+            ) {
+                Text(
+                    "No games found. Add game with \"+\"",
+                    style = Typography.bodyLarge,
+                    color = BaseColors.textSecondary,
+                    textAlign = TextAlign.Center
+                )
+            }
+        }
         LazyColumn {
             item {
                 Spacer(modifier = Modifier.size(Dimens.spacerSizeSmall))
