@@ -1,6 +1,9 @@
 package com.zi.carcassonecompanion.feature.addgame
 
+import android.icu.util.Calendar
 import androidx.lifecycle.viewModelScope
+import com.zi.carcassonecompanion.domain.models.PlayerModel
+import com.zi.carcassonecompanion.domain.models.PlayerScoreEntry
 import com.zi.carcassonecompanion.domain.repository.GameRepository
 import com.zi.carcassonecompanion.domain.repository.GameTypeRepository
 import com.zi.carcassonecompanion.domain.repository.PlayerRepository
@@ -26,7 +29,7 @@ class AddGameViewModel @Inject constructor(
 ) : MviViewModel<AddGameContract.State, AddGameContract.Intent, AddGameContract.Effect>() {
     override fun initialState(): AddGameContract.State = AddGameContract.State(
         isLoading = true,
-        players = emptyMap(),
+        players = emptyList(),
         playersWithPoints = emptyList(),
         availablePointTypes = emptyList(),
         selectedPointType = null,
@@ -41,10 +44,11 @@ class AddGameViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 gameTypeRepo.observeGameTypes().collectLatest {
+                    val sorted = it.sortedBy { gameType -> gameType.name }
                     updateState {
                         copy(
-                            availableGameTypes = it,
-                            selectedGameType = selectedGameType ?: it.firstOrNull(),
+                            availableGameTypes = sorted,
+                            selectedGameType = selectedGameType ?: sorted.firstOrNull(),
                             isLoading = false
                         )
                     }
@@ -66,10 +70,11 @@ class AddGameViewModel @Inject constructor(
                     if (it != null) pointTypeRepo.observePointTypes(it)
                     else flowOf(emptyList())
                 }.collectLatest {
+                    val sorted = it.sortedBy { pointType -> pointType.name }
                     updateState {
                         copy(
-                            availablePointTypes = it,
-                            selectedPointType = selectedPointType ?: it.firstOrNull(),
+                            availablePointTypes = sorted,
+                            selectedPointType = selectedPointType ?: sorted.firstOrNull(),
                             isLoading = false
                         )
                     }
@@ -90,9 +95,7 @@ class AddGameViewModel @Inject constructor(
                 playerRepo.observePlayers().collectLatest { playerList ->
                     updateState {
                         copy(
-                            players = players.ifEmpty {
-                                playerList.associateWith { false }
-                            },
+                            players = playerList.sortedBy { it.name },
                             isLoading = false
                         )
                     }
@@ -101,7 +104,7 @@ class AddGameViewModel @Inject constructor(
                 updateState {
                     copy(
                         isLoading = false,
-                        players = emptyMap()
+                        players = emptyList()
                     )
                 }
                 emitEffect(AddGameContract.Effect.ShowError(message = e.message ?: "Unknown error"))
@@ -109,13 +112,23 @@ class AddGameViewModel @Inject constructor(
         }
     }
 
+    fun isPlayerPicked(player: PlayerModel): Boolean {
+        return state.value.pickedPlayers.contains(player)
+    }
+
     override fun processIntent(intent: AddGameContract.Intent) {
         when (intent) {
             is AddGameContract.Intent.TogglePlayer -> {
-                updateState {
-                    copy(players = players.toMutableMap().apply {
-                        put(intent.player, !(players[intent.player] ?: false))
-                    })
+                if (!isPlayerPicked(intent.player)) {
+                    updateState {
+                        copy(pickedPlayers = state.value.pickedPlayers + intent.player)
+                    }
+                } else {
+                    updateState {
+                        copy(
+                            pickedPlayers = state.value.pickedPlayers.toMutableList()
+                                .apply { this.remove(intent.player) })
+                    }
                 }
             }
 
@@ -141,9 +154,54 @@ class AddGameViewModel @Inject constructor(
                 updateState {
                     copy(
                         phase = when (phase) {
-                            AddGameContract.Phase.ADDING_PLAYERS -> AddGameContract.Phase.ADDING_POINTS
-                            AddGameContract.Phase.ADDING_POINTS -> AddGameContract.Phase.FINAL_RESULTS
+                            AddGameContract.Phase.ADDING_PLAYERS -> {
+                                AddGameContract.Phase.ADDING_POINTS
+                            }
+
+                            AddGameContract.Phase.ADDING_POINTS -> {
+                                viewModelScope.launch {
+                                    val results = state.value.playersWithPoints.toMutableList()
+                                    state.value.pickedPlayers.forEach { player ->
+                                        if (!results.map { it.playerId }.contains(player.id)) {
+                                            results.add(
+                                                PlayerScoreEntry(
+                                                    playerId = player.id,
+                                                    pointTypeId = state.value.availablePointTypes.first().id,
+                                                    score = 0
+                                                )
+                                            )
+                                        }
+                                    }
+                                    updateState {
+                                        copy(playersWithPoints = results)
+                                    }
+                                    gameRepo.addGame(
+                                        Calendar.getInstance().timeInMillis,
+                                        gameTypeId = state.value.selectedGameType?.id
+                                            ?: throw Exception("Invalid game type!"),
+                                        points = results,
+                                    )
+                                }
+                                AddGameContract.Phase.FINAL_RESULTS
+                            }
+
                             else -> AddGameContract.Phase.FINAL_RESULTS
+                        },
+                        selectedPointType = if (phase == AddGameContract.Phase.ADDING_PLAYERS) {
+                            state.value.availablePointTypes.first()
+                        } else {
+                            state.value.selectedPointType
+                        },
+                        playerColors = if (phase == AddGameContract.Phase.ADDING_PLAYERS) {
+                            val colors = state.value.playerColors.toMutableMap()
+                            state.value.pickedPlayers.forEach { player ->
+                                if (!state.value.playerColors.contains(player.id)) {
+                                    colors[player.id] = player.color
+                                }
+                            }
+                            colors
+                        } else {
+                            state.value.playerColors
                         }
                     )
                 }
@@ -154,40 +212,38 @@ class AddGameViewModel @Inject constructor(
                     copy(
                         phase = when (phase) {
                             AddGameContract.Phase.ADDING_POINTS -> AddGameContract.Phase.ADDING_PLAYERS
-                            AddGameContract.Phase.FINAL_RESULTS -> AddGameContract.Phase.ADDING_POINTS
-                            else -> AddGameContract.Phase.ADDING_PLAYERS
+                            AddGameContract.Phase.FINAL_RESULTS -> {
+                                emitEffect(AddGameContract.Effect.NavigateToMain)
+                                AddGameContract.Phase.ADDING_POINTS
+                            }
+
+                            else -> {
+                                emitEffect(AddGameContract.Effect.NavigateToMain)
+                                AddGameContract.Phase.ADDING_PLAYERS
+                            }
                         }
                     )
                 }
             }
 
-            is AddGameContract.Intent.FinishGame -> {
-                viewModelScope.launch {
-                    try {
-                        gameRepo.addGame(
-                            date = System.currentTimeMillis(),
-                            gameTypeId = state.value.selectedGameType?.id
-                                ?: throw IllegalStateException("No game type selected"),
-                            points = state.value.playersWithPoints.ifEmpty {
-                                throw IllegalStateException(
-                                    "No points added"
-                                )
-                            }
-                        )
-                        emitEffect(
-                            AddGameContract.Effect.ShowSuccess(
-                                message = "Game finished"
-                            )
-                        )
-                        //navigate back to game list screen
-                    } catch (e: Exception) {
-                        emitEffect(
-                            AddGameContract.Effect.ShowError(
-                                message = e.message ?: "Unknown error"
-                            )
-                        )
-                    }
+            is AddGameContract.Intent.Done -> {
+                emitEffect(AddGameContract.Effect.NavigateToMain)
+            }
+
+            is AddGameContract.Intent.ChangePlayerColor -> {
+                updateState {
+                    copy(
+                        playerColors = playerColors.toMutableMap().apply {
+                            this[intent.id] = intent.color
+                        }
+                    )
                 }
+            }
+
+            is AddGameContract.Intent.TogglePointTypeDropdown -> updateState {
+                copy(
+                    pointTypeDropdownVisible = intent.value
+                )
             }
         }
     }

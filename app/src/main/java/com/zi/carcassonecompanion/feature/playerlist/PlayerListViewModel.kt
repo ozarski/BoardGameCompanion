@@ -1,5 +1,6 @@
 package com.zi.carcassonecompanion.feature.playerlist
 
+import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.viewModelScope
 import com.zi.carcassonecompanion.domain.models.PlayerModel
 import com.zi.carcassonecompanion.domain.repository.PlayerRepository
@@ -19,7 +20,7 @@ class PlayerListViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 repository.observePlayers().collectLatest { players ->
-                    updateState { copy(players = players, isLoading = false) }
+                    updateState { copy(players = players.sortedBy { it.name }, isLoading = false) }
                 }
             } catch (e: Exception) {
                 updateState { copy(players = emptyList(), isLoading = false) }
@@ -30,16 +31,25 @@ class PlayerListViewModel @Inject constructor(
 
     override fun processIntent(intent: PlayerContract.Intent) {
         when (intent) {
-            is PlayerContract.Intent.AddPlayer -> addPlayer(intent.name)
+            is PlayerContract.Intent.AddPlayer -> addPlayer(
+                intent.name,
+                intent.iconKey,
+                intent.color
+            )
+
             is PlayerContract.Intent.EditPlayer -> editPlayer(intent.player)
             is PlayerContract.Intent.DeletePlayer -> deletePlayer(intent.player)
         }
     }
 
-    private fun addPlayer(name: String) {
+    private fun addPlayer(
+        name: String,
+        iconKey: String,
+        color: Color
+    ) {
         viewModelScope.launch {
             try {
-                repository.addPlayer(PlayerModel(name = name))
+                repository.addPlayer(PlayerModel(name = name, iconKey = iconKey, color = color))
             } catch (e: Exception) {
                 updateState { copy(isLoading = false) }
                 emitEffect(PlayerContract.Effect.ShowError(message = e.message ?: "Unknown error"))

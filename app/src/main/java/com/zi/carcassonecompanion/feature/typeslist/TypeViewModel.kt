@@ -1,11 +1,13 @@
 package com.zi.carcassonecompanion.feature.typeslist
 
+import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.viewModelScope
 import com.zi.carcassonecompanion.domain.models.GameTypeModel
 import com.zi.carcassonecompanion.domain.models.PointTypeModel
 import com.zi.carcassonecompanion.domain.repository.GameTypeRepository
 import com.zi.carcassonecompanion.domain.repository.PointTypeRepository
 import com.zi.carcassonecompanion.mvicore.MviViewModel
+import com.zi.carcassonecompanion.ui.theme.BaseColors
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.collectLatest
@@ -32,10 +34,11 @@ class TypeViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 gameTypeRepo.observeGameTypes().collectLatest { gameTypes ->
+                    val sorted = gameTypes.sortedBy { it.name }
                     updateState {
                         copy(
-                            gameTypeList = gameTypes,
-                            selectedGameType = selectedGameType ?: gameTypes.firstOrNull(),
+                            gameTypeList = sorted,
+                            selectedGameType = selectedGameType ?: sorted.firstOrNull(),
                             isLoading = false
                         )
                     }
@@ -58,7 +61,12 @@ class TypeViewModel @Inject constructor(
                     if (id != null) pointTypeRepo.observePointTypes(id)
                     else flowOf(emptyList())
                 }.collectLatest { pointTypes ->
-                    updateState { copy(pointTypeList = pointTypes, isLoading = false) }
+                    updateState {
+                        copy(
+                            pointTypeList = pointTypes.sortedBy { pointType -> pointType.name },
+                            isLoading = false
+                        )
+                    }
                 }
             } catch (e: Exception) {
                 updateState { copy(isLoading = false, pointTypeList = emptyList()) }
@@ -69,26 +77,45 @@ class TypeViewModel @Inject constructor(
 
     override fun processIntent(intent: TypeContract.Intent) {
         when (intent) {
-            is TypeContract.Intent.AddPointType -> addPointType(intent.name)
+            is TypeContract.Intent.AddPointType -> addPointType(
+                intent.name,
+                intent.color,
+                intent.iconKey
+            )
+
             is TypeContract.Intent.DeletePointType -> deletePointType(intent.pointType)
             is TypeContract.Intent.EditPointType -> editPointType(intent.pointType)
             is TypeContract.Intent.AddGameType -> addGameType(intent.name)
             is TypeContract.Intent.DeleteGameType -> deleteGameType(intent.gameType)
             is TypeContract.Intent.EditGameType -> editGameType(intent.gameType)
             is TypeContract.Intent.SelectGameType -> selectGameType(intent.gameType)
+            is TypeContract.Intent.ToggleGameTypeDropdown -> {
+                updateState {
+                    copy(gameTypeDropdownExpanded = intent.value)
+                }
+            }
+
+            TypeContract.Intent.OnlyOnePointTypeDeletionError -> emitEffect(
+                TypeContract.Effect.ShowError(
+                    "Game has to have at least one point type!"
+                )
+            )
         }
     }
 
-    private fun addPointType(name: String) {
+    private fun addPointType(name: String, color: Color, iconKey: String) {
         viewModelScope.launch {
             try {
-                pointTypeRepo.addPointType(
-                    PointTypeModel(
-                        name = name,
-                        gameTypeId = state.value.selectedGameType?.id
-                            ?: throw IllegalStateException("No game type selected")
+                state.value.selectedGameType?.let { game ->
+                    pointTypeRepo.addPointType(
+                        PointTypeModel(
+                            gameTypeId = game.id,
+                            name = name,
+                            iconKey = iconKey,
+                            color = color
+                        )
                     )
-                )
+                }
             } catch (e: Exception) {
                 updateState { copy(isLoading = false) }
                 emitEffect(TypeContract.Effect.ShowError(message = e.message ?: "Unknown error"))
@@ -121,7 +148,15 @@ class TypeViewModel @Inject constructor(
     private fun addGameType(name: String) {
         viewModelScope.launch {
             try {
-                gameTypeRepo.addGameType(GameTypeModel(name = name))
+                val id = gameTypeRepo.addGameType(GameTypeModel(name = name))
+                pointTypeRepo.addPointType(
+                    PointTypeModel(
+                        gameTypeId = id,
+                        name = "points",
+                        iconKey = "game-icons/star",
+                        color = BaseColors.textPrimary
+                    )
+                )
             } catch (e: Exception) {
                 updateState { copy(isLoading = false) }
                 emitEffect(TypeContract.Effect.ShowError(message = e.message ?: "Unknown error"))
@@ -144,7 +179,7 @@ class TypeViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 gameTypeRepo.deleteGameType(gameType.id)
-                if(state.value.selectedGameType?.id == gameType.id) {
+                if (state.value.selectedGameType?.id == gameType.id) {
                     updateState { copy(selectedGameType = null) }
                 }
             } catch (e: Exception) {

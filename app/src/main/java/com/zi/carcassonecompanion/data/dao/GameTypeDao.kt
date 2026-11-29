@@ -1,7 +1,6 @@
 package com.zi.carcassonecompanion.data.dao
 
 import androidx.room.Dao
-import androidx.room.Delete
 import androidx.room.Insert
 import androidx.room.Query
 import androidx.room.Transaction
@@ -20,6 +19,9 @@ interface GameTypeDao {
 
     @Insert
     suspend fun insertGameType(gameType: GameTypeEntity): Long
+
+    @Insert
+    suspend fun insertGameTypes(gameTypes: List<GameTypeEntity>): List<Long>
 
     @Transaction
     suspend fun deleteGameTypeWithPointTypes(gameTypeId: Long) {

@@ -1,9 +1,31 @@
+import com.zi.carcassonecompanion.gradle.GenerateIconSetsTask
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.hilt)
     alias(libs.plugins.ksp)
 
+}
+
+val generatedIconsDir = layout.buildDirectory.dir("generated/iconSets")
+
+val generateIconSets = tasks.register<GenerateIconSetsTask>("generateIconSets") {
+    description = "Generates the CuratedIcons and AllIcons catalogs from imported drawables"
+    catalogFile.set(rootProject.layout.projectDirectory.file("tools/game-icons/catalog.json"))
+    allManifestFile.set(rootProject.layout.projectDirectory.file("tools/game-icons/all-icons.tsv"))
+    drawableFiles.from(fileTree("src/main/res/drawable") { include("ic_game_*.xml") })
+    generatedPackage.set("com.zi.carcassonecompanion.ui.icons")
+    outputDir.set(generatedIconsDir)
+}
+
+androidComponents {
+    onVariants { variant ->
+        variant.sources.kotlin?.addGeneratedSourceDirectory(
+            generateIconSets,
+            GenerateIconSetsTask::outputDir
+        )
+    }
 }
 
 android {
@@ -29,6 +51,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
+            signingConfig = signingConfigs.getByName("debug")
         }
     }
     compileOptions {
@@ -41,6 +64,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.compose.animation)
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
@@ -49,6 +73,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
+    implementation(libs.androidx.compose.material.icons)
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)
     androidTestImplementation(libs.androidx.espresso.core)
@@ -56,6 +81,8 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+    // build.gradle.kts
+    implementation(libs.colorpicker.material3)
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)

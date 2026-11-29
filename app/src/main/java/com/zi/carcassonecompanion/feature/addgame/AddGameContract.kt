@@ -1,9 +1,11 @@
 package com.zi.carcassonecompanion.feature.addgame
 
+import androidx.compose.ui.graphics.Color
 import com.zi.carcassonecompanion.domain.models.GameTypeModel
 import com.zi.carcassonecompanion.domain.models.PlayerModel
 import com.zi.carcassonecompanion.domain.models.PlayerScoreEntry
 import com.zi.carcassonecompanion.domain.models.PointTypeModel
+import java.util.Collections.emptyMap
 
 
 object AddGameContract {
@@ -16,27 +18,33 @@ object AddGameContract {
 
     data class State(
         val phase: Phase = Phase.ADDING_PLAYERS,
-        val players: Map<PlayerModel, Boolean> = emptyMap(),
+        val players: List<PlayerModel> = emptyList(),
+        val pickedPlayers: List<PlayerModel> = emptyList(),
         val playersWithPoints: List<PlayerScoreEntry> = emptyList(),
+        val playerColors: Map<Long, Color> = emptyMap(),
         val availablePointTypes: List<PointTypeModel> = emptyList(),
         val availableGameTypes: List<GameTypeModel> = emptyList(),
         val selectedPointType: PointTypeModel? = null,
         val selectedGameType: GameTypeModel? = null,
+        val pointTypeDropdownVisible: Boolean = false,
         val isLoading: Boolean = false
     )
 
     sealed class Intent {
         data class TogglePlayer(val player: PlayerModel) : Intent()
         data class AddPoints(val points: PlayerScoreEntry) : Intent()
-        data class SelectPointType(val pointType: PointTypeModel): Intent()
-        data class SelectGameType(val gameType: GameTypeModel): Intent()
-        object NextPhase: Intent()
-        object PreviousPhase: Intent()
-        object FinishGame : Intent()
+        data class SelectPointType(val pointType: PointTypeModel) : Intent()
+        data class SelectGameType(val gameType: GameTypeModel) : Intent()
+        data class ChangePlayerColor(val id: Long, val color: Color) : Intent()
+        object NextPhase : Intent()
+        object PreviousPhase : Intent()
+        object Done : Intent()
+        data class TogglePointTypeDropdown(val value: Boolean) : Intent()
     }
 
     sealed class Effect {
         data class ShowError(val message: String) : Effect()
         data class ShowSuccess(val message: String) : Effect()
+        data object NavigateToMain : Effect()
     }
 }

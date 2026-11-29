@@ -16,6 +16,12 @@ interface PlayerDao {
     @Insert
     suspend fun insertPlayer(player: PlayerEntity): Long
 
+    @Insert
+    suspend fun insertPlayers(players: List<PlayerEntity>): List<Long>
+
+    @Query("SELECT COUNT(*) FROM players")
+    suspend fun countPlayers(): Int
+
     @Update
     suspend fun updatePlayer(player: PlayerEntity)
 

@@ -3,12 +3,12 @@ package com.zi.carcassonecompanion.data.entity
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.Index
+import androidx.room.PrimaryKey
 import com.zi.carcassonecompanion.domain.models.PlayerPointResultModel
 
 
 @Entity(
     tableName = "player_results",
-    primaryKeys = ["gameId", "playerId", "pointTypeId"],
     indices = [Index("gameId"), Index("playerId"), Index("pointTypeId")],
     foreignKeys = [
         ForeignKey(
@@ -32,6 +32,7 @@ import com.zi.carcassonecompanion.domain.models.PlayerPointResultModel
     ]
 )
 class PlayerPointResultEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val gameId: Long,
     val playerId: Long,
     val pointTypeId: Long,

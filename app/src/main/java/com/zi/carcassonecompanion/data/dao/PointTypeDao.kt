@@ -16,6 +16,9 @@ interface PointTypeDao {
     @Insert
     suspend fun insertPointType(pointType: PointTypeEntity): Long
 
+    @Insert
+    suspend fun insertPointTypes(pointTypes: List<PointTypeEntity>): List<Long>
+
     @Query("UPDATE PointType SET isDeleted = 1 WHERE id = :pointTypeId")
     suspend fun deletePointType(pointTypeId: Long)
 
