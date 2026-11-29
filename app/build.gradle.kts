@@ -1,4 +1,4 @@
-import com.ozarski.boardgamecompanion.gradle.GenerateIconSetsTask
+import com.zi.carcassonecompanion.gradle.GenerateIconSetsTask
 
 plugins {
     alias(libs.plugins.android.application)
@@ -15,7 +15,7 @@ val generateIconSets = tasks.register<GenerateIconSetsTask>("generateIconSets") 
     catalogFile.set(rootProject.layout.projectDirectory.file("tools/game-icons/catalog.json"))
     allManifestFile.set(rootProject.layout.projectDirectory.file("tools/game-icons/all-icons.tsv"))
     drawableFiles.from(fileTree("src/main/res/drawable") { include("ic_game_*.xml") })
-    generatedPackage.set("com.ozarski.boardgamecompanion.ui.icons")
+    generatedPackage.set("com.zi.carcassonecompanion.ui.icons")
     outputDir.set(generatedIconsDir)
 }
 
@@ -29,13 +29,13 @@ androidComponents {
 }
 
 android {
-    namespace = "com.ozarski.boardgamecompanion"
+    namespace = "com.zi.carcassonecompanion"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.ozarski.boardgamecompanion"
+        applicationId = "com.zi.carcassonecompanion"
         minSdk = 29
         targetSdk = 36
         versionCode = 1
