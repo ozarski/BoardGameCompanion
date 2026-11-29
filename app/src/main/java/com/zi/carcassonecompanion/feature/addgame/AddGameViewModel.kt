@@ -45,10 +45,11 @@ class AddGameViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 gameTypeRepo.observeGameTypes().collectLatest {
+                    val sorted = it.sortedBy { gameType -> gameType.name }
                     updateState {
                         copy(
-                            availableGameTypes = it,
-                            selectedGameType = selectedGameType ?: it.firstOrNull(),
+                            availableGameTypes = sorted,
+                            selectedGameType = selectedGameType ?: sorted.firstOrNull(),
                             isLoading = false
                         )
                     }
@@ -70,10 +71,11 @@ class AddGameViewModel @Inject constructor(
                     if (it != null) pointTypeRepo.observePointTypes(it)
                     else flowOf(emptyList())
                 }.collectLatest {
+                    val sorted = it.sortedBy { pointType -> pointType.name }
                     updateState {
                         copy(
-                            availablePointTypes = it,
-                            selectedPointType = selectedPointType ?: it.firstOrNull(),
+                            availablePointTypes = sorted,
+                            selectedPointType = selectedPointType ?: sorted.firstOrNull(),
                             isLoading = false
                         )
                     }
