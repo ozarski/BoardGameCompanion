@@ -21,8 +21,8 @@ import com.ozarski.boardgamecompanion.data.entity.PointTypeEntity
         PointTypeEntity::class,
         GameTypeEntity::class
     ],
-    version = 2,
-    exportSchema = false //TODO("set to true later for migration purposes")
+    version = 1,
+    exportSchema = true
 )
 abstract class AppDatabase : RoomDatabase() {
     abstract fun playerDao(): PlayerDao
@@ -33,7 +33,7 @@ abstract class AppDatabase : RoomDatabase() {
 
     abstract fun gameTypeDao(): GameTypeDao
 
-    companion object DatabseConstants {
+    companion object DatabaseConstants {
         const val DATABASE_NAME = "games.db"
     }
 }

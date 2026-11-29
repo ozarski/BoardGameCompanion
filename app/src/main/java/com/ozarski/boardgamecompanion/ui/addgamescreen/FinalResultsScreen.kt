@@ -16,9 +16,13 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -44,6 +48,7 @@ import com.ozarski.boardgamecompanion.feature.addgame.AddGameContract
 import com.ozarski.boardgamecompanion.feature.addgame.AddGameViewModel
 import com.ozarski.boardgamecompanion.ui.base.BaseButton
 import com.ozarski.boardgamecompanion.ui.base.BaseCard
+import com.ozarski.boardgamecompanion.ui.base.drawFadingEdgesRounded
 import com.ozarski.boardgamecompanion.ui.icons.AllIcons
 import com.ozarski.boardgamecompanion.ui.theme.BaseColors
 import com.ozarski.boardgamecompanion.ui.theme.Dimens
@@ -81,7 +86,8 @@ fun FinalResultsScreen() {
     Column(
         modifier = Modifier
             .fillMaxSize()
-            .padding(Dimens.paddingMedium),
+            .padding(Dimens.paddingMedium)
+            .padding(bottom = Dimens.resultsPaddingBottom),
         horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.Center
     ) {
         Row(
@@ -112,35 +118,45 @@ fun FinalResultsScreen() {
         Spacer(modifier = Modifier.size(Dimens.spacerSizeMedium))
         if (leaderboard.size > 3) {
             BaseCard {
-                Column {
-                    leaderboard.subList(3, leaderboard.size)
-                        .forEachIndexed { index, (player, points) ->
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.SpaceBetween
-                            ) {
-                                Row(horizontalArrangement = Arrangement.Start) {
-                                    Text(
-                                        "${index + 4}. ",
-                                        style = Typography.labelMedium,
-                                        color = BaseColors.textSecondary
-                                    )
-                                    Text(
-                                        player.name,
-                                        style = Typography.labelMedium.copy(fontWeight = FontWeight.W400),
-                                        color = BaseColors.textPrimary
-                                    )
-                                }
+                val listState = rememberLazyListState()
+                LazyColumn(
+                    modifier = Modifier
+                        .heightIn(max = Dimens.standingsListMaxHeight)
+                        .drawFadingEdgesRounded(
+                            scrollableState = listState,
+                            edgeHeight = Dimens.playerListFadeGradient,
+                            cornerRadius = Dimens.cornerRadiusZero
+                        ),
+                    state = listState
+                ) {
+                    val standings = leaderboard.subList(3, leaderboard.size)
+                    itemsIndexed(standings) { index, (player, points) ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween
+                        ) {
+                            Row(horizontalArrangement = Arrangement.Start) {
                                 Text(
-                                    "$points pts",
+                                    "${index + 4}. ",
+                                    style = Typography.labelMedium,
+                                    color = BaseColors.textSecondary
+                                )
+                                Text(
+                                    player.name,
                                     style = Typography.labelMedium.copy(fontWeight = FontWeight.W400),
                                     color = BaseColors.textPrimary
                                 )
                             }
-                            if (index + 3 != leaderboard.lastIndex) {
-                                Spacer(modifier = Modifier.size(Dimens.spacerSizeSmall))
-                            }
+                            Text(
+                                "$points pts",
+                                style = Typography.labelMedium.copy(fontWeight = FontWeight.W400),
+                                color = BaseColors.textPrimary
+                            )
                         }
+                        if (index + 3 != leaderboard.lastIndex) {
+                            Spacer(modifier = Modifier.size(Dimens.spacerSizeSmall))
+                        }
+                    }
                 }
             }
         }

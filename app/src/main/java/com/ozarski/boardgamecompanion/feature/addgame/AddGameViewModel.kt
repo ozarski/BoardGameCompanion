@@ -9,7 +9,6 @@ import com.ozarski.boardgamecompanion.domain.repository.GameTypeRepository
 import com.ozarski.boardgamecompanion.domain.repository.PlayerRepository
 import com.ozarski.boardgamecompanion.domain.repository.PointTypeRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
@@ -18,7 +17,6 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 
-@OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class AddGameViewModel @Inject constructor(
     private val gameRepo: GameRepository,
@@ -163,22 +161,9 @@ class AddGameViewModel @Inject constructor(
                             }
 
                             AddGameContract.Phase.ADDING_POINTS -> {
+                                val results =
+                                    calculateResults(state.value.playersWithPoints.toMutableList())
                                 viewModelScope.launch {
-                                    val results = state.value.playersWithPoints.toMutableList()
-                                    state.value.pickedPlayers.forEach { player ->
-                                        if (!results.map { it.playerId }.contains(player.id)) {
-                                            results.add(
-                                                PlayerScoreEntry(
-                                                    playerId = player.id,
-                                                    pointTypeId = state.value.availablePointTypes.first().id,
-                                                    score = 0
-                                                )
-                                            )
-                                        }
-                                    }
-                                    updateState {
-                                        copy(playersWithPoints = results)
-                                    }
                                     gameRepo.addGame(
                                         Calendar.getInstance().timeInMillis,
                                         gameTypeId = state.value.selectedGameType?.id
@@ -206,6 +191,11 @@ class AddGameViewModel @Inject constructor(
                             colors
                         } else {
                             state.value.playerColors
+                        },
+                        playersWithPoints = if (phase == AddGameContract.Phase.ADDING_POINTS) {
+                            calculateResults(state.value.playersWithPoints.toMutableList())
+                        } else {
+                            state.value.playersWithPoints
                         }
                     )
                 }
@@ -249,7 +239,23 @@ class AddGameViewModel @Inject constructor(
                     pointTypeDropdownVisible = intent.value
                 )
             }
+
         }
+    }
+
+    private fun calculateResults(playersWithPoints: MutableList<PlayerScoreEntry>): List<PlayerScoreEntry> {
+        state.value.pickedPlayers.forEach { player ->
+            if (!playersWithPoints.map { it.playerId }.contains(player.id)) {
+                playersWithPoints.add(
+                    PlayerScoreEntry(
+                        playerId = player.id,
+                        pointTypeId = state.value.availablePointTypes.first().id,
+                        score = 0
+                    )
+                )
+            }
+        }
+        return playersWithPoints
     }
 
 }
