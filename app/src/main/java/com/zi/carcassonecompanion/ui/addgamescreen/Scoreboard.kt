@@ -22,6 +22,7 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
+import com.zi.carcassonecompanion.core.Utils
 import com.zi.carcassonecompanion.ui.theme.BaseColors
 import kotlin.math.abs
 import kotlin.math.cos
@@ -437,7 +438,7 @@ fun ScoreBoard(
                 drawContext.canvas.nativeCanvas.apply {
                     val paint = android.graphics.Paint().apply {
                         textSize = markerR * 0.75f
-                        color = BaseColors.textPrimary.toArgb()
+                        color = Utils.bestTextColor(item.player.color).toArgb()
                         textAlign = android.graphics.Paint.Align.CENTER
                         isFakeBoldText = true
                     }

@@ -1,7 +1,6 @@
 package com.zi.carcassonecompanion.feature.addgame
 
 import android.icu.util.Calendar
-import androidx.compose.ui.graphics.Color
 import androidx.lifecycle.viewModelScope
 import com.zi.carcassonecompanion.domain.models.PlayerModel
 import com.zi.carcassonecompanion.domain.models.PlayerScoreEntry
@@ -194,7 +193,7 @@ class AddGameViewModel @Inject constructor(
                             state.value.selectedPointType
                         },
                         playerColors = if (phase == AddGameContract.Phase.ADDING_PLAYERS) {
-                            val colors = mutableMapOf<Long, Color>()
+                            val colors = state.value.playerColors.toMutableMap()
                             state.value.pickedPlayers.forEach { player ->
                                 if (!state.value.playerColors.contains(player.id)) {
                                     colors[player.id] = player.color
