@@ -22,5 +22,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "CarcassoneCompanion"
+rootProject.name = "BoardGameCompanion"
 include(":app")
