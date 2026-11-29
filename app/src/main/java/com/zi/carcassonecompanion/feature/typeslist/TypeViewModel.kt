@@ -94,6 +94,12 @@ class TypeViewModel @Inject constructor(
                     copy(gameTypeDropdownExpanded = intent.value)
                 }
             }
+
+            TypeContract.Intent.OnlyOnePointTypeDeletionError -> emitEffect(
+                TypeContract.Effect.ShowError(
+                    "Game has to have at least one point type!"
+                )
+            )
         }
     }
 

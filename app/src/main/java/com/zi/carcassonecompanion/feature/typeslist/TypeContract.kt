@@ -26,6 +26,7 @@ object TypeContract {
         data class SelectGameType(val gameType: GameTypeModel) : Intent()
 
         data class ToggleGameTypeDropdown(val value: Boolean) : Intent()
+        data object OnlyOnePointTypeDeletionError : Intent()
     }
 
     sealed class Effect {
