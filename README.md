@@ -1,4 +1,4 @@
-# Carcassonne Companion
+# Board Game Companion
 
 Android companion app for tracking Carcassonne games.
 
