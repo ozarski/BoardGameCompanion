@@ -75,6 +75,7 @@ object Dimens {
     val iconPickerMaxHeight = 500.dp
 
     val pointTypeAddIconSize = 72.dp
+    val creditsPopupMaxHeight = 420.dp
 
     val podiumIconSize = 96.dp
 

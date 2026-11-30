@@ -111,8 +111,13 @@ tools/game-icons/  # icon sources, catalog data and licence
 ## Icons and credits
 
 The icons used by the picker come from [game-icons.net](https://game-icons.net)
-and were created by Delapouite, Lorc, Caro Asercion, Skoll, Sbed, Kier Heyl,
-Willdabeast, Cathelineau, Pepijn Poolman, Carl Olsen and Quoting.
+and were created by Andymeneely, Aussiesim, Carl Olsen, Caro Asercion,
+Cathelineau, Catsu, Darkzaitzev, Delapouite, Faithtoken, Felbrigg,
+Generalace135, Guard13007, Heavenly Dog, Irongamer, John Colburn, John Redman,
+Kier Heyl, Lorc, Lord Berandas, Lucasms, Pepijn Poolman, Pierre Leducq,
+Priorblue, Quoting, Rihlsul, Sbed, Seregacthtuf, Skoll, Sparker, Spencerdub,
+Starseeker, Various Artists, Viscious Speed, Willdabeast, Zajkonur and
+Zeromancer.
 
 They are licensed under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 The icons are imported as Android vector drawables and exposed through two
@@ -122,7 +127,7 @@ catalogs generated during the build:
 - `AllIcons` — every imported game icon
 
 Catalog data, the source-to-drawable manifest and the full licence text live in
-[`tools/game-icons/`](tools/game-icons/).
+[`tools/game-icons/`](tools/game-icons/). 
 
 ## Contributing
 

@@ -26,6 +26,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.tooling.preview.Preview
 import com.ozarski.boardgamecompanion.ui.icons.AllIcons
 import com.ozarski.boardgamecompanion.ui.icons.CuratedIcons
@@ -45,6 +46,7 @@ fun IconPicker(onSelect: (GameIcon) -> Unit) {
     val listState = rememberLazyGridState()
     var query by remember { mutableStateOf("") }
     var searchText by remember { mutableStateOf("") }
+    var showCredits by remember { mutableStateOf(false) }
     LaunchedEffect(query) {
         snapshotFlow { query }
             .debounce(200.milliseconds)
@@ -112,6 +114,17 @@ fun IconPicker(onSelect: (GameIcon) -> Unit) {
             )
             Spacer(modifier = Modifier.size(Dimens.spacerSizeSmall))
         }
+        Spacer(modifier = Modifier.size(Dimens.spacerSizeSmall))
+        Text(
+            text = "Icons: game-icons.net (CC BY 3.0)",
+            style = Typography.bodySmall,
+            color = BaseColors.textSecondary,
+            textDecoration = TextDecoration.Underline,
+            modifier = Modifier.clickable { showCredits = true }
+        )
+    }
+    if (showCredits) {
+        IconCreditsPopup { showCredits = false }
     }
 }
 
