@@ -11,6 +11,7 @@ import java.util.Collections.emptyMap
 object AddGameContract {
 
     enum class Phase {
+        CONTINUE_GAME,
         ADDING_PLAYERS,
         ADDING_POINTS,
         FINAL_RESULTS
@@ -40,6 +41,7 @@ object AddGameContract {
         data object NextPhase : Intent()
         data object PreviousPhase : Intent()
         data object Done : Intent()
+        data object ClearTemporaryGame : Intent()
         data class TogglePointTypeDropdown(val value: Boolean) : Intent()
     }
 

@@ -47,6 +47,7 @@ fun AddGameScreen(onDone: () -> Unit) {
             }
         ) { phase ->
             when (phase) {
+                AddGameContract.Phase.CONTINUE_GAME -> ContinueGameScreen()
                 AddGameContract.Phase.ADDING_PLAYERS -> PlayerPickPhaseScreen(viewModel)
                 AddGameContract.Phase.ADDING_POINTS -> PointInputScreen(viewModel)
                 AddGameContract.Phase.FINAL_RESULTS -> FinalResultsScreen()

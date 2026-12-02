@@ -36,4 +36,7 @@ object DatabaseModule {
 
     @Provides
     fun provideGameTypeDao(db: AppDatabase) = db.gameTypeDao()
+
+    @Provides
+    fun provideTemporaryGameDao(db: AppDatabase) = db.temporaryGameDao()
 }

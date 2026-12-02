@@ -1,20 +1,28 @@
 package com.ozarski.boardgamecompanion.feature.addgame
 
 import androidx.lifecycle.viewModelScope
+import com.ozarski.boardgamecompanion.domain.models.GameTypeModel
 import com.ozarski.boardgamecompanion.domain.models.PlayerModel
 import com.ozarski.boardgamecompanion.domain.models.PlayerScoreEntry
 import com.ozarski.boardgamecompanion.domain.repository.GameRepository
 import com.ozarski.boardgamecompanion.domain.repository.GameTypeRepository
 import com.ozarski.boardgamecompanion.domain.repository.PlayerRepository
 import com.ozarski.boardgamecompanion.domain.repository.PointTypeRepository
+import com.ozarski.boardgamecompanion.domain.repository.TemporaryGameRepository
+import com.ozarski.boardgamecompanion.feature.addgame.AddGameContract.Effect.ShowError
+import com.ozarski.boardgamecompanion.mvicore.MviViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import javax.inject.Inject
 import javax.inject.Named
 
@@ -25,50 +33,102 @@ class AddGameViewModel @Inject constructor(
     private val pointTypeRepo: PointTypeRepository,
     private val gameTypeRepo: GameTypeRepository,
     private val playerRepo: PlayerRepository,
+    private val temporaryGameRepo: TemporaryGameRepository,
     @Named("now") private val now: () -> Long = System::currentTimeMillis
-) : com.ozarski.boardgamecompanion.mvicore.MviViewModel<AddGameContract.State, AddGameContract.Intent, AddGameContract.Effect>() {
+) : MviViewModel<AddGameContract.State, AddGameContract.Intent, AddGameContract.Effect>() {
     override fun initialState(): AddGameContract.State = AddGameContract.State(
         isLoading = true,
         players = emptyList(),
         playersWithPoints = emptyList(),
         availablePointTypes = emptyList(),
         selectedPointType = null,
-        phase = AddGameContract.Phase.ADDING_PLAYERS
+        phase = AddGameContract.Phase.CONTINUE_GAME
     )
 
     val selectedGameTypeId = state.map {
         it.selectedGameType?.id
     }.distinctUntilChanged()
 
+    private val pointsMutex = Mutex()
+
     init {
         viewModelScope.launch {
             try {
-                gameTypeRepo.observeGameTypes().collectLatest {
-                    val sorted = it.sortedBy { gameType -> gameType.name }
-                    updateState {
-                        copy(
-                            availableGameTypes = sorted,
-                            selectedGameType = selectedGameType ?: sorted.firstOrNull(),
-                            isLoading = false
-                        )
-                    }
+                val sortedGameTypes = gameTypeRepo.getAllGameTypes()
+                    .sortedBy { gameType -> gameType.name }
+                val players = playerRepo.observePlayers().first()
+                    .sortedBy { player -> player.name }
+                val tempGameTypeId = temporaryGameRepo.getGameTypeId()
+                val tempResults = temporaryGameRepo.getAll()
+                val canContinue = checkIfGameIsContinuable(
+                    tempGameTypeId = tempGameTypeId,
+                    tempResults = tempResults,
+                    gameTypes = sortedGameTypes,
+                    players = players
+                )
+
+                if (!canContinue && tempResults.isNotEmpty()) {
+                    temporaryGameRepo.deleteAll()
+                }
+
+                val selectedGameType = sortedGameTypes
+                    .firstOrNull { gameType -> gameType.id == tempGameTypeId }
+                    ?: sortedGameTypes.firstOrNull()
+                val sortedPointTypes = selectedGameType
+                    ?.let { pointTypeRepo.observePointTypes(it.id).first() }
+                    ?.sortedBy { pointType -> pointType.name }
+                    .orEmpty()
+                val results = if (canContinue) tempResults else emptyList()
+
+                updateState {
+                    copy(
+                        availableGameTypes = sortedGameTypes,
+                        players = players,
+                        selectedGameType = selectedGameType,
+                        availablePointTypes = sortedPointTypes,
+                        selectedPointType = sortedPointTypes.firstOrNull(),
+                        playersWithPoints = results,
+                        pickedPlayers = emptyList(),
+                        phase = if (canContinue) {
+                            AddGameContract.Phase.CONTINUE_GAME
+                        } else {
+                            AddGameContract.Phase.ADDING_PLAYERS
+                        },
+                        isLoading = false
+                    )
                 }
             } catch (e: Exception) {
                 updateState {
                     copy(
                         isLoading = false,
+                        players = emptyList(),
                         availableGameTypes = emptyList(),
-                        selectedGameType = null
+                        availablePointTypes = emptyList(),
+                        selectedGameType = null,
+                        selectedPointType = null,
+                        phase = AddGameContract.Phase.ADDING_PLAYERS
                     )
                 }
-                emitEffect(AddGameContract.Effect.ShowError(message = e.message ?: "Unknown error"))
+                emitEffect(ShowError(message = e.message ?: "Unknown error"))
+            }
+        }
+        viewModelScope.launch {
+            try {
+                playerRepo.observePlayers().collectLatest { playerList ->
+                    updateState {
+                        copy(players = playerList.sortedBy { it.name })
+                    }
+                }
+            } catch (e: Exception) {
+                updateState { copy(players = emptyList()) }
+                emitEffect(ShowError(message = e.message ?: "Unknown error"))
             }
         }
         viewModelScope.launch {
             try {
                 selectedGameTypeId.flatMapLatest {
                     if (it != null) pointTypeRepo.observePointTypes(it)
-                    else flowOf(emptyList())
+                    else emptyFlow()
                 }.collectLatest { pointTypeModels ->
                     val sorted = pointTypeModels.sortedBy { pointType -> pointType.name }
                     updateState {
@@ -77,40 +137,18 @@ class AddGameViewModel @Inject constructor(
                             availablePointTypes = sorted,
                             selectedPointType = current
                                 ?.takeIf { pointType -> sorted.any { it.id == pointType.id } }
-                                ?: sorted.firstOrNull(),
-                            isLoading = false
+                                ?: sorted.firstOrNull()
                         )
                     }
                 }
             } catch (e: Exception) {
                 updateState {
                     copy(
-                        isLoading = false,
                         availablePointTypes = emptyList(),
                         selectedPointType = null
                     )
                 }
-                emitEffect(AddGameContract.Effect.ShowError(message = e.message ?: "Unknown error"))
-            }
-        }
-        viewModelScope.launch {
-            try {
-                playerRepo.observePlayers().collectLatest { playerList ->
-                    updateState {
-                        copy(
-                            players = playerList.sortedBy { it.name },
-                            isLoading = false
-                        )
-                    }
-                }
-            } catch (e: Exception) {
-                updateState {
-                    copy(
-                        isLoading = false,
-                        players = emptyList()
-                    )
-                }
-                emitEffect(AddGameContract.Effect.ShowError(message = e.message ?: "Unknown error"))
+                emitEffect(ShowError(message = e.message ?: "Unknown error"))
             }
         }
     }
@@ -136,13 +174,28 @@ class AddGameViewModel @Inject constructor(
             }
 
             is AddGameContract.Intent.AddPoints -> {
-                updateState {
-                    val playerPoints =
-                        state.value.playersWithPoints
-                            .filter { it.playerId == intent.points.playerId }
-                            .sumOf { it.score }
-                    val pointsToAdd = intent.points.score.coerceAtLeast(-playerPoints)
-                    copy(playersWithPoints = playersWithPoints + intent.points.copy(score = pointsToAdd))
+                viewModelScope.launch {
+                    pointsMutex.withLock {
+                        try {
+                            val playerPoints =
+                                state.value.playersWithPoints
+                                    .filter { it.playerId == intent.points.playerId }
+                                    .sumOf { it.score }
+                            val addEntry = intent.points.copy(
+                                score = intent.points.score.coerceAtLeast(-playerPoints)
+                            )
+                            state.value.selectedGameType?.let {
+                                temporaryGameRepo.addPlayerResult(addEntry, it.id)
+                            }
+                            updateState {
+                                copy(playersWithPoints = playersWithPoints + addEntry)
+                            }
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (e: Exception) {
+                            emitEffect(ShowError(message = e.message ?: "Unknown error"))
+                        }
+                    }
                 }
             }
 
@@ -160,20 +213,42 @@ class AddGameViewModel @Inject constructor(
                 }
             }
 
-            is AddGameContract.Intent.NextPhase -> {
+            is AddGameContract.Intent.NextPhase -> viewModelScope.launch {
                 val previousPhase = state.value.phase
-                val results = if (previousPhase == AddGameContract.Phase.ADDING_POINTS) {
-                    calculateResults(state.value.playersWithPoints.toMutableList())
-                } else {
-                    state.value.playersWithPoints
+                val results = when (previousPhase) {
+                    AddGameContract.Phase.ADDING_PLAYERS -> {
+                        val missing =
+                            fillMissingPlayerResults(state.value.playersWithPoints.toMutableList())
+                        state.value.selectedGameType?.let { gameTypeModel ->
+                            temporaryGameRepo.addPlayerResults(missing, gameTypeModel.id)
+                        }
+                        state.value.playersWithPoints.toMutableList().apply {
+                            addAll(missing)
+                        }
+                    }
+
+                    else -> {
+                        state.value.playersWithPoints
+                    }
                 }
+
+                val availableTypes = if (temporaryGameRepo.hasResults()) {
+                    val gameTypeId = temporaryGameRepo.getGameTypeId()
+                    state.value.availableGameTypes.filter { it.id == gameTypeId }
+                } else {
+                    state.value.availableGameTypes
+                }
+
                 if (previousPhase == AddGameContract.Phase.ADDING_POINTS && state.value.isSaving) {
-                    return
+                    return@launch
                 }
 
                 updateState {
                     copy(
                         phase = when (previousPhase) {
+                            AddGameContract.Phase.CONTINUE_GAME ->
+                                AddGameContract.Phase.ADDING_PLAYERS
+
                             AddGameContract.Phase.ADDING_PLAYERS ->
                                 AddGameContract.Phase.ADDING_POINTS
 
@@ -199,32 +274,39 @@ class AddGameViewModel @Inject constructor(
                             playerColors
                         },
                         playersWithPoints = results,
+                        pickedPlayers = if (previousPhase == AddGameContract.Phase.CONTINUE_GAME) {
+                            state.value.players.filter { playerModel ->
+                                results.map { it.playerId }.contains(playerModel.id)
+                            }
+                        } else {
+                            state.value.pickedPlayers
+                        },
+                        availableGameTypes = availableTypes
                     )
                 }
 
                 if (previousPhase == AddGameContract.Phase.ADDING_POINTS) {
-                    if (state.value.isSaving) return
+                    if (state.value.isSaving) return@launch
                     updateState { copy(isSaving = true) }
-                    viewModelScope.launch {
-                        try {
-                            val gameTypeId = state.value.selectedGameType?.id
-                                ?: throw IllegalStateException("Invalid game type!")
-                            gameRepo.addGame(now(), gameTypeId, results)
-                            updateState {
-                                copy(
-                                    phase = AddGameContract.Phase.FINAL_RESULTS,
-                                    isSaving = false
-                                )
-                            }
-                        } catch (e: kotlinx.coroutines.CancellationException) {
-                            updateState { copy(isSaving = false) }
-                            throw e
-                        } catch (e: Exception) {
-                            updateState { copy(isSaving = false) }
-                            emitEffect(
-                                AddGameContract.Effect.ShowError(e.message ?: "Unknown error")
+                    try {
+                        val gameTypeId = state.value.selectedGameType?.id
+                            ?: throw IllegalStateException("Invalid game type!")
+                        gameRepo.addGame(now(), gameTypeId, results)
+                        temporaryGameRepo.deleteAll()
+                        updateState {
+                            copy(
+                                phase = AddGameContract.Phase.FINAL_RESULTS,
+                                isSaving = false
                             )
                         }
+                    } catch (e: CancellationException) {
+                        updateState { copy(isSaving = false) }
+                        throw e
+                    } catch (e: Exception) {
+                        updateState { copy(isSaving = false) }
+                        emitEffect(
+                            ShowError(e.message ?: "Unknown error")
+                        )
                     }
                 }
             }
@@ -268,13 +350,38 @@ class AddGameViewModel @Inject constructor(
                 )
             }
 
+            AddGameContract.Intent.ClearTemporaryGame -> {
+                viewModelScope.launch {
+                    updateState { copy(isLoading = true) }
+                    try {
+                        temporaryGameRepo.deleteAll()
+                        val gameTypes = gameTypeRepo.getAllGameTypes()
+                        updateState {
+                            copy(
+                                playersWithPoints = emptyList(),
+                                pickedPlayers = emptyList(),
+                                availableGameTypes = gameTypes,
+                                phase = AddGameContract.Phase.ADDING_PLAYERS
+                            )
+                        }
+                    } catch (e: Exception) {
+                        emitEffect(
+                            ShowError(
+                                e.message ?: "Unknow exception occurred!"
+                            )
+                        )
+                    }
+                    updateState { copy(isLoading = false) }
+                }
+            }
         }
     }
 
-    private fun calculateResults(playersWithPoints: MutableList<PlayerScoreEntry>): List<PlayerScoreEntry> {
+    private fun fillMissingPlayerResults(playersWithPoints: List<PlayerScoreEntry>): List<PlayerScoreEntry> {
+        val entriesToAdd: MutableList<PlayerScoreEntry> = mutableListOf()
         state.value.pickedPlayers.forEach { player ->
             if (!playersWithPoints.map { it.playerId }.contains(player.id)) {
-                playersWithPoints.add(
+                entriesToAdd.add(
                     PlayerScoreEntry(
                         playerId = player.id,
                         pointTypeId = state.value.availablePointTypes.first().id,
@@ -283,7 +390,19 @@ class AddGameViewModel @Inject constructor(
                 )
             }
         }
-        return playersWithPoints
+        return entriesToAdd
+    }
+
+    private fun checkIfGameIsContinuable(
+        tempGameTypeId: Long?,
+        tempResults: List<PlayerScoreEntry>,
+        gameTypes: List<GameTypeModel>,
+        players: List<PlayerModel>
+    ): Boolean {
+        if (tempGameTypeId == null) return false
+        if (gameTypes.none { gameType -> gameType.id == tempGameTypeId }) return false
+        val playerIds = players.map { player -> player.id }.toSet()
+        return tempResults.all { result -> result.playerId in playerIds }
     }
 
 }

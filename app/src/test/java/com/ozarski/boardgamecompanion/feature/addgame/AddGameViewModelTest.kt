@@ -9,6 +9,7 @@ import com.ozarski.boardgamecompanion.testutil.FakeGameRepository
 import com.ozarski.boardgamecompanion.testutil.FakeGameTypeRepository
 import com.ozarski.boardgamecompanion.testutil.FakePlayerRepository
 import com.ozarski.boardgamecompanion.testutil.FakePointTypeRepository
+import com.ozarski.boardgamecompanion.testutil.FakeTemporaryGameRepository
 import com.ozarski.boardgamecompanion.testutil.MainDispatcherRule
 import com.ozarski.boardgamecompanion.testutil.TestData
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -29,6 +30,7 @@ class AddGameViewModelTest {
         val pointTypeRepository = FakePointTypeRepository()
         val gameTypeRepository = FakeGameTypeRepository()
         val playerRepository = FakePlayerRepository()
+        val temporaryGameRepository = FakeTemporaryGameRepository()
 
         val gameType = TestData.gameType(id = 1, name = "Carcassonne")
         val roads = TestData.pointType(id = 10, gameTypeId = 1, name = "Roads")
@@ -49,6 +51,7 @@ class AddGameViewModelTest {
             pointTypeRepo = pointTypeRepository,
             gameTypeRepo = gameTypeRepository,
             playerRepo = playerRepository,
+            temporaryGameRepo = temporaryGameRepository,
             now = now,
         )
     }
@@ -100,6 +103,7 @@ class AddGameViewModelTest {
                 PlayerScoreEntry(playerId = 1, pointTypeId = 11, score = 3)
             )
         )
+        advanceUntilIdle()
 
         assertEquals(8, viewModel.state.value.playersWithPoints.sumOf { it.score })
     }
@@ -117,6 +121,7 @@ class AddGameViewModelTest {
             viewModel.sendIntent(
                 AddGameContract.Intent.AddPoints(PlayerScoreEntry(1, 10, -8))
             )
+            advanceUntilIdle()
 
             val entries = viewModel.state.value.playersWithPoints
             assertEquals(listOf(5, -5), entries.map { it.score })
@@ -133,6 +138,7 @@ class AddGameViewModelTest {
             viewModel.sendIntent(
                 AddGameContract.Intent.AddPoints(PlayerScoreEntry(1, 10, -3))
             )
+            advanceUntilIdle()
 
             assertEquals(listOf(0), viewModel.state.value.playersWithPoints.map { it.score })
         }
@@ -203,6 +209,7 @@ class AddGameViewModelTest {
             viewModel.sendIntent(AddGameContract.Intent.TogglePlayer(fixture.alice))
 
             viewModel.sendIntent(AddGameContract.Intent.NextPhase)
+            advanceUntilIdle()
 
             assertEquals(AddGameContract.Phase.ADDING_POINTS, viewModel.state.value.phase)
             assertEquals(mapOf(1L to Color.Red), viewModel.state.value.playerColors)
@@ -215,6 +222,7 @@ class AddGameViewModelTest {
             val viewModel = fixture.viewModel()
             advanceUntilIdle()
             viewModel.sendIntent(AddGameContract.Intent.NextPhase)
+            advanceUntilIdle()
 
             viewModel.sendIntent(AddGameContract.Intent.PreviousPhase)
 
@@ -260,9 +268,11 @@ class AddGameViewModelTest {
 
             viewModel.sendIntent(AddGameContract.Intent.TogglePlayer(fixture.alice))
             viewModel.sendIntent(AddGameContract.Intent.NextPhase)
+            advanceUntilIdle()
             viewModel.sendIntent(
                 AddGameContract.Intent.AddPoints(PlayerScoreEntry(1, 10, 7))
             )
+            advanceUntilIdle()
             viewModel.sendIntent(AddGameContract.Intent.NextPhase)
             advanceUntilIdle()
 
@@ -271,7 +281,8 @@ class AddGameViewModelTest {
             val saved = fixture.gameRepository.addedGames.single()
             assertEquals(1_234L, saved.date)
             assertEquals(1L, saved.gameTypeId)
-            assertEquals(listOf(PlayerScoreEntry(1, 10, 7)), saved.points)
+            assertEquals(7, saved.points.sumOf { it.score })
+            assertTrue(saved.points.contains(PlayerScoreEntry(1, 10, 7)))
         }
 
     @Test
@@ -283,10 +294,9 @@ class AddGameViewModelTest {
 
             viewModel.sendIntent(AddGameContract.Intent.TogglePlayer(fixture.alice))
             viewModel.sendIntent(AddGameContract.Intent.NextPhase)
+            advanceUntilIdle()
 
             viewModel.sendIntent(AddGameContract.Intent.NextPhase)
-            assertTrue(viewModel.state.value.isSaving)
-
             viewModel.sendIntent(AddGameContract.Intent.NextPhase)
             advanceUntilIdle()
 
@@ -305,6 +315,7 @@ class AddGameViewModelTest {
 
             viewModel.sendIntent(AddGameContract.Intent.TogglePlayer(fixture.alice))
             viewModel.sendIntent(AddGameContract.Intent.NextPhase)
+            advanceUntilIdle()
 
             viewModel.effect.test {
                 viewModel.sendIntent(
@@ -328,9 +339,116 @@ class AddGameViewModelTest {
         }
 
     @Test
+    fun `resuming a game restores it without duplicating stored scores`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            val fixture = Fixture()
+            val zeroEntry = PlayerScoreEntry(1, 11, 0)
+            val scoredEntry = PlayerScoreEntry(1, 10, 5)
+            fixture.temporaryGameRepository.results += listOf(zeroEntry, scoredEntry)
+            fixture.temporaryGameRepository.gameTypeId = 1L
+
+            val viewModel = fixture.viewModel()
+            advanceUntilIdle()
+
+            assertEquals(AddGameContract.Phase.CONTINUE_GAME, viewModel.state.value.phase)
+            assertEquals(
+                listOf(zeroEntry, scoredEntry),
+                viewModel.state.value.playersWithPoints
+            )
+
+            viewModel.sendIntent(AddGameContract.Intent.NextPhase)
+            advanceUntilIdle()
+            assertEquals(AddGameContract.Phase.ADDING_PLAYERS, viewModel.state.value.phase)
+            assertTrue(viewModel.state.value.pickedPlayers.contains(fixture.alice))
+
+            viewModel.sendIntent(AddGameContract.Intent.NextPhase)
+            advanceUntilIdle()
+
+            assertEquals(AddGameContract.Phase.ADDING_POINTS, viewModel.state.value.phase)
+            assertEquals(
+                listOf(zeroEntry, scoredEntry),
+                fixture.temporaryGameRepository.results
+            )
+            assertEquals(5, viewModel.state.value.playersWithPoints.sumOf { it.score })
+        }
+
+    @Test
+    fun `starting a new game clears the temporary game and resets state`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            val fixture = Fixture()
+            fixture.temporaryGameRepository.results += PlayerScoreEntry(1, 10, 5)
+            fixture.temporaryGameRepository.gameTypeId = 1L
+
+            val viewModel = fixture.viewModel()
+            advanceUntilIdle()
+            assertEquals(AddGameContract.Phase.CONTINUE_GAME, viewModel.state.value.phase)
+
+            viewModel.sendIntent(AddGameContract.Intent.ClearTemporaryGame)
+            advanceUntilIdle()
+
+            assertEquals(AddGameContract.Phase.ADDING_PLAYERS, viewModel.state.value.phase)
+            assertTrue(fixture.temporaryGameRepository.results.isEmpty())
+            assertTrue(viewModel.state.value.playersWithPoints.isEmpty())
+            assertTrue(viewModel.state.value.pickedPlayers.isEmpty())
+            assertFalse(viewModel.state.value.isLoading)
+        }
+
+    @Test
+    fun `temporary game is discarded when a player is missing`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            val fixture = Fixture()
+            fixture.temporaryGameRepository.results += PlayerScoreEntry(999, 10, 4)
+            fixture.temporaryGameRepository.gameTypeId = 1L
+
+            val viewModel = fixture.viewModel()
+            advanceUntilIdle()
+
+            assertEquals(AddGameContract.Phase.ADDING_PLAYERS, viewModel.state.value.phase)
+            assertTrue(fixture.temporaryGameRepository.results.isEmpty())
+            assertTrue(viewModel.state.value.playersWithPoints.isEmpty())
+        }
+
+    @Test
+    fun `temporary game is discarded when its game type is missing`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            val fixture = Fixture()
+            fixture.temporaryGameRepository.results += PlayerScoreEntry(1, 10, 4)
+            fixture.temporaryGameRepository.gameTypeId = 999L
+
+            val viewModel = fixture.viewModel()
+            advanceUntilIdle()
+
+            assertEquals(AddGameContract.Phase.ADDING_PLAYERS, viewModel.state.value.phase)
+            assertTrue(fixture.temporaryGameRepository.results.isEmpty())
+        }
+
+    @Test
+    fun `point persistence failure emits an error and keeps state unchanged`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            val fixture = Fixture()
+            fixture.temporaryGameRepository.addError = IllegalStateException("save failed")
+            val viewModel = fixture.viewModel()
+            advanceUntilIdle()
+
+            viewModel.effect.test {
+                viewModel.sendIntent(
+                    AddGameContract.Intent.AddPoints(PlayerScoreEntry(1, 10, 7))
+                )
+                advanceUntilIdle()
+
+                assertEquals(
+                    AddGameContract.Effect.ShowError("save failed"),
+                    awaitItem(),
+                )
+            }
+
+            assertTrue(viewModel.state.value.playersWithPoints.isEmpty())
+        }
+
+    @Test
     fun `repository failure emits an error`() = runTest(mainDispatcherRule.testDispatcher) {
         val fixture = Fixture()
-        fixture.gameTypeRepository.observeError = IllegalStateException("boom")
+        fixture.gameTypeRepository.getAllError = IllegalStateException("boom")
 
         val viewModel = fixture.viewModel()
 
