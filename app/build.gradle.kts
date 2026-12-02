@@ -38,8 +38,8 @@ android {
         applicationId = "com.ozarski.boardgamecompanion"
         minSdk = 29
         targetSdk = 37
-        versionCode = 1
-        versionName = "beta-0.1"
+        versionCode = 2
+        versionName = "beta-0.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
