@@ -7,8 +7,8 @@
 
 A local-first Android score tracker for board game nights. Create your players
 and game types, define custom scoring categories, keep score with a live
-scoreboard, and look back at every game you have played — all offline, with no
-account and no network access.
+scoreboard, resume an unfinished game later, and look back at every game you
+have played — all offline, with no account and no network access.
 
 Built with Carcassonne-style scoring in mind, but game types and point
 categories are fully configurable, so it works for any game you can score
@@ -37,6 +37,9 @@ with points.
   categories ("point types") that have their own name, colour and icon.
 - **Live scoring** — pick the players for a game and tap a player's stack on
   the animated scoreboard to add or subtract points for the selected category.
+- **Resume unfinished games** — your current game is saved locally as you score.
+  If you leave the app, the next visit offers to continue where you left off or
+  start a new game.
 - **Safe scoring** — adjustments are kept per category and a player's total
   never drops below zero.
 - **Results** — a podium for the top three and the full standings for larger
@@ -51,7 +54,8 @@ with points.
 1. Add your **players** and give each one an icon and colour.
 2. Create a **game type** and the **point categories** you score for it.
 3. Start a game, pick who is playing, and tap the scoreboard to add or subtract
-   points as the game goes on.
+   points as the game goes on. Scores are saved as you play, so you can leave
+   and resume the unfinished game later.
 4. Finish the game to see the results — it is saved to your history automatically.
 
 ## Download
@@ -74,6 +78,7 @@ git clone https://github.com/ozarski/BoardGameCompanion.git
 cd BoardGameCompanion
 ./gradlew assembleDebug        # build
 ./gradlew installDebug         # build and install on a connected device
+./gradlew testDebugUnitTest    # run the unit test suite
 ```
 
 The icon catalogs used by the picker are generated at build time from the
