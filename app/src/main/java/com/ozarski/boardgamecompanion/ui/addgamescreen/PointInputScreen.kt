@@ -41,6 +41,9 @@ import com.ozarski.boardgamecompanion.feature.addgame.AddGameContract
 import com.ozarski.boardgamecompanion.feature.addgame.AddGameViewModel
 import com.ozarski.boardgamecompanion.feature.typeslist.TypeContract
 import com.ozarski.boardgamecompanion.feature.typeslist.TypeViewModel
+import com.ozarski.boardgamecompanion.ui.addgamescreen.scoreboard.PlayerScore
+import com.ozarski.boardgamecompanion.ui.addgamescreen.scoreboard.ScoreBoard
+import com.ozarski.boardgamecompanion.ui.addgamescreen.scoreboard.StackAdjustDialog
 import com.ozarski.boardgamecompanion.ui.base.AddNameIconColorEntityComposable
 import com.ozarski.boardgamecompanion.ui.base.BaseButton
 import com.ozarski.boardgamecompanion.ui.base.BasePopupContainer
@@ -151,7 +154,8 @@ fun PointInputScreen(viewModel: AddGameViewModel) {
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(horizontal = Dimens.paddingMedium, vertical = Dimens.paddingLarge),
-            buttonColor = BaseColors.secondary
+            buttonColor = BaseColors.secondary,
+            enabled = !state.isSaving
         ) {
             finishPopup = true
         }

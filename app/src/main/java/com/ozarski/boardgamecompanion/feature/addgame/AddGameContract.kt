@@ -27,7 +27,8 @@ object AddGameContract {
         val selectedPointType: PointTypeModel? = null,
         val selectedGameType: GameTypeModel? = null,
         val pointTypeDropdownVisible: Boolean = false,
-        val isLoading: Boolean = false
+        val isLoading: Boolean = false,
+        val isSaving: Boolean = false
     )
 
     sealed class Intent {

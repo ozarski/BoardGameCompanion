@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ozarski.boardgamecompanion.domain.models.PlayerModel
+import com.ozarski.boardgamecompanion.domain.models.PlayerScoreEntry
 import com.ozarski.boardgamecompanion.feature.addgame.AddGameContract
 import com.ozarski.boardgamecompanion.feature.addgame.AddGameViewModel
 import com.ozarski.boardgamecompanion.ui.base.BaseButton
@@ -74,14 +75,10 @@ fun FinalResultsScreen() {
     val viewModel: AddGameViewModel = hiltViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
 
-    val leaderboard = state.playersWithPoints
-        .groupBy { it.playerId }
-        .map { result ->
-            Pair(
-                state.players.first { it.id == result.key },
-                result.value.sumOf { pointValue -> pointValue.score }
-            )
-        }.sortedByDescending { it.second }
+    val leaderboard = buildLeaderboard(
+        state.players,
+        state.playersWithPoints
+    )
 
     Column(
         modifier = Modifier
@@ -285,4 +282,18 @@ fun AnimatedIcon(gradientColors: Pair<Color, Color>, iconRes: Int) {
                 drawRect(brush = brush, blendMode = BlendMode.SrcIn)
             }
     )
+}
+
+fun buildLeaderboard(
+    players: List<PlayerModel>,
+    scores: List<PlayerScoreEntry>
+): List<Pair<PlayerModel, Int>> {
+    return scores
+        .groupBy { it.playerId }
+        .map { result ->
+            Pair(
+                players.first { it.id == result.key },
+                result.value.sumOf { pointValue -> pointValue.score }
+            )
+        }.sortedByDescending { it.second }
 }

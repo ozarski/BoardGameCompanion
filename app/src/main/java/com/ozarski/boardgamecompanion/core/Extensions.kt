@@ -2,7 +2,6 @@ package com.ozarski.boardgamecompanion.core
 
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import androidx.core.graphics.toColorInt
 import java.util.Locale
 
 fun Color.toHexString(includeAlpha: Boolean = true): String {
@@ -15,12 +14,28 @@ fun Color.toHexString(includeAlpha: Boolean = true): String {
 }
 
 fun String.toComposeColor(): Color {
-    return try {
-        val colorInt = this.toColorInt()
-        Color(colorInt)
-    } catch (e: IllegalArgumentException) {
-        Color.Black
+    val hex = trim().removePrefix("#")
+    if (hex.length != 3 && hex.length != 4 && hex.length != 6 && hex.length != 8) {
+        return Color.Black
     }
+    if (hex.any { it.digitToIntOrNull(16) == null }) {
+        return Color.Black
+    }
+
+    val expanded = when (hex.length) {
+        3 -> "FF" + hex.map { "$it$it" }.joinToString("")
+        4 -> hex.map { "$it$it" }.joinToString("")
+        6 -> "FF$hex"
+        else -> hex
+    }
+    val argb = expanded.toLong(16).toInt()
+
+    return Color(
+        red = (argb shr 16) and 0xFF,
+        green = (argb shr 8) and 0xFF,
+        blue = argb and 0xFF,
+        alpha = (argb ushr 24) and 0xFF,
+    )
 }
 
 fun Color.hueDegrees(): Float {
