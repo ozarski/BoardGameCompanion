@@ -9,6 +9,9 @@ import com.ozarski.boardgamecompanion.data.entity.TemporaryPlayerResultEntity
 @Dao
 interface TemporaryPlayerResultDao {
 
+    @Query("SELECT * FROM temporary_game")
+    suspend fun getAll(): List<TemporaryPlayerResultEntity>
+
     @Insert
     suspend fun insertTemporaryPlayerResult(playerResult: TemporaryPlayerResultEntity): Long
 
