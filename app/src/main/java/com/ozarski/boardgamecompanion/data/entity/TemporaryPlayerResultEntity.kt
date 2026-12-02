@@ -26,6 +26,7 @@ import com.ozarski.boardgamecompanion.domain.models.PlayerScoreEntry
 )
 class TemporaryPlayerResultEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val gameTypeId: Long,
     val playerId: Long,
     val pointTypeId: Long,
     val score: Int

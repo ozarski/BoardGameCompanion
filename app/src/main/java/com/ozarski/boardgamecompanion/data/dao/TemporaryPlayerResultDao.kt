@@ -26,4 +26,8 @@ interface TemporaryPlayerResultDao {
 
     @Query("SELECT EXISTS(SELECT 1 FROM temporary_game LIMIT 1)")
     suspend fun hasResults(): Boolean
+
+    @Query("SELECT gameTypeId FROM temporary_game LIMIT 1")
+    suspend fun getGameTypeId(): Long?
+
 }

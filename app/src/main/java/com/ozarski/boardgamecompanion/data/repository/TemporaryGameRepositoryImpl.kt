@@ -17,15 +17,17 @@ class TemporaryGameRepositoryImpl @Inject constructor(
         }
     }
 
-    override suspend fun addPlayerResults(results: List<PlayerScoreEntry>) {
-        dao.insertTemporaryPlayerResults(results.map { it.toTemporaryEntity() })
+    override suspend fun addPlayerResults(results: List<PlayerScoreEntry>, gameTypeId: Long) {
+        dao.insertTemporaryPlayerResults(results.map { it.toTemporaryEntity(gameTypeId) })
     }
 
-    override suspend fun addPlayerResult(playerResult: PlayerScoreEntry) {
-        dao.insertTemporaryPlayerResult(playerResult.toTemporaryEntity())
+    override suspend fun addPlayerResult(playerResult: PlayerScoreEntry, gameTypeId: Long) {
+        dao.insertTemporaryPlayerResult(playerResult.toTemporaryEntity(gameTypeId))
     }
 
-    override suspend fun deleteAll() {
-        dao.deleteAll()
-    }
+    override suspend fun deleteAll() = dao.deleteAll()
+
+    override suspend fun hasResults(): Boolean = dao.hasResults()
+
+    override suspend fun getGameTypeId(): Long? = dao.getGameTypeId()
 }

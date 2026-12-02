@@ -20,6 +20,7 @@ import com.ozarski.boardgamecompanion.domain.repository.GameRepository
 import com.ozarski.boardgamecompanion.domain.repository.GameTypeRepository
 import com.ozarski.boardgamecompanion.domain.repository.PlayerRepository
 import com.ozarski.boardgamecompanion.domain.repository.PointTypeRepository
+import com.ozarski.boardgamecompanion.domain.repository.TemporaryGameRepository
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flow
@@ -61,6 +62,7 @@ class FakePlayerRepository : PlayerRepository {
 class FakeGameTypeRepository : GameTypeRepository {
     val gameTypes = MutableStateFlow<List<GameTypeModel>>(emptyList())
     var observeError: Throwable? = null
+    var getAllError: Throwable? = null
     var addError: Throwable? = null
     var editError: Throwable? = null
     var deleteError: Throwable? = null
@@ -72,6 +74,11 @@ class FakeGameTypeRepository : GameTypeRepository {
     override fun observeGameTypes(): Flow<List<GameTypeModel>> {
         val error = observeError
         return if (error != null) flow { throw error } else gameTypes
+    }
+
+    override suspend fun getAllGameTypes(): List<GameTypeModel> {
+        getAllError?.let { throw it }
+        return gameTypes.value
     }
 
     override fun getGameTypeById(gameTypeId: Long): Flow<GameTypeModel?> =
@@ -164,6 +171,37 @@ class FakeGameRepository : GameRepository {
     }
 }
 
+class FakeTemporaryGameRepository : TemporaryGameRepository {
+    val results = mutableListOf<PlayerScoreEntry>()
+    var gameTypeId: Long? = null
+    var addError: Throwable? = null
+    var deleteError: Throwable? = null
+
+    override suspend fun getAll(): List<PlayerScoreEntry> = results.toList()
+
+    override suspend fun addPlayerResult(playerResult: PlayerScoreEntry, gameTypeId: Long) {
+        addError?.let { throw it }
+        results += playerResult
+        this.gameTypeId = gameTypeId
+    }
+
+    override suspend fun addPlayerResults(results: List<PlayerScoreEntry>, gameTypeId: Long) {
+        addError?.let { throw it }
+        this.results += results
+        this.gameTypeId = gameTypeId
+    }
+
+    override suspend fun deleteAll() {
+        deleteError?.let { throw it }
+        results.clear()
+        gameTypeId = null
+    }
+
+    override suspend fun hasResults(): Boolean = results.isNotEmpty()
+
+    override suspend fun getGameTypeId(): Long? = if (results.isEmpty()) null else gameTypeId
+}
+
 class FakeGameDao : GameDao {
     val allGames = MutableStateFlow<List<GamePlayerScore>>(emptyList())
     val insertedGames = mutableListOf<GameEntity>()
@@ -244,7 +282,9 @@ class FakeGameTypeDao : GameTypeDao {
     val deletedPointTypesForGameTypeIds = mutableListOf<Long>()
     var nextId = 100L
 
-    override fun getAllGameTypes(): Flow<List<GameTypeEntity>> = allGameTypes
+    override fun getAllFlow(): Flow<List<GameTypeEntity>> = allGameTypes
+
+    override suspend fun getAll(): List<GameTypeEntity> = allGameTypes.value
 
     override fun getGameTypeById(gameTypeId: Long): Flow<GameTypeEntity?> =
         allGameTypes.map { types -> types.firstOrNull { it.id == gameTypeId } }

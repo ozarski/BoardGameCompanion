@@ -12,7 +12,10 @@ import kotlinx.coroutines.flow.Flow
 interface GameTypeDao {
 
     @Query("SELECT * FROM game_types WHERE isDeleted = 0")
-    fun getAllGameTypes(): Flow<List<GameTypeEntity>>
+    fun getAllFlow(): Flow<List<GameTypeEntity>>
+
+    @Query("SELECT * FROM game_types WHERE isDeleted = 0")
+    suspend fun getAll(): List<GameTypeEntity>
 
     @Query("SELECT * FROM game_types WHERE id = :gameTypeId AND isDeleted = 0")
     fun getGameTypeById(gameTypeId: Long): Flow<GameTypeEntity?>

@@ -15,7 +15,8 @@ data class PlayerScoreEntry(
         score = this.score
     )
 
-    fun toTemporaryEntity() = TemporaryPlayerResultEntity(
+    fun toTemporaryEntity(gameTypeId: Long) = TemporaryPlayerResultEntity(
+        gameTypeId = gameTypeId,
         playerId = this.playerId,
         pointTypeId = this.pointTypeId,
         score = this.score

@@ -7,6 +7,7 @@ interface GameTypeRepository {
 
     fun observeGameTypes(): Flow<List<GameTypeModel>>
 
+    suspend fun getAllGameTypes(): List<GameTypeModel>
     fun getGameTypeById(gameTypeId: Long): Flow<GameTypeModel?>
 
     suspend fun addGameType(gameType: GameTypeModel): Long

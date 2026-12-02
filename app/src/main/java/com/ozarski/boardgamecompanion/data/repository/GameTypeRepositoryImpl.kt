@@ -14,10 +14,13 @@ class GameTypeRepositoryImpl @Inject constructor(
 ) : GameTypeRepository {
 
     override fun observeGameTypes(): Flow<List<GameTypeModel>> {
-        return gameTypeDao.getAllGameTypes().map { gameTypes ->
+        return gameTypeDao.getAllFlow().map { gameTypes ->
             gameTypes.map { it.toDomainModel() }
         }
     }
+
+    override suspend fun getAllGameTypes(): List<GameTypeModel> =
+        gameTypeDao.getAll().map { it.toDomainModel() }
 
     override fun getGameTypeById(gameTypeId: Long): Flow<GameTypeModel?> {
         return gameTypeDao.getGameTypeById(gameTypeId).map { gameTypeEntity ->

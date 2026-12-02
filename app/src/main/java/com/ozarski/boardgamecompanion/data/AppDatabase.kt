@@ -14,6 +14,7 @@ import com.ozarski.boardgamecompanion.data.entity.GameTypeEntity
 import com.ozarski.boardgamecompanion.data.entity.PlayerEntity
 import com.ozarski.boardgamecompanion.data.entity.PlayerPointResultEntity
 import com.ozarski.boardgamecompanion.data.entity.PointTypeEntity
+import com.ozarski.boardgamecompanion.data.entity.TemporaryPlayerResultEntity
 
 @Database(
     entities = [
@@ -22,7 +23,7 @@ import com.ozarski.boardgamecompanion.data.entity.PointTypeEntity
         PlayerPointResultEntity::class,
         PointTypeEntity::class,
         GameTypeEntity::class,
-        TemporaryPlayerResultDao::class
+        TemporaryPlayerResultEntity::class
     ],
     version = 2,
     exportSchema = true,
