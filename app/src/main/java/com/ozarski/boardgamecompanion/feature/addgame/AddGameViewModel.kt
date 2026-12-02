@@ -7,6 +7,7 @@ import com.ozarski.boardgamecompanion.domain.repository.GameRepository
 import com.ozarski.boardgamecompanion.domain.repository.GameTypeRepository
 import com.ozarski.boardgamecompanion.domain.repository.PlayerRepository
 import com.ozarski.boardgamecompanion.domain.repository.PointTypeRepository
+import com.ozarski.boardgamecompanion.mvicore.MviViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.collectLatest
@@ -26,7 +27,7 @@ class AddGameViewModel @Inject constructor(
     private val gameTypeRepo: GameTypeRepository,
     private val playerRepo: PlayerRepository,
     @Named("now") private val now: () -> Long = System::currentTimeMillis
-) : com.ozarski.boardgamecompanion.mvicore.MviViewModel<AddGameContract.State, AddGameContract.Intent, AddGameContract.Effect>() {
+) : MviViewModel<AddGameContract.State, AddGameContract.Intent, AddGameContract.Effect>() {
     override fun initialState(): AddGameContract.State = AddGameContract.State(
         isLoading = true,
         players = emptyList(),
