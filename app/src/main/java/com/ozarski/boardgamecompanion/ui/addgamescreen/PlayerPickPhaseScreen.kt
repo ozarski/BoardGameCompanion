@@ -44,6 +44,7 @@ import com.ozarski.boardgamecompanion.ui.base.BaseButton
 import com.ozarski.boardgamecompanion.ui.base.GameTypeDropdownCollapsed
 import com.ozarski.boardgamecompanion.ui.base.GameTypeDropdownExpanded
 import com.ozarski.boardgamecompanion.ui.base.NumberedCheckbox
+import com.ozarski.boardgamecompanion.ui.base.Validators
 import com.ozarski.boardgamecompanion.ui.base.drawFadingEdgesRounded
 import com.ozarski.boardgamecompanion.ui.theme.BaseColors
 import com.ozarski.boardgamecompanion.ui.theme.Dimens
@@ -52,7 +53,6 @@ import com.ozarski.boardgamecompanion.ui.theme.Typography
 
 @Composable
 fun PlayerPickPhaseScreen(viewModel: AddGameViewModel) {
-    val minPlayers = 2
     val state by viewModel.state.collectAsStateWithLifecycle()
     Column(
         modifier = Modifier
@@ -148,7 +148,7 @@ fun PlayerPickPhaseScreen(viewModel: AddGameViewModel) {
                 .fillMaxWidth()
                 .padding(horizontal = Dimens.paddingMedium, vertical = Dimens.paddingLarge),
             buttonColor = BaseColors.secondary,
-            enabled = state.pickedPlayers.size >= minPlayers
+            enabled = Validators.canStartGame(state.pickedPlayers)
         ) {
             viewModel.sendIntent(AddGameContract.Intent.NextPhase)
         }

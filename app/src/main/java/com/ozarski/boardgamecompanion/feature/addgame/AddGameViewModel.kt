@@ -1,6 +1,5 @@
 package com.ozarski.boardgamecompanion.feature.addgame
 
-import android.icu.util.Calendar
 import androidx.lifecycle.viewModelScope
 import com.ozarski.boardgamecompanion.domain.models.PlayerModel
 import com.ozarski.boardgamecompanion.domain.models.PlayerScoreEntry
@@ -9,6 +8,7 @@ import com.ozarski.boardgamecompanion.domain.repository.GameTypeRepository
 import com.ozarski.boardgamecompanion.domain.repository.PlayerRepository
 import com.ozarski.boardgamecompanion.domain.repository.PointTypeRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
@@ -16,13 +16,16 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import javax.inject.Named
 
+@OptIn(ExperimentalCoroutinesApi::class)
 @HiltViewModel
 class AddGameViewModel @Inject constructor(
     private val gameRepo: GameRepository,
     private val pointTypeRepo: PointTypeRepository,
     private val gameTypeRepo: GameTypeRepository,
-    private val playerRepo: PlayerRepository
+    private val playerRepo: PlayerRepository,
+    @Named("now") private val now: () -> Long = System::currentTimeMillis
 ) : com.ozarski.boardgamecompanion.mvicore.MviViewModel<AddGameContract.State, AddGameContract.Intent, AddGameContract.Effect>() {
     override fun initialState(): AddGameContract.State = AddGameContract.State(
         isLoading = true,
@@ -66,12 +69,15 @@ class AddGameViewModel @Inject constructor(
                 selectedGameTypeId.flatMapLatest {
                     if (it != null) pointTypeRepo.observePointTypes(it)
                     else flowOf(emptyList())
-                }.collectLatest {
-                    val sorted = it.sortedBy { pointType -> pointType.name }
+                }.collectLatest { pointTypeModels ->
+                    val sorted = pointTypeModels.sortedBy { pointType -> pointType.name }
                     updateState {
+                        val current = selectedPointType
                         copy(
                             availablePointTypes = sorted,
-                            selectedPointType = selectedPointType ?: sorted.firstOrNull(),
+                            selectedPointType = current
+                                ?.takeIf { pointType -> sorted.any { it.id == pointType.id } }
+                                ?: sorted.firstOrNull(),
                             isLoading = false
                         )
                     }
@@ -148,56 +154,78 @@ class AddGameViewModel @Inject constructor(
 
             is AddGameContract.Intent.SelectGameType -> {
                 updateState {
-                    copy(selectedGameType = intent.gameType)
+                    copy(
+                        selectedGameType = intent.gameType
+                    )
                 }
             }
 
             is AddGameContract.Intent.NextPhase -> {
+                val previousPhase = state.value.phase
+                val results = if (previousPhase == AddGameContract.Phase.ADDING_POINTS) {
+                    calculateResults(state.value.playersWithPoints.toMutableList())
+                } else {
+                    state.value.playersWithPoints
+                }
+                if (previousPhase == AddGameContract.Phase.ADDING_POINTS && state.value.isSaving) {
+                    return
+                }
+
                 updateState {
                     copy(
-                        phase = when (phase) {
-                            AddGameContract.Phase.ADDING_PLAYERS -> {
+                        phase = when (previousPhase) {
+                            AddGameContract.Phase.ADDING_PLAYERS ->
                                 AddGameContract.Phase.ADDING_POINTS
-                            }
 
-                            AddGameContract.Phase.ADDING_POINTS -> {
-                                val results =
-                                    calculateResults(state.value.playersWithPoints.toMutableList())
-                                viewModelScope.launch {
-                                    gameRepo.addGame(
-                                        Calendar.getInstance().timeInMillis,
-                                        gameTypeId = state.value.selectedGameType?.id
-                                            ?: throw Exception("Invalid game type!"),
-                                        points = results,
-                                    )
-                                }
-                                AddGameContract.Phase.FINAL_RESULTS
-                            }
+                            AddGameContract.Phase.ADDING_POINTS ->
+                                AddGameContract.Phase.ADDING_POINTS
 
                             else -> AddGameContract.Phase.FINAL_RESULTS
                         },
-                        selectedPointType = if (phase == AddGameContract.Phase.ADDING_PLAYERS) {
-                            state.value.availablePointTypes.first()
+                        selectedPointType = if (previousPhase == AddGameContract.Phase.ADDING_PLAYERS) {
+                            availablePointTypes.first()
                         } else {
-                            state.value.selectedPointType
+                            selectedPointType
                         },
-                        playerColors = if (phase == AddGameContract.Phase.ADDING_PLAYERS) {
-                            val colors = state.value.playerColors.toMutableMap()
-                            state.value.pickedPlayers.forEach { player ->
-                                if (!state.value.playerColors.contains(player.id)) {
+                        playerColors = if (previousPhase == AddGameContract.Phase.ADDING_PLAYERS) {
+                            val colors = playerColors.toMutableMap()
+                            pickedPlayers.forEach { player ->
+                                if (!playerColors.contains(player.id)) {
                                     colors[player.id] = player.color
                                 }
                             }
                             colors
                         } else {
-                            state.value.playerColors
+                            playerColors
                         },
-                        playersWithPoints = if (phase == AddGameContract.Phase.ADDING_POINTS) {
-                            calculateResults(state.value.playersWithPoints.toMutableList())
-                        } else {
-                            state.value.playersWithPoints
-                        }
+                        playersWithPoints = results,
                     )
+                }
+
+                if (previousPhase == AddGameContract.Phase.ADDING_POINTS) {
+                    if (state.value.isSaving) return
+                    updateState { copy(isSaving = true) }
+                    viewModelScope.launch {
+                        try {
+                            val gameTypeId = state.value.selectedGameType?.id
+                                ?: throw IllegalStateException("Invalid game type!")
+                            gameRepo.addGame(now(), gameTypeId, results)
+                            updateState {
+                                copy(
+                                    phase = AddGameContract.Phase.FINAL_RESULTS,
+                                    isSaving = false
+                                )
+                            }
+                        } catch (e: kotlinx.coroutines.CancellationException) {
+                            updateState { copy(isSaving = false) }
+                            throw e
+                        } catch (e: Exception) {
+                            updateState { copy(isSaving = false) }
+                            emitEffect(
+                                AddGameContract.Effect.ShowError(e.message ?: "Unknown error")
+                            )
+                        }
+                    }
                 }
             }
 

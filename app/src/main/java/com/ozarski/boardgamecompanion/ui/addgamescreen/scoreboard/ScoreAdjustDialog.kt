@@ -1,4 +1,4 @@
-package com.ozarski.boardgamecompanion.ui.addgamescreen
+package com.ozarski.boardgamecompanion.ui.addgamescreen.scoreboard
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
