@@ -1,5 +1,4 @@
 import com.ozarski.boardgamecompanion.gradle.GenerateIconSetsTask
-import java.io.File
 import java.util.Properties
 
 plugins {
@@ -38,9 +37,9 @@ val releaseKeyAlias = signingValue("RELEASE_KEY_ALIAS", "keyAlias")
 val releaseKeyPassword = signingValue("RELEASE_KEY_PASSWORD", "keyPassword")
 
 val hasReleaseSigning = releaseKeystoreFile != null &&
-    releaseKeystorePassword != null &&
-    releaseKeyAlias != null &&
-    releaseKeyPassword != null
+        releaseKeystorePassword != null &&
+        releaseKeyAlias != null &&
+        releaseKeyPassword != null
 
 val generateIconSets = tasks.register<GenerateIconSetsTask>("generateIconSets") {
     description = "Generates the CuratedIcons and AllIcons catalogs from imported drawables"
@@ -70,8 +69,8 @@ android {
         applicationId = "com.ozarski.boardgamecompanion"
         minSdk = 29
         targetSdk = 37
-        versionCode = 2
-        versionName = "beta-0.2"
+        versionCode = 3
+        versionName = "beta-0.2.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
