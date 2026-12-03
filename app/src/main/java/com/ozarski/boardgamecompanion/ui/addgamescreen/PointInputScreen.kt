@@ -39,8 +39,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ozarski.boardgamecompanion.domain.models.PlayerScoreEntry
 import com.ozarski.boardgamecompanion.feature.addgame.AddGameContract
 import com.ozarski.boardgamecompanion.feature.addgame.AddGameViewModel
-import com.ozarski.boardgamecompanion.feature.typeslist.TypeContract
-import com.ozarski.boardgamecompanion.feature.typeslist.TypeViewModel
 import com.ozarski.boardgamecompanion.ui.addgamescreen.scoreboard.PlayerScore
 import com.ozarski.boardgamecompanion.ui.addgamescreen.scoreboard.ScoreBoard
 import com.ozarski.boardgamecompanion.ui.addgamescreen.scoreboard.StackAdjustDialog
@@ -180,7 +178,7 @@ fun PointInputScreen(viewModel: AddGameViewModel) {
 
 @Composable
 fun AddPointTypePopup(onDismiss: () -> Unit) {
-    val viewModel: TypeViewModel = hiltViewModel()
+    val viewModel: AddGameViewModel = hiltViewModel()
     val state by viewModel.state.collectAsStateWithLifecycle()
     BasePopupContainer(onDismiss) {
         Column(
@@ -193,7 +191,7 @@ fun AddPointTypePopup(onDismiss: () -> Unit) {
             AddNameIconColorEntityComposable(
                 "Add point type to ${state.selectedGameType?.name}"
             ) { name, icon, color ->
-                viewModel.sendIntent(TypeContract.Intent.AddPointType(name, color, icon.key))
+                viewModel.sendIntent(AddGameContract.Intent.AddPointType(name, color, icon.key))
                 onDismiss()
             }
         }

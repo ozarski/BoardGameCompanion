@@ -4,6 +4,7 @@ import androidx.lifecycle.viewModelScope
 import com.ozarski.boardgamecompanion.domain.models.GameTypeModel
 import com.ozarski.boardgamecompanion.domain.models.PlayerModel
 import com.ozarski.boardgamecompanion.domain.models.PlayerScoreEntry
+import com.ozarski.boardgamecompanion.domain.models.PointTypeModel
 import com.ozarski.boardgamecompanion.domain.repository.GameRepository
 import com.ozarski.boardgamecompanion.domain.repository.GameTypeRepository
 import com.ozarski.boardgamecompanion.domain.repository.PlayerRepository
@@ -55,9 +56,9 @@ class AddGameViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 val sortedGameTypes = gameTypeRepo.getAllGameTypes()
-                    .sortedBy { gameType -> gameType.name }
+                    .sortedBy { gameType -> gameType.name.lowercase() }
                 val players = playerRepo.observePlayers().first()
-                    .sortedBy { player -> player.name }
+                    .sortedBy { player -> player.name.lowercase() }
                 val tempGameTypeId = temporaryGameRepo.getGameTypeId()
                 val tempResults = temporaryGameRepo.getAll()
                 val canContinue = checkIfGameIsContinuable(
@@ -76,7 +77,7 @@ class AddGameViewModel @Inject constructor(
                     ?: sortedGameTypes.firstOrNull()
                 val sortedPointTypes = selectedGameType
                     ?.let { pointTypeRepo.observePointTypes(it.id).first() }
-                    ?.sortedBy { pointType -> pointType.name }
+                    ?.sortedBy { pointType -> pointType.name.lowercase() }
                     .orEmpty()
                 val results = if (canContinue) tempResults else emptyList()
 
@@ -116,7 +117,7 @@ class AddGameViewModel @Inject constructor(
             try {
                 playerRepo.observePlayers().collectLatest { playerList ->
                     updateState {
-                        copy(players = playerList.sortedBy { it.name })
+                        copy(players = playerList.sortedBy { it.name.lowercase() })
                     }
                 }
             } catch (e: Exception) {
@@ -130,7 +131,8 @@ class AddGameViewModel @Inject constructor(
                     if (it != null) pointTypeRepo.observePointTypes(it)
                     else emptyFlow()
                 }.collectLatest { pointTypeModels ->
-                    val sorted = pointTypeModels.sortedBy { pointType -> pointType.name }
+                    val sorted =
+                        pointTypeModels.sortedBy { pointType -> pointType.name.lowercase() }
                     updateState {
                         val current = selectedPointType
                         copy(
@@ -350,7 +352,7 @@ class AddGameViewModel @Inject constructor(
                 )
             }
 
-            AddGameContract.Intent.ClearTemporaryGame -> {
+            is AddGameContract.Intent.ClearTemporaryGame -> {
                 viewModelScope.launch {
                     updateState { copy(isLoading = true) }
                     try {
@@ -372,6 +374,24 @@ class AddGameViewModel @Inject constructor(
                         )
                     }
                     updateState { copy(isLoading = false) }
+                }
+            }
+
+            is AddGameContract.Intent.AddPointType -> {
+                viewModelScope.launch {
+                    try {
+                        pointTypeRepo.addPointType(
+                            PointTypeModel(
+                                gameTypeId = state.value.selectedGameType?.id
+                                    ?: throw Exception("Invalid game type!"),
+                                name = intent.name,
+                                color = intent.color,
+                                iconKey = intent.iconKey
+                            )
+                        )
+                    } catch (e: Exception) {
+                        emitEffect(ShowError(e.message ?: "Unknown error occurred!"))
+                    }
                 }
             }
         }
