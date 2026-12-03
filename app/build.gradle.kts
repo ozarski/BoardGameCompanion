@@ -10,6 +10,12 @@ plugins {
 
 val generatedIconsDir = layout.buildDirectory.dir("generated/iconSets")
 
+// Release signing is configured from environment variables in CI. Local builds
+// without a keystore fall back to the debug signing config.
+val releaseKeystoreFile = System.getenv("RELEASE_KEYSTORE_PATH")
+    ?.let { file(it) }
+    ?.takeIf { it.exists() }
+
 val generateIconSets = tasks.register<GenerateIconSetsTask>("generateIconSets") {
     description = "Generates the CuratedIcons and AllIcons catalogs from imported drawables"
     catalogFile.set(rootProject.layout.projectDirectory.file("tools/game-icons/catalog.json"))
@@ -44,6 +50,17 @@ android {
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        if (releaseKeystoreFile != null) {
+            create("release") {
+                storeFile = releaseKeystoreFile
+                storePassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")
+                keyAlias = System.getenv("RELEASE_KEY_ALIAS")
+                keyPassword = System.getenv("RELEASE_KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = true
@@ -52,7 +69,8 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release")
+                ?: signingConfigs.getByName("debug")
         }
     }
     compileOptions {
