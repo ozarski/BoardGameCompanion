@@ -6,7 +6,6 @@ import com.ozarski.boardgamecompanion.domain.models.GameTypeModel
 import com.ozarski.boardgamecompanion.domain.models.PointTypeModel
 import com.ozarski.boardgamecompanion.domain.repository.GameTypeRepository
 import com.ozarski.boardgamecompanion.domain.repository.PointTypeRepository
-import com.ozarski.boardgamecompanion.mvicore.MviViewModel
 import com.ozarski.boardgamecompanion.ui.theme.BaseColors
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -34,7 +33,7 @@ class TypeViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 gameTypeRepo.observeGameTypes().collectLatest { gameTypes ->
-                    val sorted = gameTypes.sortedBy { it.name }
+                    val sorted = gameTypes.sortedBy { it.name.lowercase() }
                     updateState {
                         copy(
                             gameTypeList = sorted,

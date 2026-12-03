@@ -1,4 +1,6 @@
 import com.ozarski.boardgamecompanion.gradle.GenerateIconSetsTask
+import java.io.File
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
@@ -10,11 +12,35 @@ plugins {
 
 val generatedIconsDir = layout.buildDirectory.dir("generated/iconSets")
 
-// Release signing is configured from environment variables in CI. Local builds
-// without a keystore fall back to the debug signing config.
-val releaseKeystoreFile = System.getenv("RELEASE_KEYSTORE_PATH")
-    ?.let { file(it) }
+// Release signing is configured through environment variables (CI) or through a
+// local, git-ignored keystore.properties file (Android Studio / ./gradlew).
+// Without either, release builds fall back to the debug signing config.
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+val keystoreProperties = Properties().apply {
+    if (keystorePropertiesFile.exists()) {
+        keystorePropertiesFile.inputStream().use { load(it) }
+    }
+}
+
+fun signingValue(environmentVariable: String, propertyName: String): String? =
+    System.getenv(environmentVariable)?.takeIf { it.isNotBlank() }
+        ?: keystoreProperties.getProperty(propertyName)?.takeIf { it.isNotBlank() }
+
+val releaseKeystoreFile = signingValue("RELEASE_KEYSTORE_PATH", "storeFile")
+    ?.let { path ->
+        val candidate = File(path)
+        if (candidate.isAbsolute) candidate else rootProject.file(path)
+    }
     ?.takeIf { it.exists() }
+
+val releaseKeystorePassword = signingValue("RELEASE_KEYSTORE_PASSWORD", "storePassword")
+val releaseKeyAlias = signingValue("RELEASE_KEY_ALIAS", "keyAlias")
+val releaseKeyPassword = signingValue("RELEASE_KEY_PASSWORD", "keyPassword")
+
+val hasReleaseSigning = releaseKeystoreFile != null &&
+    releaseKeystorePassword != null &&
+    releaseKeyAlias != null &&
+    releaseKeyPassword != null
 
 val generateIconSets = tasks.register<GenerateIconSetsTask>("generateIconSets") {
     description = "Generates the CuratedIcons and AllIcons catalogs from imported drawables"
@@ -51,12 +77,12 @@ android {
     }
 
     signingConfigs {
-        if (releaseKeystoreFile != null) {
+        if (hasReleaseSigning) {
             create("release") {
                 storeFile = releaseKeystoreFile
-                storePassword = System.getenv("RELEASE_KEYSTORE_PASSWORD")
-                keyAlias = System.getenv("RELEASE_KEY_ALIAS")
-                keyPassword = System.getenv("RELEASE_KEY_PASSWORD")
+                storePassword = releaseKeystorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
             }
         }
     }
