@@ -85,6 +85,19 @@ The icon catalogs used by the picker are generated at build time from the
 sources in [`tools/game-icons/`](tools/game-icons/) by the `generateIconSets`
 Gradle task — no extra setup is needed.
 
+## Automated builds
+
+Every push to `main` triggers the
+[`Build signed release APK`](.github/workflows/build-release.yml) workflow. It
+runs the unit test suite, builds a signed release APK, and uploads the APK
+together with the R8 mapping file as a GitHub Actions artifact (kept for 30
+days). The workflow can also be started manually from the Actions tab.
+
+Signing credentials are provided through the `RELEASE_KEYSTORE_BASE64`,
+`RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS` and `RELEASE_KEY_PASSWORD`
+repository secrets. Local release builds fall back to the debug signing config
+when those variables are not set.
+
 ## Tech stack
 
 | Area | Used |
