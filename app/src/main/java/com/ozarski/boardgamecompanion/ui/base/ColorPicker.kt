@@ -51,13 +51,16 @@ enum class PickerMode {
 }
 
 @Composable
-fun ColorPicker(onColorSelect: (Color) -> Unit) {
+fun ColorPicker(
+    initColor: Color = PlayerColorPalette.colors.first(),
+    onColorSelect: (Color) -> Unit
+) {
     val colors = PlayerColorPalette.colors.sortedBy { color ->
         val hue = color.hueDegrees()
         if (hue < 0f) Float.MAX_VALUE else hue
     }
     val scrollableState = rememberLazyGridState()
-    var selectedColor by remember { mutableStateOf(PlayerColorPalette.colors.first()) }
+    var selectedColor by remember { mutableStateOf(initColor) }
     var mode by remember { mutableStateOf(PickerMode.Palette) }
     Column {
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
