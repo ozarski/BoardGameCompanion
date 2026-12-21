@@ -1,4 +1,5 @@
 import com.ozarski.boardgamecompanion.gradle.GenerateIconSetsTask
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.android.application)
@@ -9,6 +10,36 @@ plugins {
 }
 
 val generatedIconsDir = layout.buildDirectory.dir("generated/iconSets")
+
+// Release signing is configured through environment variables (CI) or through a
+// local, git-ignored keystore.properties file (Android Studio / ./gradlew).
+// Without either, release builds fall back to the debug signing config.
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+val keystoreProperties = Properties().apply {
+    if (keystorePropertiesFile.exists()) {
+        keystorePropertiesFile.inputStream().use { load(it) }
+    }
+}
+
+fun signingValue(environmentVariable: String, propertyName: String): String? =
+    System.getenv(environmentVariable)?.takeIf { it.isNotBlank() }
+        ?: keystoreProperties.getProperty(propertyName)?.takeIf { it.isNotBlank() }
+
+val releaseKeystoreFile = signingValue("RELEASE_KEYSTORE_PATH", "storeFile")
+    ?.let { path ->
+        val candidate = File(path)
+        if (candidate.isAbsolute) candidate else rootProject.file(path)
+    }
+    ?.takeIf { it.exists() }
+
+val releaseKeystorePassword = signingValue("RELEASE_KEYSTORE_PASSWORD", "storePassword")
+val releaseKeyAlias = signingValue("RELEASE_KEY_ALIAS", "keyAlias")
+val releaseKeyPassword = signingValue("RELEASE_KEY_PASSWORD", "keyPassword")
+
+val hasReleaseSigning = releaseKeystoreFile != null &&
+        releaseKeystorePassword != null &&
+        releaseKeyAlias != null &&
+        releaseKeyPassword != null
 
 val generateIconSets = tasks.register<GenerateIconSetsTask>("generateIconSets") {
     description = "Generates the CuratedIcons and AllIcons catalogs from imported drawables"
@@ -38,10 +69,21 @@ android {
         applicationId = "com.ozarski.boardgamecompanion"
         minSdk = 29
         targetSdk = 37
-        versionCode = 2
-        versionName = "beta-0.2"
+        versionCode = 3
+        versionName = "beta-0.2.1"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    signingConfigs {
+        if (hasReleaseSigning) {
+            create("release") {
+                storeFile = releaseKeystoreFile
+                storePassword = releaseKeystorePassword
+                keyAlias = releaseKeyAlias
+                keyPassword = releaseKeyPassword
+            }
+        }
     }
 
     buildTypes {
@@ -52,7 +94,8 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro"
             )
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = signingConfigs.findByName("release")
+                ?: signingConfigs.getByName("debug")
         }
     }
     compileOptions {

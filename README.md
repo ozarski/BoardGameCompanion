@@ -85,6 +85,43 @@ The icon catalogs used by the picker are generated at build time from the
 sources in [`tools/game-icons/`](tools/game-icons/) by the `generateIconSets`
 Gradle task — no extra setup is needed.
 
+### Release signing
+
+To build or install a release build locally with your own keystore, copy
+[`keystore.properties.example`](keystore.properties.example) to
+`keystore.properties` in the repository root and fill in your values:
+
+```properties
+storeFile=/absolute/path/to/your-release.keystore
+storePassword=your-keystore-password
+keyAlias=your-key-alias
+keyPassword=your-key-password
+```
+
+`keystore.properties` is git-ignored, and relative `storeFile` paths are
+resolved from the repository root. After that, `./gradlew assembleRelease` —
+or selecting the `release` build variant in Android Studio and pressing **Run**
+— signs with your release key. Without the file (or the CI environment
+variables), release builds fall back to the debug signing config.
+
+Note that Android Studio's **Generate Signed App Bundle / APK** wizard signs
+with whatever keystore you choose in its dialog, independently of this Gradle
+configuration.
+
+## Automated builds
+
+Every push to `main` triggers the
+[`Build signed release APK`](.github/workflows/build-release.yml) workflow. It
+runs the unit test suite, builds a signed release APK, and uploads the APK
+together with the R8 mapping file as a GitHub Actions artifact (kept for 30
+days). The workflow can also be started manually from the Actions tab.
+
+Signing credentials are provided through the `RELEASE_KEYSTORE_BASE64`,
+`RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS` and `RELEASE_KEY_PASSWORD`
+repository secrets. Locally, the same values can be supplied through a
+git-ignored `keystore.properties` file instead; without either, release builds
+fall back to the debug signing config.
+
 ## Tech stack
 
 | Area | Used |

@@ -35,7 +35,7 @@ class TypeViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 gameTypeRepo.observeGameTypes().collectLatest { gameTypes ->
-                    val sorted = gameTypes.sortedBy { it.name }
+                    val sorted = gameTypes.sortedBy { it.name.lowercase() }
                     updateState {
                         copy(
                             gameTypeList = sorted,
