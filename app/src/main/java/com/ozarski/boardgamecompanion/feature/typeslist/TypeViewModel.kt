@@ -6,6 +6,7 @@ import com.ozarski.boardgamecompanion.domain.models.GameTypeModel
 import com.ozarski.boardgamecompanion.domain.models.PointTypeModel
 import com.ozarski.boardgamecompanion.domain.repository.GameTypeRepository
 import com.ozarski.boardgamecompanion.domain.repository.PointTypeRepository
+import com.ozarski.boardgamecompanion.feature.typeslist.TypeContract.Effect.ShowError
 import com.ozarski.boardgamecompanion.mvicore.MviViewModel
 import com.ozarski.boardgamecompanion.ui.theme.BaseColors
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -23,11 +24,11 @@ import javax.inject.Inject
 class TypeViewModel @Inject constructor(
     private val pointTypeRepo: PointTypeRepository,
     private val gameTypeRepo: GameTypeRepository
-) : com.ozarski.boardgamecompanion.mvicore.MviViewModel<TypeContract.State, TypeContract.Intent, TypeContract.Effect>() {
+) : MviViewModel<TypeContract.State, TypeContract.Intent, TypeContract.Effect>() {
     override fun initialState(): TypeContract.State = TypeContract.State(isLoading = true)
 
     private val selectedGameTypeId = state.map {
-        it.selectedGameType?.id
+        it.activeGameType?.id
     }.distinctUntilChanged()
 
     init {
@@ -38,7 +39,7 @@ class TypeViewModel @Inject constructor(
                     updateState {
                         copy(
                             gameTypeList = sorted,
-                            selectedGameType = selectedGameType ?: sorted.firstOrNull(),
+                            activeGameType = activeGameType ?: sorted.firstOrNull(),
                             isLoading = false
                         )
                     }
@@ -48,7 +49,7 @@ class TypeViewModel @Inject constructor(
                     copy(
                         isLoading = false,
                         gameTypeList = emptyList(),
-                        selectedGameType = null
+                        activeGameType = null
                     )
                 }
                 emitEffect(TypeContract.Effect.ShowError(message = e.message ?: "Unknown error"))
@@ -88,7 +89,7 @@ class TypeViewModel @Inject constructor(
             is TypeContract.Intent.AddGameType -> addGameType(intent.name)
             is TypeContract.Intent.DeleteGameType -> deleteGameType(intent.gameType)
             is TypeContract.Intent.EditGameType -> editGameType(intent.gameType)
-            is TypeContract.Intent.SelectGameType -> selectGameType(intent.gameType)
+            is TypeContract.Intent.ChangeActiveGameType -> selectGameType(intent.gameType)
             is TypeContract.Intent.ToggleGameTypeDropdown -> {
                 updateState {
                     copy(gameTypeDropdownExpanded = intent.value)
@@ -96,17 +97,45 @@ class TypeViewModel @Inject constructor(
             }
 
             TypeContract.Intent.OnlyOnePointTypeDeletionError -> emitEffect(
-                TypeContract.Effect.ShowError(
+                ShowError(
                     "Game has to have at least one point type!"
                 )
             )
+
+            TypeContract.Intent.DismissDeleteDialog -> updateState {
+                copy(showDeleteDialog = false, selectedGameType = null, selectedPointType = null)
+            }
+
+            TypeContract.Intent.DismissEditDialog -> updateState {
+                copy(showEditDialog = false, selectedGameType = null, selectedPointType = null)
+            }
+
+            is TypeContract.Intent.DeleteGameTypeAction -> updateState {
+                copy(selectedGameType = intent.gameType, showDeleteDialog = true)
+
+            }
+
+            is TypeContract.Intent.DeletePointTypeAction -> updateState {
+                copy(selectedPointType = intent.pointType, showDeleteDialog = true)
+
+            }
+
+            is TypeContract.Intent.EditGameTypeAction -> updateState {
+                copy(selectedGameType = intent.gameType, showEditDialog = true)
+
+            }
+
+            is TypeContract.Intent.EditPointTypeAction -> updateState {
+                copy(selectedPointType = intent.pointType, showEditDialog = true)
+
+            }
         }
     }
 
     private fun addPointType(name: String, color: Color, iconKey: String) {
         viewModelScope.launch {
             try {
-                state.value.selectedGameType?.let { game ->
+                state.value.activeGameType?.let { game ->
                     pointTypeRepo.addPointType(
                         PointTypeModel(
                             gameTypeId = game.id,
@@ -118,7 +147,7 @@ class TypeViewModel @Inject constructor(
                 }
             } catch (e: Exception) {
                 updateState { copy(isLoading = false) }
-                emitEffect(TypeContract.Effect.ShowError(message = e.message ?: "Unknown error"))
+                emitEffect(ShowError(message = e.message ?: "Unknown error"))
             }
         }
     }
@@ -127,9 +156,12 @@ class TypeViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 pointTypeRepo.editPointType(pointType)
+                updateState {
+                    copy(showEditDialog = false, selectedPointType = null)
+                }
             } catch (e: Exception) {
                 updateState { copy(isLoading = false) }
-                emitEffect(TypeContract.Effect.ShowError(message = e.message ?: "Unknown error"))
+                emitEffect(ShowError(message = e.message ?: "Unknown error"))
             }
         }
     }
@@ -138,9 +170,10 @@ class TypeViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 pointTypeRepo.deletePointType(pointType.id)
+                updateState { copy(selectedPointType = null, showDeleteDialog = false) }
             } catch (e: Exception) {
                 updateState { copy(isLoading = false) }
-                emitEffect(TypeContract.Effect.ShowError(message = e.message ?: "Unknown error"))
+                emitEffect(ShowError(message = e.message ?: "Unknown error"))
             }
         }
     }
@@ -159,7 +192,7 @@ class TypeViewModel @Inject constructor(
                 )
             } catch (e: Exception) {
                 updateState { copy(isLoading = false) }
-                emitEffect(TypeContract.Effect.ShowError(message = e.message ?: "Unknown error"))
+                emitEffect(ShowError(message = e.message ?: "Unknown error"))
             }
         }
     }
@@ -168,9 +201,10 @@ class TypeViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 gameTypeRepo.editGameType(gameType)
+                updateState { copy(selectedGameType = null, showEditDialog = false) }
             } catch (e: Exception) {
                 updateState { copy(isLoading = false) }
-                emitEffect(TypeContract.Effect.ShowError(message = e.message ?: "Unknown error"))
+                emitEffect(ShowError(message = e.message ?: "Unknown error"))
             }
         }
     }
@@ -179,17 +213,18 @@ class TypeViewModel @Inject constructor(
         viewModelScope.launch {
             try {
                 gameTypeRepo.deleteGameType(gameType.id)
-                if (state.value.selectedGameType?.id == gameType.id) {
-                    updateState { copy(selectedGameType = null) }
+                if (state.value.activeGameType?.id == gameType.id) {
+                    updateState { copy(activeGameType = null) }
                 }
+                updateState { copy(selectedGameType = null, showDeleteDialog = false) }
             } catch (e: Exception) {
                 updateState { copy(isLoading = false) }
-                emitEffect(TypeContract.Effect.ShowError(message = e.message ?: "Unknown error"))
+                emitEffect(ShowError(message = e.message ?: "Unknown error"))
             }
         }
     }
 
     private fun selectGameType(gameType: GameTypeModel) {
-        updateState { copy(selectedGameType = gameType) }
+        updateState { copy(activeGameType = gameType) }
     }
 }
