@@ -14,6 +14,7 @@ import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 
@@ -45,7 +46,7 @@ class TypeViewModelTest {
                 listOf(TestData.gameType(2, "Alpha"), TestData.gameType(1, "Zeta")),
                 viewModel.state.value.gameTypeList,
             )
-            assertEquals(TestData.gameType(2, "Alpha"), viewModel.state.value.selectedGameType)
+            assertEquals(TestData.gameType(2, "Alpha"), viewModel.state.value.activeGameType)
             assertEquals(listOf("Cities", "Meeples"), viewModel.state.value.pointTypeList.map { it.name })
             assertEquals(listOf(2L), pointTypes.requestedGameTypeIds)
             assertFalse(viewModel.state.value.isLoading)
@@ -63,11 +64,99 @@ class TypeViewModelTest {
             val viewModel = TypeViewModel(pointTypes, gameTypes)
             advanceUntilIdle()
 
-            viewModel.sendIntent(TypeContract.Intent.SelectGameType(zeta))
+            viewModel.sendIntent(TypeContract.Intent.ChangeActiveGameType(zeta))
             advanceUntilIdle()
 
-            assertEquals(zeta, viewModel.state.value.selectedGameType)
+            assertEquals(zeta, viewModel.state.value.activeGameType)
             assertEquals(listOf(2L, 1L), pointTypes.requestedGameTypeIds)
+        }
+
+    @Test
+    fun `delete point type action selects point type and shows delete dialog`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            val viewModel = TypeViewModel(FakePointTypeRepository(), FakeGameTypeRepository())
+            advanceUntilIdle()
+            val pointType = TestData.pointType(id = 10, gameTypeId = 1, name = "Roads")
+
+            viewModel.sendIntent(TypeContract.Intent.DeletePointTypeAction(pointType))
+
+            assertEquals(pointType, viewModel.state.value.selectedPointType)
+            assertTrue(viewModel.state.value.showDeleteDialog)
+            assertFalse(viewModel.state.value.showEditDialog)
+        }
+
+    @Test
+    fun `edit point type action selects point type and shows edit dialog`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            val viewModel = TypeViewModel(FakePointTypeRepository(), FakeGameTypeRepository())
+            advanceUntilIdle()
+            val pointType = TestData.pointType(id = 10, gameTypeId = 1, name = "Roads")
+
+            viewModel.sendIntent(TypeContract.Intent.EditPointTypeAction(pointType))
+
+            assertEquals(pointType, viewModel.state.value.selectedPointType)
+            assertTrue(viewModel.state.value.showEditDialog)
+            assertFalse(viewModel.state.value.showDeleteDialog)
+        }
+
+    @Test
+    fun `delete game type action selects game type and shows delete dialog`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            val viewModel = TypeViewModel(FakePointTypeRepository(), FakeGameTypeRepository())
+            advanceUntilIdle()
+            val gameType = TestData.gameType(id = 5, name = "Wingspan")
+
+            viewModel.sendIntent(TypeContract.Intent.DeleteGameTypeAction(gameType))
+
+            assertEquals(gameType, viewModel.state.value.selectedGameType)
+            assertTrue(viewModel.state.value.showDeleteDialog)
+            assertFalse(viewModel.state.value.showEditDialog)
+        }
+
+    @Test
+    fun `edit game type action selects game type and shows edit dialog`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            val viewModel = TypeViewModel(FakePointTypeRepository(), FakeGameTypeRepository())
+            advanceUntilIdle()
+            val gameType = TestData.gameType(id = 5, name = "Wingspan")
+
+            viewModel.sendIntent(TypeContract.Intent.EditGameTypeAction(gameType))
+
+            assertEquals(gameType, viewModel.state.value.selectedGameType)
+            assertTrue(viewModel.state.value.showEditDialog)
+            assertFalse(viewModel.state.value.showDeleteDialog)
+        }
+
+    @Test
+    fun `dismiss delete dialog clears selections and dialog flags`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            val viewModel = TypeViewModel(FakePointTypeRepository(), FakeGameTypeRepository())
+            advanceUntilIdle()
+            val pointType = TestData.pointType(id = 10, gameTypeId = 1, name = "Roads")
+
+            viewModel.sendIntent(TypeContract.Intent.DeletePointTypeAction(pointType))
+            viewModel.sendIntent(TypeContract.Intent.DismissDeleteDialog)
+
+            assertNull(viewModel.state.value.selectedPointType)
+            assertNull(viewModel.state.value.selectedGameType)
+            assertFalse(viewModel.state.value.showDeleteDialog)
+            assertFalse(viewModel.state.value.showEditDialog)
+        }
+
+    @Test
+    fun `dismiss edit dialog clears selections and dialog flags`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            val viewModel = TypeViewModel(FakePointTypeRepository(), FakeGameTypeRepository())
+            advanceUntilIdle()
+            val pointType = TestData.pointType(id = 10, gameTypeId = 1, name = "Roads")
+
+            viewModel.sendIntent(TypeContract.Intent.EditPointTypeAction(pointType))
+            viewModel.sendIntent(TypeContract.Intent.DismissEditDialog)
+
+            assertNull(viewModel.state.value.selectedPointType)
+            assertNull(viewModel.state.value.selectedGameType)
+            assertFalse(viewModel.state.value.showDeleteDialog)
+            assertFalse(viewModel.state.value.showEditDialog)
         }
 
     @Test
@@ -130,11 +219,14 @@ class TypeViewModelTest {
             val viewModel = TypeViewModel(pointTypes, gameTypes)
             advanceUntilIdle()
 
+            viewModel.sendIntent(TypeContract.Intent.DeleteGameTypeAction(selected))
             viewModel.sendIntent(TypeContract.Intent.DeleteGameType(selected))
             advanceUntilIdle()
 
             assertEquals(listOf(selected.id), gameTypes.deletedGameTypeIds)
+            assertNull(viewModel.state.value.activeGameType)
             assertNull(viewModel.state.value.selectedGameType)
+            assertFalse(viewModel.state.value.showDeleteDialog)
         }
 
     @Test
@@ -189,7 +281,7 @@ class TypeViewModelTest {
                 assertEquals(TypeContract.Effect.ShowError("boom"), awaitItem())
             }
             assertEquals(emptyList<Any>(), viewModel.state.value.gameTypeList)
-            assertNull(viewModel.state.value.selectedGameType)
+            assertNull(viewModel.state.value.activeGameType)
             assertFalse(viewModel.state.value.isLoading)
         }
 
@@ -208,20 +300,38 @@ class TypeViewModelTest {
         }
 
     @Test
+    fun `edit point type closes the edit dialog and clears selection`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            val pointTypes = FakePointTypeRepository()
+            val viewModel = TypeViewModel(pointTypes, FakeGameTypeRepository())
+            advanceUntilIdle()
+            val pointType = TestData.pointType(id = 10, gameTypeId = 1, name = "Roads")
+            val updated = pointType.copy(name = "Cities")
+
+            viewModel.sendIntent(TypeContract.Intent.EditPointTypeAction(pointType))
+            viewModel.sendIntent(TypeContract.Intent.EditPointType(updated))
+            advanceUntilIdle()
+
+            assertEquals(listOf(updated), pointTypes.editedPointTypes)
+            assertNull(viewModel.state.value.selectedPointType)
+            assertFalse(viewModel.state.value.showEditDialog)
+        }
+
+    @Test
     fun `deleting a point type delegates its id to the repository`() =
         runTest(mainDispatcherRule.testDispatcher) {
             val pointTypes = FakePointTypeRepository()
             val viewModel = TypeViewModel(pointTypes, FakeGameTypeRepository())
             advanceUntilIdle()
+            val pointType = TestData.pointType(id = 10, gameTypeId = 1, name = "Roads")
 
-            viewModel.sendIntent(
-                TypeContract.Intent.DeletePointType(
-                    TestData.pointType(id = 10, gameTypeId = 1, name = "Roads")
-                )
-            )
+            viewModel.sendIntent(TypeContract.Intent.DeletePointTypeAction(pointType))
+            viewModel.sendIntent(TypeContract.Intent.DeletePointType(pointType))
             advanceUntilIdle()
 
             assertEquals(listOf(10L), pointTypes.deletedPointTypeIds)
+            assertNull(viewModel.state.value.selectedPointType)
+            assertFalse(viewModel.state.value.showDeleteDialog)
         }
 
     @Test
@@ -242,6 +352,41 @@ class TypeViewModelTest {
 
                 assertEquals(TypeContract.Effect.ShowError("edit failed"), awaitItem())
             }
+        }
+
+    @Test
+    fun `edit point type failure keeps the edit dialog open`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            val pointTypes = FakePointTypeRepository()
+            val viewModel = TypeViewModel(pointTypes, FakeGameTypeRepository())
+            advanceUntilIdle()
+            pointTypes.editError = IllegalStateException("edit failed")
+            val pointType = TestData.pointType(id = 10, gameTypeId = 1, name = "Roads")
+
+            viewModel.effect.test {
+                viewModel.sendIntent(TypeContract.Intent.EditPointTypeAction(pointType))
+                viewModel.sendIntent(TypeContract.Intent.EditPointType(pointType))
+                advanceUntilIdle()
+
+                assertEquals(TypeContract.Effect.ShowError("edit failed"), awaitItem())
+            }
+            assertEquals(pointType, viewModel.state.value.selectedPointType)
+            assertTrue(viewModel.state.value.showEditDialog)
+        }
+
+    @Test
+    fun `dismissing after only one point type deletion error clears selection and dialog`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            val viewModel = TypeViewModel(FakePointTypeRepository(), FakeGameTypeRepository())
+            advanceUntilIdle()
+            val pointType = TestData.pointType(id = 10, gameTypeId = 1, name = "Roads")
+
+            viewModel.sendIntent(TypeContract.Intent.DeletePointTypeAction(pointType))
+            viewModel.sendIntent(TypeContract.Intent.OnlyOnePointTypeDeletionError)
+            viewModel.sendIntent(TypeContract.Intent.DismissDeleteDialog)
+
+            assertNull(viewModel.state.value.selectedPointType)
+            assertFalse(viewModel.state.value.showDeleteDialog)
         }
 
     @Test
@@ -276,6 +421,24 @@ class TypeViewModelTest {
             advanceUntilIdle()
 
             assertEquals(listOf(gameType), gameTypes.editedGameTypes)
+        }
+
+    @Test
+    fun `edit game type closes the edit dialog and clears selection`() =
+        runTest(mainDispatcherRule.testDispatcher) {
+            val gameTypes = FakeGameTypeRepository()
+            val viewModel = TypeViewModel(FakePointTypeRepository(), gameTypes)
+            advanceUntilIdle()
+            val gameType = TestData.gameType(id = 5, name = "Wingspan")
+            val updated = gameType.copy(name = "Wingspan Duet")
+
+            viewModel.sendIntent(TypeContract.Intent.EditGameTypeAction(gameType))
+            viewModel.sendIntent(TypeContract.Intent.EditGameType(updated))
+            advanceUntilIdle()
+
+            assertEquals(listOf(updated), gameTypes.editedGameTypes)
+            assertNull(viewModel.state.value.selectedGameType)
+            assertFalse(viewModel.state.value.showEditDialog)
         }
 
     @Test

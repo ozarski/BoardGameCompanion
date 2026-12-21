@@ -189,7 +189,7 @@ fun AddPointTypePopup(onDismiss: () -> Unit) {
                 .fillMaxWidth()
         ) {
             AddNameIconColorEntityComposable(
-                "Add point type to ${state.selectedGameType?.name}"
+                "Add point type to ${state.activeGameType?.name}"
             ) { name, icon, color ->
                 viewModel.sendIntent(AddGameContract.Intent.AddPointType(name, color, icon.key))
                 onDismiss()

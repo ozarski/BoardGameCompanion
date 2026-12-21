@@ -54,8 +54,6 @@ import com.ozarski.boardgamecompanion.ui.theme.Typography
 fun TypesListScreen(viewModel: TypeViewModel = hiltViewModel()) {
 
     val state by viewModel.state.collectAsStateWithLifecycle()
-    var selectedPointType by remember { mutableStateOf<PointTypeModel?>(null) }
-    var selectedGameType by remember { mutableStateOf<GameTypeModel?>(null) }
     val context = LocalContext.current
 
     LaunchedEffect(Unit) {
@@ -90,53 +88,75 @@ fun TypesListScreen(viewModel: TypeViewModel = hiltViewModel()) {
                 )
             }
         }
-        TypeGrid(state.pointTypeList, onHold = { pointType ->
-            selectedPointType = pointType
-        })
+        TypeGrid(
+            state.pointTypeList,
+            onHold = { pointType ->
+                viewModel.sendIntent(TypeContract.Intent.DeletePointTypeAction(pointType))
+            },
+            onClick = { pointType ->
+                viewModel.sendIntent(TypeContract.Intent.EditPointTypeAction(pointType))
+            }
+        )
     }
 
     TopBar(viewModel, state, onHold = { gameType ->
-        selectedGameType = gameType
+        viewModel.sendIntent(TypeContract.Intent.DeleteGameTypeAction(gameType))
     })
 
-    if (selectedPointType != null) {
-        ConfirmationPopup(
-            label = "Delete point type?",
-            onAccept = {
-                if (state.pointTypeList.size > 1) {
-                    viewModel.sendIntent(
-                        TypeContract.Intent.DeletePointType(
-                            selectedPointType ?: throw Exception("no point type selected")
-                        )
-                    )
-                } else {
-                    viewModel.sendIntent(TypeContract.Intent.OnlyOnePointTypeDeletionError)
+    with(state.selectedPointType){
+        if (this!= null) {
+            if (state.showDeleteDialog) {
+                ConfirmationPopup(
+                    label = "Delete point type?",
+                    onAccept = {
+                        if (state.pointTypeList.size > 1) {
+                            viewModel.sendIntent(
+                                TypeContract.Intent.DeletePointType(
+                                    state.selectedPointType ?: throw Exception("no point type selected")
+                                )
+                            )
+                        } else {
+                            viewModel.sendIntent(TypeContract.Intent.OnlyOnePointTypeDeletionError)
+                            viewModel.sendIntent(TypeContract.Intent.DismissDeleteDialog)
+                        }
+                    },
+                    onDecline = {
+                        viewModel.sendIntent(TypeContract.Intent.DismissDeleteDialog)
+                    }
+                )
+            } else if (state.showEditDialog){
+                EditPointTypePopup(
+                    this
+                ) {
+                    viewModel.sendIntent(TypeContract.Intent.DismissEditDialog)
                 }
-                selectedPointType = null
-            },
-            onDecline = {
-                selectedPointType = null
             }
-        )
+        }
     }
 
-    if (selectedGameType != null) {
-        ConfirmationPopup(
-            label = "Delete game type?",
-            onAccept = {
-                viewModel.sendIntent(
-                    TypeContract.Intent.DeleteGameType(
-                        selectedGameType ?: throw Exception("no point type selected")
-                    )
+    with(state.selectedGameType){
+        if (this != null) {
+            if(state.showDeleteDialog){
+                ConfirmationPopup(
+                    label = "Delete game type?",
+                    onAccept = {
+                        viewModel.sendIntent(
+                            TypeContract.Intent.DeleteGameType(
+                                state.selectedGameType ?: throw Exception("no point type selected")
+                            )
+                        )
+                        viewModel.sendIntent(TypeContract.Intent.ToggleGameTypeDropdown(false))
+                    },
+                    onDecline = {
+                        viewModel.sendIntent(TypeContract.Intent.DismissDeleteDialog)
+                    }
                 )
-                viewModel.sendIntent(TypeContract.Intent.ToggleGameTypeDropdown(false))
-                selectedGameType = null
-            },
-            onDecline = {
-                selectedGameType = null
+            } else if (state.showEditDialog){
+                TODO("Implement edit game type dialog")
             }
-        )
+        }
     }
+
 }
 
 @Composable
@@ -176,15 +196,15 @@ fun TopBar(
             if (it) {
                 val dropdownState = openedWith ?: state
                 GameTypeDropdownExpanded(
-                    dropdownState.selectedGameType,
+                    dropdownState.activeGameType,
                     dropdownState.gameTypeList,
                     onHold = onHold
                 ) { game ->
-                    viewModel.sendIntent(TypeContract.Intent.SelectGameType(game))
+                    viewModel.sendIntent(TypeContract.Intent.ChangeActiveGameType(game))
                     viewModel.sendIntent(TypeContract.Intent.ToggleGameTypeDropdown(false))
                 }
             } else {
-                GameTypeDropdownCollapsed(state.selectedGameType?.name ?: "-") {
+                GameTypeDropdownCollapsed(state.activeGameType?.name ?: "-") {
                     if (state.gameTypeList.isNotEmpty()) {
                         openedWith = state
                         viewModel.sendIntent(TypeContract.Intent.ToggleGameTypeDropdown(true))
