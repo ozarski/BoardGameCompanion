@@ -42,8 +42,40 @@ class PlayerListViewModel @Inject constructor(
                 intent.color
             )
 
-            is PlayerContract.Intent.EditPlayer -> editPlayer(intent.player)
-            is PlayerContract.Intent.DeletePlayer -> deletePlayer(intent.player)
+            is PlayerContract.Intent.EditPlayer -> {
+                editPlayer(intent.player)
+                updateState {
+                    copy(selectedPlayer = null, showEditDialog = false)
+                }
+            }
+
+            is PlayerContract.Intent.DeletePlayer -> {
+                deletePlayer(state.value.selectedPlayer)
+                updateState {
+                    copy(selectedPlayer = null, showDeleteDialog = false)
+                }
+            }
+
+            PlayerContract.Intent.ClearSelection ->
+                updateState {
+                    copy(
+                        selectedPlayer = null,
+                        showEditDialog = false,
+                        showDeleteDialog = false
+                    )
+                }
+
+            is PlayerContract.Intent.DeleteDialogState -> updateState {
+                copy(showDeleteDialog = intent.state)
+            }
+
+            is PlayerContract.Intent.EditDialogState -> updateState {
+                copy(showEditDialog = intent.state)
+            }
+
+            is PlayerContract.Intent.SelectPlayer -> updateState {
+                copy(selectedPlayer = intent.player)
+            }
         }
     }
 
@@ -73,7 +105,11 @@ class PlayerListViewModel @Inject constructor(
         }
     }
 
-    private fun deletePlayer(playerModel: PlayerModel) {
+    private fun deletePlayer(playerModel: PlayerModel?) {
+        if (playerModel == null) {
+            emitEffect(PlayerContract.Effect.ShowError("Failed to delete player!"))
+            return
+        }
         viewModelScope.launch {
             try {
                 repository.deletePlayer(playerModel.id)

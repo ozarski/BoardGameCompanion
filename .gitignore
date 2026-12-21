@@ -19,7 +19,6 @@
 local.properties
 .kotlin
 
-# Signing material — never commit these
 *.jks
 *.keystore
 keystore.properties

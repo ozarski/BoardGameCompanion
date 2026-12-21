@@ -38,8 +38,8 @@ import com.ozarski.boardgamecompanion.ui.theme.Typography
 import com.ozarski.boardgamecompanion.ui.typestab.TypePickerMode
 
 @Composable
-fun AddNameEntityComposable(label: String, onAdd: (String) -> Unit) {
-    var name by remember { mutableStateOf("") }
+fun AddNameEntityComposable(label: String, initName: String = "", onAdd: (String) -> Unit) {
+    var name by remember { mutableStateOf(initName) }
     Text(
         label,
         modifier = Modifier.fillMaxWidth(),
@@ -67,10 +67,16 @@ fun AddNameEntityComposable(label: String, onAdd: (String) -> Unit) {
 }
 
 @Composable
-fun AddNameIconColorEntityComposable(label: String, onAdd: (String, GameIcon, Color) -> Unit) {
-    var name by remember { mutableStateOf("") }
-    var icon by remember { mutableStateOf(CuratedIcons.icons.first()) }
-    var color by remember { mutableStateOf(PlayerColorPalette.colors.first()) }
+fun AddNameIconColorEntityComposable(
+    label: String,
+    initName: String = "",
+    initIcon: GameIcon = CuratedIcons.icons.first(),
+    initColor: Color = PlayerColorPalette.colors.first(),
+    onAdd: (String, GameIcon, Color) -> Unit
+) {
+    var name by remember { mutableStateOf(initName) }
+    var icon by remember { mutableStateOf(initIcon) }
+    var color by remember { mutableStateOf(initColor) }
     var pickerMode by remember { mutableStateOf(TypePickerMode.None) }
 
     when (pickerMode) {
@@ -140,7 +146,7 @@ fun AddNameIconColorEntityComposable(label: String, onAdd: (String, GameIcon, Co
             Spacer(modifier = Modifier.size(Dimens.spacerSizeMedium))
             BaseButton(
                 modifier = Modifier.fillMaxWidth(),
-                label = "Add"
+                label = "Save"
             ) {
                 if (name.isNotBlank()) {
                     onAdd(name, icon, color)
@@ -152,13 +158,11 @@ fun AddNameIconColorEntityComposable(label: String, onAdd: (String, GameIcon, Co
 
         TypePickerMode.ColorPick -> {
             Column {
-                var pickerColor by remember { mutableStateOf(PlayerColorPalette.colors.first()) }
-                ColorPicker {
-                    pickerColor = it
+                ColorPicker(initColor = color) {
+                    color = it
                 }
                 Spacer(modifier = Modifier.size(Dimens.spacerSizeMedium))
                 BaseButton("Done", modifier = Modifier.fillMaxWidth()) {
-                    color = pickerColor
                     pickerMode = TypePickerMode.None
                 }
             }
