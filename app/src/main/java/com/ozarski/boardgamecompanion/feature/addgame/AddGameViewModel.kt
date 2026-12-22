@@ -55,6 +55,11 @@ class AddGameViewModel @Inject constructor(
     init {
         viewModelScope.launch {
             try {
+                updateState {
+                    copy(
+                        isLoading = true
+                    )
+                }
                 val sortedGameTypes = gameTypeRepo.getAllGameTypes()
                     .sortedBy { gameType -> gameType.name.lowercase() }
                 val players = playerRepo.observePlayers().first()
