@@ -18,9 +18,6 @@ import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
-import com.ozarski.boardgamecompanion.ui.base.BaseBackground
-import com.ozarski.boardgamecompanion.ui.base.BaseCard
-import com.ozarski.boardgamecompanion.ui.base.OutlinedIcon
 import com.ozarski.boardgamecompanion.ui.theme.BaseColors
 import com.ozarski.boardgamecompanion.ui.theme.Dimens
 import com.ozarski.boardgamecompanion.ui.theme.Typography
@@ -49,7 +46,7 @@ fun IconCard(
                 painter = icon ?: rememberVectorPainter(Icons.Filled.Circle),
                 contentDescription = "player icon",
                 tint = iconColor,
-                iconSize = Dimens.iconSizeLarge,
+                iconSize = Dimens.iconSizeExtraLarge,
             )
             //Icon(
             //    painter = icon ?: rememberVectorPainter(Icons.Filled.Circle),
